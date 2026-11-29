@@ -6,24 +6,37 @@
 верхний — собрано и никем не вызывается; иначе средний.
 
     python3 tools/slovar-iz-koda.py <клон teacher-workpad> <коммит> <папка> [<папка> …]
-        --nomer 9158                     первый свободный номер кандидата
+        --nomer 9158                     первый номер кандидата; без него — первый свободный (наибольший + 1)
         --obshchie lib/slova             папки общего кода: их копии в уроках не дают новых атомов
         --ne-kopii 'папка/файл.js:имя'   копия с тем же именем, но другим действием (омоним)
         --vyhod slovar/0001-realnost/kandidaty   куда писать атомы
         --spisok файл.md                 таблица всех слов (номер, слово, папка, слой, что делает)
         --proba                          ничего не писать, только напечатать таблицу
+        --gotovye slovar/0001-realnost/kandidaty --repo <git-клон teacher-workpad>
+                                         слово с готовым атомом (то же имя и файл) и тем же телом
+                                         в коммите атома — не пишется, в составе берётся старый номер;
+                                         тело разошлось — не пишется, в таблице «≠ номер» (решает учитель);
+                                         коммита или слова в нём нет — «? номер», тоже не пишется
+        --do N                           последний допустимый номер (по умолчанию границы нет: кандидаты
+                                         с 9000 и дальше, растут без верхней границы — учитель 29.11 13:26)
 
 Описание берётся из строки над словом: это пересказ автора кода, тело не проверено
 (ОЧ-Б7) — поэтому «проверено: нет», статус «черновик». Код по-фортовски.
 """
 import argparse
 import re
+import subprocess
 import sys
+import textwrap
+from datetime import date
 from pathlib import Path
 
 SLOVO = re.compile(r"^// ?([\w$]+): ?(.+)\n((?://[^\n]*\n)*)function\s+\1\s*\(([^)]*)\)\s*\{\n(.*?)\n\}", re.M | re.S)
+ISTOCHNIK = re.compile(r"^источник: \[О\] teacher-workpad@(\w+) (\S+): «// ([\w$]+):", re.M)
+SKRIPT = re.compile(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", re.S)
+NOMER = re.compile(r"^(\d+)-")
 DANNYE = ("tekst.js", "dannye.js", "test.cjs")
-DATA = "2026-11-23"
+DATA = date.today().isoformat()
 
 
 # fajly_papki: JS-файлы папки с кодом (без файлов данных и тестов)
@@ -91,7 +104,100 @@ def imya_uroka(papka):
     return slug(re.sub(r"^[a-z]+-\d+-", "", chast))
 
 
-# pronumerovat: номер и id каждому атому; ключ — (папка, файл, имя)
+# nomer_fajla: номер атома — все цифры в начале имени файла (9529, 10001); не атом — None
+def nomer_fajla(fajl):
+    m = NOMER.match(Path(fajl).name)
+    return int(m.group(1)) if m else None
+
+
+# fajly_atomov: файлы атомов папки (имя начинается с номера)
+def fajly_atomov(papka):
+    return sorted(f for f in Path(papka).glob("[0-9]*-*.md") if nomer_fajla(f) is not None)
+
+
+# pervyj_svobodnyj: наибольший номер в папке плюс 1 (пустая папка — 9000)
+def pervyj_svobodnyj(papka):
+    nomera = [nomer_fajla(f) for f in fajly_atomov(papka)]
+    return max(nomera) + 1 if nomera else 9000
+
+
+# istochnik_atoma: номер, коммит, файл и имя слова из строки «источник» атома (не код — None)
+def istochnik_atoma(fajl):
+    m = ISTOCHNIK.search(fajl.read_text(encoding="utf-8"))
+    return {"nomer": nomer_fajla(fajl), "kommit": m.group(1), "fajl": m.group(2), "imya": m.group(3)} if m else None
+
+
+# gotovye_atomy: атомы-коды папки словаря, у которых источник распознан
+def gotovye_atomy(papka):
+    vse = [istochnik_atoma(f) for f in fajly_atomov(papka)]
+    return [a for a in vse if a]
+
+
+# klyuch_fajla: файл так, как его видит разбор: встроенный JS страницы X.html — html-X.js
+def klyuch_fajla(fajl):
+    put = Path(fajl)
+    return str(put.with_name("html-" + put.stem + ".js")) if put.suffix == ".html" else fajl
+
+
+# fajl_istochnika: файл, который есть в репозитории: временный html-X.js (vynut.py) — это страница X.html
+def fajl_istochnika(fajl):
+    put = Path(fajl)
+    return str(put.with_name(put.stem[5:] + ".html")) if put.name.startswith("html-") and put.suffix == ".js" else fajl
+
+
+# tekst_v_kommite: код файла в коммите (git show); у страницы — только встроенный JS, как vynut.py
+def tekst_v_kommite(repo, kommit, fajl):
+    r = subprocess.run(["git", "-C", repo, "show", kommit + ":" + fajl], capture_output=True, text=True)
+    if r.returncode:
+        return None
+    kod = r.stdout if not fajl.endswith(".html") else "\n".join(textwrap.dedent(x) for x in SKRIPT.findall(r.stdout) if x.strip())
+    return kod
+
+
+# bez_probelov: тело без комментариев и пробелов — так сравниваются варианты тела
+def bez_probelov(telo):
+    return re.sub(r"\s+", "", re.sub(r"//[^\n]*", "", telo))
+
+
+# staroe_telo: тело слова в коммите готового атома (файла или слова нет — None)
+def staroe_telo(repo, atom):
+    kod = tekst_v_kommite(repo, atom["kommit"], atom["fajl"]) or ""
+    tela = [m.group(5) for m in SLOVO.finditer(kod) if m.group(1) == atom["imya"]]
+    return tela[0] if tela else None
+
+
+# najti_gotovyj: готовый атом слова — то же имя и файл; иначе единственный с тем же именем в папке
+def najti_gotovyj(slovo, gotovye):
+    po_fajlu = [g for g in gotovye if g["imya"] == slovo["imya"] and klyuch_fajla(g["fajl"]) == slovo["fajl"]]
+    po_papke = [g for g in gotovye if g["imya"] == slovo["imya"] and str(Path(g["fajl"]).parent) == slovo["papka"]]
+    return po_fajlu[-1] if po_fajlu else (po_papke[0] if len(po_papke) == 1 else None)
+
+
+# sverit: у слова с готовым атомом — «gotov» (тело то же) или «razoshlos» (тело другое или его нет в коммите атома)
+def sverit(atomy, gotovye, repo):
+    for s in atomy:
+        g = najti_gotovyj(s, gotovye)
+        if g:
+            staroe = staroe_telo(repo, g)
+            s["gotov" if staroe is not None and bez_probelov(staroe) == bez_probelov(s["telo"]) else "razoshlos"] = g["nomer"]
+            s["bez_tela"] = staroe is None
+    return atomy
+
+
+# novye: слова без готового атома — только они получают номера и пишутся
+def novye(atomy):
+    return [a for a in atomy if "gotov" not in a and "razoshlos" not in a]
+
+
+# staryj_nomer: слову с готовым атомом — номер этого атома (для состава)
+def staryj_nomer(atomy):
+    for a in atomy:
+        if "gotov" in a or "razoshlos" in a:
+            a["nomer"] = a.get("gotov", a.get("razoshlos"))
+    return atomy
+
+
+# pronumerovat:номер и id каждому атому; ключ — (папка, файл, имя)
 def pronumerovat(atomy, nachalo):
     for i, s in enumerate(atomy):
         s["nomer"] = nachalo + i
@@ -137,7 +243,7 @@ def atom_tekstom(a, kommit, kopii):
               "описание: " + a["chto"], "назначение: —",
               "вход: " + (a["param"] or "нет"), "выход: " + vyhod, "изменяет: —",
               "истинность: —", "проверено: нет",
-              "источник: [О] teacher-workpad@%s %s: «// %s: %s»" % (kommit, a["fajl"], a["imya"], a["chto"]),
+              "источник: [О] teacher-workpad@%s %s: «// %s: %s»" % (kommit, fajl_istochnika(a["fajl"]), a["imya"], a["chto"]),
               "лицензия: неизвестно", "статус: черновик | %s | Claude" % DATA, "версия: %s | Claude" % DATA,
               "автор: Claude по заданию учителя", "критичный: -1",
               "состав: " + (", ".join(str(n) for n in a["sostav"]) or "нет"), "история:",
@@ -146,10 +252,16 @@ def atom_tekstom(a, kommit, kopii):
     return "\n".join(stroki)
 
 
+# metka_nomera: номер в таблице: новый — как есть, готовый — «= N», тело другое — «≠ N», тела в коммите атома нет — «? N»
+def metka_nomera(a):
+    znak = "?" if a.get("bez_tela") else "≠"
+    return "= %d" % a["gotov"] if "gotov" in a else ("%s %d" % (znak, a["razoshlos"]) if "razoshlos" in a else str(a["nomer"]))
+
+
 # tablica: Markdown-таблица всех атомов
 def tablica(atomy, kopii):
     stroki = ["| № | слово | папка | слой | состав | что делает |", "|---|---|---|---|---|---|"]
-    stroki += ["| %d | `%s` | %s | %s | %s | %s |" % (a["nomer"], a["imya"], a["papka"], a["sloj"],
+    stroki += ["| %s | `%s` | %s | %s | %s | %s |" % (metka_nomera(a), a["imya"], a["papka"], a["sloj"],
                ", ".join(map(str, a["sostav"])) or "—", a["chto"].replace("|", "/")) for a in atomy]
     stroki += ["", "Копии общих слов в уроках (атомов не дают): %d — %s" % (len(kopii), ", ".join(sorted({k["fajl"] + ":" + k["imya"] for k in kopii})))]
     return "\n".join(stroki) + "\n"
@@ -158,16 +270,16 @@ def tablica(atomy, kopii):
 # zapisat: атомы в папку выхода и таблица в файл списка
 def zapisat(atomy, kopii, arg):
     papka = Path(arg.vyhod)
-    for a in atomy:
+    for a in novye(atomy):
         (papka / (a["id"] + ".md")).write_text(atom_tekstom(a, arg.kommit, kopii), encoding="utf-8")
     if arg.spisok:
         Path(arg.spisok).write_text(tablica(atomy, kopii), encoding="utf-8")
-    return len(atomy)
+    return len(novye(atomy))
 
 
 # zanyato: номера, уже занятые в папке выхода (защита от повторной выдачи)
 def zanyato(papka, atomy):
-    est = {int(f.name[:4]) for f in Path(papka).glob("[0-9][0-9][0-9][0-9]-*")}
+    est = {nomer_fajla(f) for f in fajly_atomov(papka)}
     return sorted(est & {a["nomer"] for a in atomy})
 
 
@@ -175,11 +287,12 @@ def zanyato(papka, atomy):
 def razbor():
     r = argparse.ArgumentParser(description="слова JS-кода → кандидаты словаря")
     r.add_argument("koren"); r.add_argument("kommit"); r.add_argument("papki", nargs="+")
-    r.add_argument("--nomer", type=int, required=True)
+    r.add_argument("--nomer", type=int)
     r.add_argument("--obshchie", action="append", default=[])
     r.add_argument("--ne-kopii", action="append", default=[], dest="ne_kopii")
     r.add_argument("--vyhod", default="slovar/0001-realnost/kandidaty")
     r.add_argument("--spisok"); r.add_argument("--proba", action="store_true")
+    r.add_argument("--gotovye"); r.add_argument("--repo"); r.add_argument("--do", type=int)
     return r.parse_args()
 
 
@@ -188,13 +301,23 @@ def glavnoe():
     arg = razbor()
     slova = vse_slova(arg.koren, arg.obshchie + arg.papki)
     atomy, kopii = razdelit(slova, set(arg.obshchie), set(arg.ne_kopii))
-    atomy = sostavit(pronumerovat(atomy, arg.nomer), set(arg.obshchie))
-    zanyatye = zanyato(arg.vyhod, atomy)
-    kod = 1 if zanyatye else 0
+    if arg.gotovye:
+        atomy = staryj_nomer(sverit(atomy, gotovye_atomy(arg.gotovye), arg.repo or arg.koren))
+    pronumerovat(novye(atomy), arg.nomer or pervyj_svobodnyj(arg.vyhod))
+    atomy = sostavit(atomy, set(arg.obshchie))
+    zanyatye = zanyato(arg.vyhod, novye(atomy))
+    lishnie = [a["nomer"] for a in novye(atomy) if arg.do and a["nomer"] > arg.do]
+    kod = 1 if zanyatye or lishnie else 0
+    print("новых: %d, готовых (то же тело): %d, разошлось с готовым: %d" % (len(novye(atomy)),
+          sum("gotov" in a for a in atomy), sum("razoshlos" in a for a in atomy)), file=sys.stderr)
     if zanyatye:
         print("номера заняты:", zanyatye[:10], file=sys.stderr)
-    elif arg.proba:
+    if lishnie:
+        print("за пределом диапазона (--do %d): %d номеров, с %d" % (arg.do, len(lishnie), lishnie[0]), file=sys.stderr)
+    if arg.proba:
         print(tablica(atomy, kopii))
+    elif kod:
+        print("ничего не записано", file=sys.stderr)
     else:
         print("записано атомов:", zapisat(atomy, kopii, arg), "копий:", len(kopii))
     return kod
