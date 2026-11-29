@@ -8,6 +8,8 @@
 
 Список агентов (docs.z.ai/devpack/tool/others, 29.11): кодинг — ZCode, Claude Code, Claude for IDE, Codex, OpenCode, Pi, Cursor, Cline, TRAE, Qoder, Droid, Kilo Code, Roo Code, Crush, Goose, Eigent; общие (поддержка «по возможности») — AutoClaw, OpenClaw, Hermes Agent, SillyTavern. Мастер настройки — npm `@z_ai/coding-helper` (Claude Code, OpenCode, Crush, Factory Droid). Кандидаты для нас: Claude Code (те же навыки и CLAUDE.md) и ZCode (просмотр страницы).
 
+GitHub и SourceCraft (29.11): агент работает через git и `gh` на машине учителя, с его входом. У SourceCraft есть CLI `src` (sourcecraft.dev/portal/docs/ru/cli-ref/src): `src auth setup` (PAT или IAM), `src auth setup-git` (git без ручных ключей), `src clone`, `src api`, `src code` — запускает OpenCode с настройкой SourceCraft; есть «AI skills». OpenCode есть и в списке z.ai — проверить, можно ли в нём GLM по подписке и SourceCraft одновременно. Для нашего агента — навык «как работать с SourceCraft» в ii-komanda. Токены — не в репозиторий и не в чат.
+
 Порядок:
 1. Настройку взять из docs.z.ai/devpack (Claude Code или ZCode), не по памяти. Где ставить — спросить учителя (ноутбук или SCATIKWORK, WSL Ubuntu). Ключ API не писать в репозиторий и в чат.
 2. Пробная задача: одна небольшая реальная задача из ii-komanda или teacher-workpad по готовому ТЗ (например, один экран урока); навыки и CLAUDE.md репозитория должны подхватиться.
