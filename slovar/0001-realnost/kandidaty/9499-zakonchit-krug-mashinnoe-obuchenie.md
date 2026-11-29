@@ -9,7 +9,7 @@ id: 9499-zakonchit-krug-mashinnoe-obuchenie
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@a6ea32d 10-klass/iiib-11-mashinnoe-obuchenie/prilozhenie.js: «// zakonchitKrug: круг без ошибок — обучен, иначе следующий круг с начала выборки»
+источник: [О] teacher-workpad@9460d5e 10-klass/iiib-11-mashinnoe-obuchenie/prilozhenie.js: «// zakonchitKrug: круг без ошибок — обучен, иначе следующий круг с начала выборки»
 лицензия: неизвестно
 статус: черновик | 2026-11-23 | Claude
 версия: 2026-11-23 | Claude
@@ -18,4 +18,5 @@ id: 9499-zakonchit-krug-mashinnoe-obuchenie
 состав: нет
 история:
 - 2026-11-23 | Claude | создан кандидатом программой tools/slovar-iz-koda.py; описание — строка над словом, тело не проверялось
+- 2026-11-29 | Claude | источник a6ea32d → 9460d5e (коммита a6ea32d нет; тело в 9460d5e = тело в 1b23b2d, цитата есть в 9460d5e; решение учителя 29.11 ≈13:30)
 ```

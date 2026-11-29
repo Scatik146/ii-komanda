@@ -9,7 +9,7 @@ id: 9514-pokazat-ekran-mashinnoe-obuchenie
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@a6ea32d 10-klass/iiib-11-mashinnoe-obuchenie/prilozhenie.js: «// pokazatEkran: открыть экран урока и подсветить его кнопку»
+источник: [О] teacher-workpad@9460d5e 10-klass/iiib-11-mashinnoe-obuchenie/prilozhenie.js: «// pokazatEkran: открыть экран урока и подсветить его кнопку»
 лицензия: неизвестно
 статус: черновик | 2026-11-23 | Claude
 версия: 2026-11-23 | Claude
@@ -18,4 +18,5 @@ id: 9514-pokazat-ekran-mashinnoe-obuchenie
 состав: 9471, 9513
 история:
 - 2026-11-23 | Claude | создан кандидатом программой tools/slovar-iz-koda.py; описание — строка над словом, тело не проверялось
+- 2026-11-29 | Claude | источник a6ea32d → 9460d5e (коммита a6ea32d нет; тело в 9460d5e = тело в 1b23b2d, цитата есть в 9460d5e; решение учителя 29.11 ≈13:30)
 ```

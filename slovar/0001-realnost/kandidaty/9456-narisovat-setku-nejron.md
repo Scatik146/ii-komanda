@@ -9,7 +9,7 @@ id: 9456-narisovat-setku-nejron
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@a6ea32d lib/nejron/nejron.js: «// narisovatSetku: сетка 3×3 в таблице; priNazhatii(i, j) — щелчок по клетке (можно не давать)»
+источник: [О] teacher-workpad@9460d5e lib/nejron/nejron.js: «// narisovatSetku: сетка 3×3 в таблице; priNazhatii(i, j) — щелчок по клетке (можно не давать)»
 лицензия: неизвестно
 статус: черновик | 2026-11-23 | Claude
 версия: 2026-11-23 | Claude
@@ -18,4 +18,5 @@ id: 9456-narisovat-setku-nejron
 состав: 9455, 9457
 история:
 - 2026-11-23 | Claude | создан кандидатом программой tools/slovar-iz-koda.py; описание — строка над словом, тело не проверялось
+- 2026-11-29 | Claude | источник a6ea32d → 9460d5e (коммита a6ea32d нет; тело в 9460d5e = тело в 1b23b2d, цитата есть в 9460d5e; решение учителя 29.11 ≈13:30)
 ```
