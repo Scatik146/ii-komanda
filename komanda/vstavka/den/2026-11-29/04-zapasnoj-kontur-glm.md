@@ -6,6 +6,8 @@
 - Модели: GLM-5.3 и GLM-5.3-Flash (Flash расходует квоту ~втрое медленнее). В плане — MCP: Vision Understanding, Web Search, Web Reader, Zread.
 - Риски: данные идут на серверы z.ai (Китай) — у нас открытые репозитории, данных учеников нет; при очень интенсивной работе бывают блокировки «за общий аккаунт» (отзыв V2EX) — не гнать без пауз.
 
+Список агентов (docs.z.ai/devpack/tool/others, 29.11): кодинг — ZCode, Claude Code, Claude for IDE, Codex, OpenCode, Pi, Cursor, Cline, TRAE, Qoder, Droid, Kilo Code, Roo Code, Crush, Goose, Eigent; общие (поддержка «по возможности») — AutoClaw, OpenClaw, Hermes Agent, SillyTavern. Мастер настройки — npm `@z_ai/coding-helper` (Claude Code, OpenCode, Crush, Factory Droid). Кандидаты для нас: Claude Code (те же навыки и CLAUDE.md) и ZCode (просмотр страницы).
+
 Порядок:
 1. Настройку взять из docs.z.ai/devpack (Claude Code или ZCode), не по памяти. Где ставить — спросить учителя (ноутбук или SCATIKWORK, WSL Ubuntu). Ключ API не писать в репозиторий и в чат.
 2. Пробная задача: одна небольшая реальная задача из ii-komanda или teacher-workpad по готовому ТЗ (например, один экран урока); навыки и CLAUDE.md репозитория должны подхватиться.
