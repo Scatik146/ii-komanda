@@ -2,7 +2,7 @@
 
 Вход:  komanda/zadaniya/045/ispytanie.md — таблица: когда | момент | правило | что было | итог
        итог начинается со знака: + помогло, − применила — не помогло, ! нужно было, но не применила,
-       = ничего не изменило, ? не хватило правила.
+       = ничего не изменило, ? не хватило правила; знака нет — 0 (не размечено).
 Выход: таблица «правило → применений, +, −, =, ?, доля помогло» и правила листка, которые не применялись.
 Запуск из корня ii-komanda: python3 -I tools/och_doli.py [--md файл]
 Доли — счёт программы, а не вывод: при малом числе случаев это 0 (Л40).
@@ -17,10 +17,19 @@ KANDIDATY = Path('komanda/zadaniya/045/kandidaty.md')
 LISTOK_STROK = 46
 
 
-# stroki_tablicy: строки журнала, у которых пять ячеек и первая — дата
+# stroki_tablicy: строки журнала с датой в первой ячейке; «\|» внутри текста — не граница ячейки.
+# Строка не в пять ячеек не считается: её номер печатается, счёт идёт дальше
 def stroki_tablicy(tekst):
-    stroki = [s for s in tekst.splitlines() if re.match(r'\|\s*\d{2}\.\d{2}', s)]
-    return [[y.strip() for y in s.strip().strip('|').split('|')] for s in stroki]
+    stroki = []
+    for n, s in enumerate(tekst.splitlines(), 1):
+        if not re.match(r'\|\s*\d{2}\.\d{2}', s):
+            continue
+        k = [y.strip() for y in re.split(r'(?<!\\)\|', s.strip().strip('|'))]
+        if len(k) == 5:
+            stroki.append(k)
+        else:
+            print(f'строка {n}: ячеек {len(k)}, а не 5 — не посчитана', file=sys.stderr)
+    return stroki
 
 
 # metki: метки правил в ячейке «правило»: Л12, К36 → ОЧ-36, ОЧ-01, ОЧ-Б2
@@ -29,10 +38,10 @@ def metki(yachejka):
     return [('ОЧ-' + m[1:]) if m.startswith('К') else m for m in najdeno]
 
 
-# znak_itoga: первый знак итога (+, −, =, ?); звёздочки и пробелы пропускаются
+# znak_itoga: первый знак итога (+, −, =, ?, !); знака нет — «0» (не размечено), а не «?» (не хватило правила)
 def znak_itoga(yachejka):
     najdeno = re.search(r'[+−=?!]', yachejka)
-    return najdeno.group(0) if najdeno else '?'
+    return najdeno.group(0) if najdeno else '0'
 
 
 # dubli: кандидат-дубль → строки листка (столбец «Решение» файла кандидатов: «дубль Л16, Л28»)
@@ -64,9 +73,9 @@ def dolya(s):
 
 # tablica: Markdown-таблица счёта, по убыванию числа применений
 def tablica(schet):
-    stroki = ['| правило | случаев | + | − | ! пропуск | = | ? | помогло |', '|---|---|---|---|---|---|---|---|']
+    stroki = ['| правило | случаев | + | − | ! пропуск | = | ? | 0 не размечено | помогло |', '|---|---|---|---|---|---|---|---|---|']
     for m, s in sorted(schet.items(), key=lambda x: (-sum(x[1].values()), x[0])):
-        stroki.append(f"| {m} | {sum(s.values())} | {s['+']} | {s['−']} | {s['!']} | {s['=']} | {s['?']} | {dolya(s)} |")
+        stroki.append(f"| {m} | {sum(s.values())} | {s['+']} | {s['−']} | {s['!']} | {s['=']} | {s['?']} | {s['0']} | {dolya(s)} |")
     return '\n'.join(stroki)
 
 
