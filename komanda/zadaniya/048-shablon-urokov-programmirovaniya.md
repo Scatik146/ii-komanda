@@ -39,4 +39,10 @@
 - в конце — «пополнение словаря» и навык `slovar-forto-prologa` (кандидаты новых слов `lib/prog-urok/`).
 
 ## Итог
-(заполняет исполнитель)
+04.12 02:11 по часам, Claude. teacher-workpad — ветка `zadanie-048-shablon-prog` (в main не сливала: занятие ВсОШ 04.12, Л30; сливает учитель).
+- Шаг 1: `lib/prog-urok/proba.py` + `7-klass/prog-vsosh-trenirovka/proba.json` (случаи задачи 7: лишний ход, пустой и неверный ход, мало ходов). Вывод до переделки — 67 строк, консоль 0; раздатка — 14 h2, 15 таблиц (в задании «7»: программа считает и таблицы внутри разборов).
+- Шаги 2–3: `lib/prog-urok/` — `prilozhenie.js`, `python-progon.js`, `razdatka.js`, `stil.css` (перенос `git mv`), `shablon-index.html`, `shablon-razdatka.html`, README, `drakon-list-proverka.md`, `primer/` (2 задачи). Число задач — из данных; тип `plan` ушёл в `7-klass/…/proverki.js` (`window.ProgUrokTipy`), ДРАКОН-лист переливаний остался с ним.
+- Шаг 4: `tools/sobrat-prog-urok.py <источник> <папка урока>` — пишет `tekst.js` (UROK, ZADACHI, TESTY), `index.html`, `razdatka.html`. Источник: `urok.md` (поля, таблица задач, заставка, итог, раздатка), условия, разборы, `testy_uroka.py` (`testy()`). Пример из 2 задач собран и прошёл `proba.py` (консоль 0).
+- Шаг 5: в черновик добавлены `urok.md`, `testy_uroka.py` (код тестов из `sobrat_prilozhenie.py` без изменений). ZADACHI и TESTY совпали байт в байт; `proba.py` после — `diff` пустой. `proverka-vsyo.py` — все ✔, код 0; стиль `lib/prog-urok/*.js` — замечаний нет.
+- Шаг 6: `komanda/vstavka/claude/06-urok-programmirovaniya.md`. Ждёт приёмки учителем.
+- Словарь: `…/2026-12-05-7-prog-vsosh-trenirovka/slova-048.md` — не записано, вопрос в README § 5.
