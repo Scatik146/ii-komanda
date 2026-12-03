@@ -46,3 +46,4 @@
 - Шаг 5: в черновик добавлены `urok.md`, `testy_uroka.py` (код тестов из `sobrat_prilozhenie.py` без изменений). ZADACHI и TESTY совпали байт в байт; `proba.py` после — `diff` пустой. `proverka-vsyo.py` — все ✔, код 0; стиль `lib/prog-urok/*.js` — замечаний нет.
 - Шаг 6: `komanda/vstavka/claude/06-urok-programmirovaniya.md`. Ждёт приёмки учителем.
 - Словарь: `…/2026-12-05-7-prog-vsosh-trenirovka/slova-048.md` — не записано, вопрос в README § 5.
+- 04.12 02:18 — учитель проверил ветку: «Все проверил, работает». Открыто: слияние в main (сейчас или после занятия), приёмка вставки 06, словарь.
