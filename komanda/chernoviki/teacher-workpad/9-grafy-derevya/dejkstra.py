@@ -1,5 +1,6 @@
 # Алгоритм Дейкстры: пример и задачи экрана 3 (по-фортовски: маленькие слова)
-import random, math, json, sys
+import random, math, json, sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 B = 'АБВГДЕЖЗ'
 trebuetsya_snosov = 2  # учитель 22:05: сносов в примере — не меньше двух
 XY = {'А':(0,1),'Б':(1,0),'В':(1,2),'Г':(2,1),'Д':(3,0),'Е':(3,2),'Ж':(4,1),'З':(5,1)}
@@ -106,21 +107,34 @@ def podobrat(seed, napravlen, zanyato):
                     put=put(pr, 'З'), dlina=m['З'], perebor=puti[0], zhadnyj=zh_, zhurnal=zh, rebra=len(reb))
 
 def svg(z, imya, metki=False):
+    from mesto import svobodno, kruzhok_kak_pryamoug
     ves = {(k[0],k[1]): w for k, w in z['ves'].items()}
-    o = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 300" font-family="sans-serif">',
+    o = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -20 770 330" font-family="sans-serif">',
          '<defs><marker id="s" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#335"/></marker></defs>']
-    sdelano = set()
+    dugi, seg = [], []
     for (a,b), w in ves.items():
-        if not z['napravlen'] and (b,a) in sdelano: continue
-        sdelano.add((a,b)); (x1,y1),(x2,y2) = ekran(a), ekran(b); dx,dy = x2-x1,y2-y1; r = math.hypot(dx,dy)
+        if not z['napravlen'] and (b,a) in [d[:2] for d in dugi]: continue
+        (x1,y1),(x2,y2) = ekran(a), ekran(b); dx,dy = x2-x1,y2-y1; r = math.hypot(dx,dy)
+        q = (x1+dx/r*21, y1+dy/r*21, x2-dx/r*22, y2-dy/r*22); dugi.append((a, b, w, q)); seg.append(q)
         mk = ' marker-end="url(#s)"' if z['napravlen'] else ''
-        o.append(f'<line x1="{x1+dx/r*21:.0f}" y1="{y1+dy/r*21:.0f}" x2="{x2-dx/r*22:.0f}" y2="{y2-dy/r*22:.0f}" stroke="#335" stroke-width="1.8"{mk}/>')
-        mx, my = x1+dx*0.5, y1+dy*0.5
-        o.append(f'<rect x="{mx-10}" y="{my-11}" width="20" height="20" rx="4" fill="#fff" stroke="#c96" /><text x="{mx}" y="{my+5}" text-anchor="middle" font-size="14" fill="#a40">{w}</text>')
+        o.append(f'<line x1="{q[0]:.0f}" y1="{q[1]:.0f}" x2="{q[2]:.0f}" y2="{q[3]:.0f}" stroke="#335" stroke-width="1.8"{mk}/>')
+    zan = [kruzhok_kak_pryamoug(*ekran(u), 21) for u in B]
+    for a, b, w, q in dugi:
+        for t in (0.5, 0.4, 0.6, 0.33, 0.67, 0.27, 0.73, 0.45, 0.55):
+            mx, my = q[0] + (q[2]-q[0])*t, q[1] + (q[3]-q[1])*t; r = (mx-10, my-11, mx+10, my+9)
+            if svobodno(r, seg, zan, svoj=q): break
+        else: raise SystemExit(f'нет места для веса {a}{b}')
+        zan.append(r)
+        o.append(f'<rect x="{mx-10:.0f}" y="{my-11:.0f}" width="20" height="20" rx="4" fill="#fff" stroke="#c96"/><text x="{mx:.0f}" y="{my+5:.0f}" text-anchor="middle" font-size="14" fill="#a40">{w}</text>')
     for u in B:
         x,y = ekran(u); st = u == 'А'
         o.append(f'<circle cx="{x}" cy="{y}" r="20" fill="{"#ffe08a" if st else "#fff"}" stroke="#2e9a6b" stroke-width="2.5"/><text x="{x}" y="{y+6}" text-anchor="middle" font-size="18">{u}</text>')
-        if metki: o.append(f'<text x="{x}" y="{y-26}" text-anchor="middle" font-size="15" fill="#06c">{z["metki"][u]}</text>')
+        if metki:
+            for ddx, ddy in ((0,-30),(0,34),(-34,0),(34,0),(-26,-26),(26,-26),(-26,26),(26,26)):
+                r = (x+ddx-11, y+ddy-13, x+ddx+11, y+ddy+3)
+                if svobodno(r, seg, zan): break
+            else: raise SystemExit(f'нет места для метки {u}')
+            zan.append(r); o.append(f'<text x="{x+ddx}" y="{y+ddy+1}" text-anchor="middle" font-size="15" font-weight="bold" fill="#06c">{z["metki"][u]}</text>')
     o.append('</svg>'); open(imya, 'w').write('\n'.join(o))
 
 def tablica(z):
@@ -294,6 +308,11 @@ def zadachi3():
               '| жадный', z['zhadnyj'][0], '| сносы/равн.сумм/улучш./равн.мин', z['sobytiya'])
         if not napr: print(tablica(z))
     json.dump(vse, open('zadachi3.json', 'w'), ensure_ascii=False)
+
+if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'risovat':
+    z = json.load(open('dejkstra-primer.json')); svg(z, 'dejkstra-primer.svg'); svg(z, 'dejkstra-primer-otvet.svg', True)
+    for i, q in enumerate(json.load(open('zadachi3.json')), 1): svg(q, f'zadacha3-{i}.svg')
+    sys.exit()
 
 if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'zadachi':
     zadachi3()
