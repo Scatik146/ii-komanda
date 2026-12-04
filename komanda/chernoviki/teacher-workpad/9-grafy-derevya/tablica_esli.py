@@ -52,3 +52,32 @@ if __name__ == '__main__':
     log = []; r = vychislit(F, log)
     for n, s in enumerate(log, 1): print(f'{n}) {s}')
     print('ответ в ячейке:', r); svg(F, 'esli-derevo.svg')
+
+def derevo_reshenij(imya, sred):
+    # учитель 22:43: дерево решений для формулы — чтобы идти по нему; путь для примера выделен
+    U = {'s': (330, 40, 'Среднее B2:D2 = ?'), 'q1': (330, 130, 'Среднее ≥ 4,5?'), 'l1': (130, 240, '"отлично"'),
+         'q2': (500, 240, 'Среднее ≥ 3,5?'), 'l2': (360, 350, '"хорошо"'), 'l3': (640, 350, '"надо подтянуть"')}
+    R = [('s', 'q1', ''), ('q1', 'l1', 'да'), ('q1', 'q2', 'нет'), ('q2', 'l2', 'да'), ('q2', 'l3', 'нет')]
+    put = {'s', 'q1'}; cur = 'q1'
+    for a, b in (('q1', ('l1' if sred >= 4.5 else 'q2')),):
+        put.add(b); cur = b
+    if cur == 'q2': put.add('l2' if sred >= 3.5 else 'l3')
+    o = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 390" font-family="sans-serif">']
+    for a, b, t in R:
+        (x1, y1, _), (x2, y2, _) = U[a], U[b]; na = a in put and b in put
+        o.append(f'<line x1="{x1}" y1="{y1 + 16}" x2="{x2}" y2="{y2 - 16}" stroke="{"#d60" if na else "#335"}" stroke-width="{4 if na else 1.8}"/>')
+    for a, b, t in R:
+        if not t: continue
+        (x1, y1, _), (x2, y2, _) = U[a], U[b]; mx, my = (x1 + x2) / 2, (y1 + y2) / 2
+        dx = -34 if x2 < x1 else 14
+        o.append(f'<text x="{mx + dx:.0f}" y="{my:.0f}" font-size="15" font-weight="bold" fill="{"#2e9a6b" if t == "да" else "#b00"}">{t}</text>')
+    for k, (x, y, p) in U.items():
+        w = 10 * len(p) + 24; vopr = k.startswith('q'); na = k in put
+        if k == 's': p = f'Среднее B2:D2 = {sred:g}'; w = 10 * len(p) + 24
+        o.append(f'<rect x="{x - w / 2:.0f}" y="{y - 16}" width="{w}" height="32" rx="{4 if vopr else 14}" fill="{"#fff3d6" if na else "#fff"}" stroke="{"#d60" if na else ("#06c" if vopr else "#2e9a6b")}" stroke-width="{3 if na else 2}"/>'
+                 f'<text x="{x}" y="{y + 5}" text-anchor="middle" font-size="15">{p}</text>')
+    o.append('</svg>'); open(imya, 'w').write('\n'.join(o))
+    return sorted(put)
+
+if __name__ == '__main__':
+    print('путь по дереву решений:', derevo_reshenij('esli-reshenie.svg', sum(YACH.values()) / len(YACH)))
