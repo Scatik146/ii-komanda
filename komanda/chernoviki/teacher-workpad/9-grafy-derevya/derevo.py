@@ -118,6 +118,35 @@ def svg_derevo(t, imya, nomera=True):
             zan.append(r); o.append(f'<text x="{xx + ddx}" y="{yy + ddy}" font-size="13" fill="#a40">{nom[i]}</text>')
     o.append('</svg>'); open(imya, 'w').write('\n'.join(o))
 
+def poryadok_polnoj(t):
+    # номер действия: больший уровень скобок раньше, при равном — слева направо (учитель 22:31)
+    nom, _ = nomera_skobok(t); ur = {}
+    for i, x in enumerate(t):
+        if x in PRI: ur[i] = nom[max(k for k in range(i) if t[k] == '(' and para(t, k) > i)]
+    return {i: n for n, i in enumerate(sorted(ur, key=lambda i: (-ur[i], i)), 1)}
+
+def svg_skobki(s, imya):
+    # учитель 22:31–22:33: чем меньше номер — тем больше скобка; номер — в нижнем индексе скобки
+    # (+N у открывающей, −N у закрывающей); над действием — номер в кружке
+    t = tokeny(s); nom, _ = nomera_skobok(t); por = poryadok_polnoj(t)
+    cv = ['#555', '#06c', '#2e9a6b', '#c60', '#a0a', '#b00', '#088']
+    C = 72; x, o = 12, []
+    for i, (tok, n) in enumerate(zip(t, nom)):
+        zn = {'*': '×', '/': ':', '-': '−'}.get(tok, tok)
+        if tok in '()':
+            fs = max(22, 52 - 6 * n); base = C + 0.30 * fs; w = 0.36 * fs
+            o.append(f'<text x="{x}" y="{base:.0f}" font-size="{fs}" fill="{cv[n % 7]}">{zn}</text>')
+            ind = ('+' if tok == '(' else '−') + str(n)
+            o.append(f'<text x="{x + w:.0f}" y="{base + 0.22 * fs + 6:.0f}" font-size="13" font-weight="bold" fill="{cv[n % 7]}">{ind}</text>')
+            x += w + 20
+        elif tok in PRI:
+            cx = x + 12
+            o.append(f'<circle cx="{cx}" cy="22" r="12" fill="#fff" stroke="#a40" stroke-width="2"/><text x="{cx}" y="27" text-anchor="middle" font-size="14" fill="#a40">{por[i]}</text>')
+            o.append(f'<text x="{cx}" y="{C + 8}" text-anchor="middle" font-size="24">{zn}</text>'); x += 26
+        else:
+            o.append(f'<text x="{x + 2}" y="{C + 8}" font-size="24">{zn}</text>'); x += 14 * len(zn) + 6
+    open(imya, 'w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {x + 12:.0f} 130" font-family="sans-serif">' + ''.join(o) + '</svg>')
+
 def nomera_skobok(t):
     # учитель 22:27: внешние скобки — уровень 0; «(» — +1, «)» — −1; из нуля приходим в ноль
     c, out = -1, []
@@ -155,6 +184,7 @@ if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'polnaya':
     print('польская:', p); print('функциональная:', funkc(d))
     v = (eval(s), po_polskoj(p), znach(d)); print('значение:', v); assert len(set(v)) == 1
     if len(sys.argv) > 3: svg_derevo(t, sys.argv[3], nomera=False)
+    if len(sys.argv) > 4: svg_skobki(s, sys.argv[4])
     sys.exit()
 
 if __name__ == '__main__':
@@ -169,3 +199,4 @@ if __name__ == '__main__':
     print('LCR по дереву (для ученика):', lcr(d))
     print('последняя:', d[0], '| польская:', p); print('функциональная:', funkc(d))
     v = (eval(s.replace('−', '-')), po_polskoj(p), znach(d)); print('значение eval/польская/дерево:', v); assert len(set(v)) == 1
+
