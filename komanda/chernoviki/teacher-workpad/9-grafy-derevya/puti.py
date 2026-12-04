@@ -64,3 +64,11 @@ def sloi(dugi, istok, poryadok):
 
 def chisla_poryadok(dugi, istok, poryadok):
     return list(chisla(dugi, istok, poryadok).keys())
+
+def cherez_kruzhki(dugi, istok, stok, x, poryadok):
+    # 1) обычный счёт до x; 2) кружки — x и всё, куда дойти из x;
+    # 3) в кружочный узел (кроме x) берём только стрелки из кружочных — остальные зачёркнуты
+    kr = potomki(dugi, x)
+    zach = [(a, b) for a, b in dugi if b in kr and b != x and a not in kr]
+    ost = [d for d in dugi if d not in zach]
+    return kr, zach, chisla(ost, istok, poryadok)[stok]
