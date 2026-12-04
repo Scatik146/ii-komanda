@@ -42,7 +42,7 @@ def elementy(s):
             x, y, r = kruzhki(e)[0]
             if 'fill="none"' not in e: out.append(('ф', (x - r*0.7, y - r*0.7, x + r*0.7, y + r*0.7)))
         elif e.startswith('<rect'):
-            g = dict(re.findall(r'(\w+)="([-\d.]+)"', e))
+            g = dict(re.findall(r'(?<![\w-])(\w+)="([-\d.]+)"', e))  # не путать width и stroke-width
             if 'width' in g and 'x' in g and 'fill="none"' not in e:
                 x, y, w, h = (float(g[k]) for k in ('x', 'y', 'width', 'height'))
                 if w < 200: out.append(('ф', (x, y, x + w, y + h)))
