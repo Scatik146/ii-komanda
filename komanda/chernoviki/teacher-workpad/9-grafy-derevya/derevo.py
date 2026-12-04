@@ -48,6 +48,10 @@ def algebr(d):
     if not isinstance(r, str) and PRI[r[0]] <= PRI[c]: R = f'({R})'
     return f'{L}{c}{R}'
 
+def lcr(d):
+    # учитель 22:25: восстанавливаем LCR — со скобками обязательно (каждое действие в скобках)
+    return d if isinstance(d, str) else f'({lcr(d[1])} {d[0]} {lcr(d[2])})'
+
 def polskaya(d):
     return d if isinstance(d, str) else f'{polskaya(d[1])} {polskaya(d[2])} {d[0]}'
 
@@ -114,6 +118,45 @@ def svg_derevo(t, imya, nomera=True):
             zan.append(r); o.append(f'<text x="{xx + ddx}" y="{yy + ddy}" font-size="13" fill="#a40">{nom[i]}</text>')
     o.append('</svg>'); open(imya, 'w').write('\n'.join(o))
 
+def nomera_skobok(t):
+    # учитель 22:27: внешние скобки — уровень 0; «(» — +1, «)» — −1; из нуля приходим в ноль
+    c, out = -1, []
+    for x in t:
+        if x == '(': c += 1; out.append(c)
+        elif x == ')': out.append(c); c -= 1
+        else: out.append(None)
+    return out, c
+
+def polnaya_zapis_ok(t):
+    # каждое действие — в своих скобках: внутри каждой пары ровно одно действие на её уровне
+    for i, x in enumerate(t):
+        if x == '(':
+            j = para(t, i); g, n = 0, 0
+            for k in range(i + 1, j):
+                g += t[k] == '('; g -= t[k] == ')'
+                n += g == 0 and t[k] in PRI
+            if n != 1: return False
+    return t[0] == '(' and para(t, 0) == len(t) - 1
+
+def s_nomerami(t):
+    nom, _ = nomera_skobok(t)
+    return ' '.join(f'{x}{n}' if n is not None else x for x, n in zip(t, nom))
+
+if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'polnaya':
+    s = sys.argv[2]; t = tokeny(s); nom, kon = nomera_skobok(t)
+    assert polnaya_zapis_ok(t), 'не каждое действие в своих скобках'
+    assert nom[0] == 0 and nom[-1] == 0 and kon == -1, 'из нуля не пришли в ноль'
+    d = derevo(t); p = polskaya(d); uz = uzly_po_tokenam(t)
+    ur = {i: nom[i0] for i in uz for i0 in [max(k for k in range(i) if t[k] == '(' and para(t, k) > i)]}
+    por = sorted(uz, key=lambda i: (-ur[i], i))
+    print('выражение:', s); print('номера скобок:', s_nomerami(t))
+    print('порядок:', ' ; '.join(f'{n}) {t[i]} (ур. {ur[i]}) = {str(znach(uz[i])).rstrip("0").rstrip(".")}' for n, i in enumerate(por, 1)))
+    print('LCR по дереву:', lcr(d), '| совпадает' if lcr(d).replace(' ', '') == s.replace(' ', '') else '| НЕ СОВПАДАЕТ')
+    print('польская:', p); print('функциональная:', funkc(d))
+    v = (eval(s), po_polskoj(p), znach(d)); print('значение:', v); assert len(set(v)) == 1
+    if len(sys.argv) > 3: svg_derevo(t, sys.argv[3], nomera=False)
+    sys.exit()
+
 if __name__ == '__main__':
     s = sys.argv[1]; t = tokeny(s); d = derevo(t); p = polskaya(d)
     print('выражение', s)
@@ -123,5 +166,6 @@ if __name__ == '__main__':
     assert shkolnyj_poryadok(t)[-1][0] == poslednyaya(t, 0, len(t) - 1)[0], 'последнее по порядку ≠ корень дерева'
     if len(sys.argv) > 2: svg_derevo(t, sys.argv[2])
     a = algebr(d); print('алгебраическая по дереву:', a, '| совпадает с исходной' if a == s.replace(' ', '') else '| ОТЛИЧАЕТСЯ — в исходной лишние скобки')
+    print('LCR по дереву (для ученика):', lcr(d))
     print('последняя:', d[0], '| польская:', p); print('функциональная:', funkc(d))
     v = (eval(s.replace('−', '-')), po_polskoj(p), znach(d)); print('значение eval/польская/дерево:', v); assert len(set(v)) == 1
