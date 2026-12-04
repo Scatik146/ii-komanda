@@ -265,3 +265,35 @@ def proverit_dve_chasti(ves):
 if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'dve':
     z = json.load(open('dejkstra-primer.json')); ves = {(k[0], k[1]): w for k, w in z['ves'].items()}
     for x, (r, p, ok) in proverit_dve_chasti(ves).items(): print(x, 'две части', r, '| перебор', p, '| совпало' if ok else '| НЕ совпало')
+
+def varianty(ves, obych):
+    # X для «без» и «через»: ответ отличается от обычного; «через» — правило учителя = перебор
+    bez_, cer_ = [], []
+    for x in 'БВГДЕЖ':
+        b = min((dd for dd, _ in vse_puti(bez(ves, x), 'А', 'З')), default=None)
+        if b is not None and b != obych and tablica_shagov(bez(ves, x), 'А', 'З')[1] == b: bez_.append((x, b))
+        p = min((dd for dd, q in vse_puti(ves, 'А', 'З') if x in q), default=None)
+        if p is not None and p != obych and tablica_uchitelya(ves, 'А', 'З', x)[1] == p: cer_.append((x, p))
+    return bez_, cer_
+
+def zadachi3():
+    vse, zan = [], {13, 16, 19}
+    for i, napr in enumerate([False, False, True, True], 1):
+        for seed in range(100*i, 100*i + 400):
+            z = podobrat(seed, napr, zan)
+            if not z: continue
+            ves = {(k[0], k[1]): w for k, w in z['ves'].items()}
+            bz, cz = varianty(ves, z['dlina'])
+            par = [(b, c) for b in bz for c in cz if b[0] != c[0] and len({z['dlina'], b[1], c[1]}) == 3 and not ({b[1], c[1]} & zan)]
+            if par: break
+        assert par, ('нет задачи', i)
+        b, c = par[0]; z['bez'], z['cherez'] = b, c; z['sobytiya'] = sobytiya(ves, 'А', 'З')
+        zan |= {z['dlina'], b[1], c[1]}; vse.append(z)
+        svg(z, f'zadacha3-{i}.svg')
+        print(f'3-{i}', 'направл.' if napr else 'ненаправл.', '| рёбер', z['rebra'], '| ответ', z['dlina'], z['put'], '| без', b, '| через', c,
+              '| жадный', z['zhadnyj'][0], '| сносы/равн.сумм/улучш./равн.мин', z['sobytiya'])
+        if not napr: print(tablica(z))
+    json.dump(vse, open('zadachi3.json', 'w'), ensure_ascii=False)
+
+if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'zadachi':
+    zadachi3()
