@@ -91,8 +91,8 @@ def celi():
 def prolog_swipl():
     tablicy = None
     if shutil.which('swipl'):
-        cel = 'forall(member(V-S, %s), (call(V, S, T), format("~w ~w~n", [S, T])))' % \
-              '[' + ', '.join("%s-'%s'" % c for c in celi()) + ']'
+        spisok = '[' + ', '.join("%s-'%s'" % c for c in celi()) + ']'
+        cel = 'forall(member(V-S, %s), (call(V, S, T), format("~w ~w~n", [S, T])))' % spisok
         r = subprocess.run(['swipl', '-q', '-g', cel, '-t', 'halt'] + [str(ETALON / f) for f in FAJLY],
                            capture_output=True, text=True)
         if not r.stdout.strip():
