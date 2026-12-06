@@ -95,6 +95,9 @@ def prolog_swipl():
               '[' + ', '.join("%s-'%s'" % c for c in celi()) + ']'
         r = subprocess.run(['swipl', '-q', '-g', cel, '-t', 'halt'] + [str(ETALON / f) for f in FAJLY],
                            capture_output=True, text=True)
+        if not r.stdout.strip():
+            print('Б: swipl есть, но ответ пуст; код', r.returncode, '| ошибка Пролога:')
+            print(r.stderr.strip()[:2000] or '(пусто)')
         tablicy = {s: list(ast.literal_eval(t)) for s, t in (x.split(' ', 1) for x in r.stdout.splitlines())}
     return tablicy
 
@@ -119,7 +122,7 @@ def sverit(tablicy):
         print('Б, таблицы против Пролога: слов', len(celi()), '| расходятся', len(rashod), rashod or '')
         otvet = trit.НЕТ if rashod else trit.ДА
     else:
-        print('Б, таблицы против Пролога: не знаю (нет swipl и не дан путь к drakon-graf)')
+        print('Б, таблицы против Пролога: не знаю (таблиц Пролога нет: swipl нет, его ответ пуст или не дан путь к drakon-graf)')
     return otvet
 
 
