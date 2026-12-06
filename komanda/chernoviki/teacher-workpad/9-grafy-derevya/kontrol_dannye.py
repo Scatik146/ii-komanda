@@ -1,0 +1,134 @@
+# Данные контрольной «Графы и деревья» (урок 5, задание 049): 4 варианта × 4 задачи теми же генераторами, что уроки 1–4.
+# Решения учителя 07.12: экран и печать; 4 задачи — по одной на урок; 4 варианта; 3 попытки, место первой ошибки.
+# Задача 1 — пути «без X» (zadachi1.podobrat), 2 — волна в лабиринте 6×6 (volna), 3 — Дейкстра «через X», ненаправленный
+# граф таблицей цен, как в ОГЭ (dejkstra), 4 — дерево выражения (derevo). Ответы не повторяют уроки; у Дейкстры нет равных
+# минимумов (иначе таблица ученика может законно отличаться). Запуск: python3 kontrol_dannye.py <папка урока>
+import sys, json, os, random; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import zadachi1 as Z1, volna as V, dejkstra as D, derevo as T, urok4_dannye as U4
+from puti import perebor
+
+PAPKA = os.path.dirname(os.path.abspath(__file__))
+
+# chitat: json из папки черновика
+def chitat(f):
+    return json.load(open(os.path.join(PAPKA, f)))
+
+# ---------- задача 1: пути без X ----------
+# zanyato1: ответы урока 1 (пример и задачи) — в контрольной их не повторяем
+def zanyato1():
+    z = {165, 15, 33}
+    for q in chitat('zadachi1.json'): z |= {q['vse'], q['bez'][1], q['cherez'][2]}
+    return z
+
+# puti: сеть варианта i с вопросом «без X»; ответ не из zan
+def puti(i, zan):
+    for seed in range(300 + 40 * i, 300 + 40 * i + 400):
+        z = Z1.podobrat(13, seed, zan, 20, 99)
+        est = bool(z) and 20 <= z['bez'][1] <= 70 and z['bez'][1] not in zan
+        if est: break
+    assert est, ('нет сети', i)
+    zan |= {z['vse'], z['bez'][1]}
+    return dict(uzly=z['uzly'], dugi=z['dugi'], xy={u: list(v) for u, v in z['xy'].items()},
+                vopros=dict(vid='bez', x=z['bez'][0]), otvet=z['bez'][1])
+
+# ---------- задача 2: волна в лабиринте ----------
+# labirint: лабиринт 6×6 варианта i: один сундук в 9–10 шагах, комната сундука не из zan
+def labirint(i, start, zan):
+    est = False
+    for seed in range(1, 6000):
+        r = random.Random(9000 + 100 * i + seed)
+        reb = V.dobavit_petli(6, V.ostov(6, r), 5, r); ch, v = V.volna(6, reb, start)
+        m = max(ch.values()); far = [k for k in ch if ch[k] == m]
+        est = len(far) == 1 and 9 <= m <= 10 and V.imya(far[0]) not in zan
+        if est: break
+    assert est, ('нет лабиринта', i)
+    assert V.proverka(6, reb, start) == ch
+    zan |= {V.imya(far[0])}
+    return dict(vid='labirint', n=6, rebra=[sorted(e) for e in reb], start=V.imya(start),
+                ch={V.imya(k): d for k, d in ch.items()}, sunduk=V.imya(far[0]), shagov=m)
+
+# ---------- задача 3: Дейкстра через X ----------
+# obnovit: строка от вершины u — накопленная + цена ребра, если меньше (способ учителя)
+def obnovit(ves, zn, f, u):
+    for v in D.B:
+        w = ves.get((u, v))
+        if v not in f and w is not None and (v not in zn or zn[u] + w < zn[v]): zn[v] = zn[u] + w
+
+# minimum: [вершина, одна ли] — минимум строки до цели c (через x: в З раньше x не идём)
+def minimum(zn, f, c, x):
+    kand = [v for v in D.B if v not in f and v in zn and not (c == x and v == 'З')]
+    m = min(zn[v] for v in kand)
+    return [min(kand, key=lambda v: (zn[v], v)), sum(1 for v in kand if zn[v] == m) == 1]
+
+# odni_minimumy: в каждой строке таблицы учителя «через x» минимум один (повтор цикла tablica_uchitelya)
+def odni_minimumy(ves, x):
+    zn, f, odin = {'А': 0}, ['А'], True
+    for c in [x, 'З']:
+        zn = {v: zn[v] for v in f} if c == 'З' else zn
+        while f[-1] != c and odin:
+            obnovit(ves, zn, f, f[-1]); v, odin = minimum(zn, f, c, x); f.append(v)
+    return odin
+
+# bez_nichej: равных минимумов нет и ответ есть
+def bez_nichej(ves, x):
+    return D.tablica_uchitelya(ves, 'А', 'З', x)[1] is not None and odni_minimumy(ves, x)
+
+# dejkstra: ненаправленный граф варианта i с вопросом «через X»; ответ не из zan, без равных минимумов
+def dejkstra(i, zan):
+    for seed in range(7000 + 300 * i, 7000 + 300 * i + 300):
+        z = D.podobrat(seed, False, zan)
+        if not z: continue
+        ves = {(k[0], k[1]): w for k, w in z['ves'].items()}
+        _, cz = D.varianty(ves, z['dlina'])
+        cz = [c for c in cz if c[1] not in zan and bez_nichej(ves, c[0])]
+        if cz: break
+    assert cz, ('нет графа', i)
+    x, otv = cz[0]; zan |= {z['dlina'], otv}
+    stroki = D.tablica_uchitelya(ves, 'А', 'З', x)[0]
+    return dict(uzly=D.B, xy={u: list(D.XY[u]) for u in D.B}, ves={k: w for k, w in z['ves'].items() if D.B.index(k[0]) < D.B.index(k[1])},
+                napravlen=False, start='А', cel='З', vid='tablica', vopros=dict(vid='cherez', x=x), otvet=otv, strok=len(stroki))
+
+# zanyato3: ответы урока 3 — в контрольной их не повторяем
+def zanyato3():
+    z = {13, 16, 19}
+    for q in chitat('zadachi3.json'): z |= {q['dlina'], q['bez'][1], q['cherez'][1]}
+    return z
+
+# ---------- задача 4: дерево выражения ----------
+VYRAZHENIYA = ['(((9-3)*(4+2))-(20/(7-2)))', '((5+(36/(11-2)))*(8-(2+3)))',
+               '(((14-6)/2)+((3*5)-(10-4)))', '((72/((5-1)*3))+(4*(9-7)))']
+
+# derevo: выражение в формате урока 4 (urok4_dannye.vyrazhenie: номера скобок, порядок действий, дерево, записи, стек);
+# значение проверено трижды (eval, польская, дерево) там же
+def derevo(s):
+    t = T.tokeny(s); d = T.derevo(t)
+    pz = ' '.join(U4.zn(x) for x in T.polskaya(d).split())
+    return U4.vyrazhenie(s, int(eval(s)), pz, T.funkc(d))
+
+# ---------- сборка ----------
+# varianty: 4 варианта по 4 задачи
+def varianty():
+    z1, z2, z3 = zanyato1(), {'Д3', 8} | {q['shagov'] for q in chitat('zadachi2.json')} | {q['sunduk'] for q in chitat('zadachi2.json')}, zanyato3()
+    starty = [14, 21, 15, 20]   # как в уроке: старт не в углу, сундук в 9–10 шагах
+    return [dict(puti=puti(i, z1), volna=labirint(i, starty[i], z2), dejkstra=dejkstra(i, z3), derevo=derevo(VYRAZHENIYA[i]))
+            for i in range(4)]
+
+# slovo_varianta: слово JS варианта i
+def slovo_varianta(i, v):
+    return '// variant%d: вариант %d\nfunction variant%d() {\n  return JSON.parse(%s);\n}\n' % (i, i, i, json.dumps(json.dumps(v, ensure_ascii=False), ensure_ascii=False))
+
+# slova: текст dannye.js
+def slova(vv):
+    o = ['// Собрано программой ii-komanda komanda/chernoviki/teacher-workpad/9-grafy-derevya/kontrol_dannye.py — руками не править.',
+         '// Варианты контрольной: puti — сеть и вопрос «без X»; volna — лабиринт 6×6; dejkstra — граф «через X»; derevo — выражение.']
+    o += [slovo_varianta(i, v) for i, v in enumerate(vv, 1)]
+    o.append('window.DANNYE_URKA = { varianty: [%s] };\n' % ', '.join('variant%d()' % i for i in range(1, 5)))
+    return '\n'.join(o)
+
+if __name__ == '__main__':
+    vv = varianty()
+    open(os.path.join(sys.argv[1], 'dannye.js'), 'w').write(slova(vv))
+    for i, v in enumerate(vv, 1):
+        print('вариант', i, '| пути без', v['puti']['vopros']['x'], v['puti']['otvet'], '| волна', v['volna']['start'], '→', v['volna']['sunduk'],
+              v['volna']['shagov'], '| Дейкстра через', v['dejkstra']['vopros']['x'], v['dejkstra']['otvet'], 'строк', v['dejkstra']['strok'],
+              '| дерево', v['derevo']['otvet'], v['derevo']['polsk'])
