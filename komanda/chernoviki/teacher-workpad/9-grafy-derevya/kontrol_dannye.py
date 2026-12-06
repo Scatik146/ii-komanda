@@ -20,16 +20,28 @@ def zanyato1():
     for q in chitat('zadachi1.json'): z |= {q['vse'], q['bez'][1], q['cherez'][2]}
     return z
 
-# puti: сеть варианта i с вопросом «без X»; ответ не из zan
-def puti(i, zan):
+# VIDY: по варианту — вопрос задачи 1 (пути) и задачи 3 (Дейкстра); учитель 07.12 01:31: «Вариант 1 и Вариант 3 - все обычное
+# (он для слабых), вариант 2 - задача 2 [уточнено: 1] без Х задача три - обычная, вариант 4 - задача 1 с обязательным х задача 3 с обязательным х»
+VIDY = [('vse', 'vse'), ('bez', 'vse'), ('vse', 'vse'), ('cherez', 'cherez')]
+
+# vopros_putej: [x, ответ] сети z по виду вопроса (cherez — счёт сверен с перебором в zadachi1)
+def vopros_putej(z, vid):
+    vse = {'vse': [None, z['vse']], 'bez': z['bez'], 'cherez': [z['cherez'][0], z['cherez'][2]]}
+    return vse[vid]
+
+# DIAPAZON: ответ задачи 1 по виду вопроса (урок 1: обычный 62–165, без и через — 12–69)
+DIAPAZON = {'vse': (40, 130), 'bez': (15, 70), 'cherez': (15, 70)}
+
+# puti: сеть варианта i с вопросом vid; ответ в DIAPAZON и не из zan
+def puti(i, zan, vid):
     for seed in range(300 + 40 * i, 300 + 40 * i + 400):
         z = Z1.podobrat(13, seed, zan, 20, 99)
-        est = bool(z) and 20 <= z['bez'][1] <= 70 and z['bez'][1] not in zan
+        est = bool(z) and z['cherez'][2] == z['cherez_perebor'] and DIAPAZON[vid][0] <= vopros_putej(z, vid)[1] <= DIAPAZON[vid][1] and vopros_putej(z, vid)[1] not in zan
         if est: break
     assert est, ('нет сети', i)
-    zan |= {z['vse'], z['bez'][1]}
+    x, otv = vopros_putej(z, vid); zan |= {otv}
     return dict(uzly=z['uzly'], dugi=z['dugi'], xy={u: list(v) for u, v in z['xy'].items()},
-                vopros=dict(vid='bez', x=z['bez'][0]), otvet=z['bez'][1])
+                vopros=dict(vid=vid, x=x) if x else dict(vid=vid), otvet=otv)
 
 # ---------- задача 2: волна в лабиринте ----------
 # labirint: лабиринт 6×6 варианта i: один сундук в 9–10 шагах, комната сундука не из zan
@@ -63,8 +75,8 @@ def minimum(zn, f, c, x):
 # odni_minimumy: в каждой строке таблицы учителя «через x» минимум один (повтор цикла tablica_uchitelya)
 def odni_minimumy(ves, x):
     zn, f, odin = {'А': 0}, ['А'], True
-    for c in [x, 'З']:
-        zn = {v: zn[v] for v in f} if c == 'З' else zn
+    for c in ([x, 'З'] if x else ['З']):
+        zn = {v: zn[v] for v in f} if c == 'З' and x else zn
         while f[-1] != c and odin:
             obnovit(ves, zn, f, f[-1]); v, odin = minimum(zn, f, c, x); f.append(v)
     return odin
@@ -73,20 +85,24 @@ def odni_minimumy(ves, x):
 def bez_nichej(ves, x):
     return D.tablica_uchitelya(ves, 'А', 'З', x)[1] is not None and odni_minimumy(ves, x)
 
-# dejkstra: ненаправленный граф варианта i с вопросом «через X»; ответ не из zan, без равных минимумов
-def dejkstra(i, zan):
+# vopros_dejkstry: [[x, ответ], …] графа: обычный — один (x = None), через X — подходящие X из dejkstra.varianty
+def vopros_dejkstry(ves, z, vid):
+    return [[None, z['dlina']]] if vid == 'vse' else [list(c) for c in D.varianty(ves, z['dlina'])[1]]
+
+# dejkstra: ненаправленный граф варианта i с вопросом vid; ответ не из zan; через X — без равных минимумов
+# (обычный: ничьи почти всегда — 0 из 33 000 графов; проверка берёт вершину, которую обвёл ученик — proverka.js kakObvel)
+def dejkstra(i, zan, vid):
     for seed in range(7000 + 300 * i, 7000 + 300 * i + 300):
         z = D.podobrat(seed, False, zan)
         if not z: continue
         ves = {(k[0], k[1]): w for k, w in z['ves'].items()}
-        _, cz = D.varianty(ves, z['dlina'])
-        cz = [c for c in cz if c[1] not in zan and bez_nichej(ves, c[0])]
+        cz = [c for c in vopros_dejkstry(ves, z, vid) if c[1] not in zan and (vid == 'vse' or bez_nichej(ves, c[0]))]
         if cz: break
     assert cz, ('нет графа', i)
     x, otv = cz[0]; zan |= {z['dlina'], otv}
     stroki = D.tablica_uchitelya(ves, 'А', 'З', x)[0]
     return dict(uzly=D.B, xy={u: list(D.XY[u]) for u in D.B}, ves={k: w for k, w in z['ves'].items() if D.B.index(k[0]) < D.B.index(k[1])},
-                napravlen=False, start='А', cel='З', vid='tablica', vopros=dict(vid='cherez', x=x), otvet=otv, strok=len(stroki))
+                napravlen=False, start='А', cel='З', vid='tablica', vopros=dict(vid=vid, x=x) if x else dict(vid=vid), otvet=otv, strok=len(stroki))
 
 # zanyato3: ответы урока 3 — в контрольной их не повторяем
 def zanyato3():
@@ -108,9 +124,9 @@ def derevo(s):
 # ---------- сборка ----------
 # varianty: 4 варианта по 4 задачи
 def varianty():
-    z1, z2, z3 = zanyato1(), {'Д3', 8} | {q['shagov'] for q in chitat('zadachi2.json')} | {q['sunduk'] for q in chitat('zadachi2.json')}, zanyato3()
+    z1, z2, z3 = zanyato1(), {'Д3', 8} | {q['shagov'] for q in chitat('zadachi2.json')} | {q['sunduk'] for q in chitat('zadachi2.json')}, set()   # Дейкстра: ответы не повторяют только другие варианты (07.12: с уроком 3 за 300 попыток не нашлось)
     starty = [14, 21, 15, 20]   # как в уроке: старт не в углу, сундук в 9–10 шагах
-    return [dict(puti=puti(i, z1), volna=labirint(i, starty[i], z2), dejkstra=dejkstra(i, z3), derevo=derevo(VYRAZHENIYA[i]))
+    return [dict(puti=puti(i, z1, VIDY[i][0]), volna=labirint(i, starty[i], z2), dejkstra=dejkstra(i, z3, VIDY[i][1]), derevo=derevo(VYRAZHENIYA[i]))
             for i in range(4)]
 
 # slovo_varianta: слово JS варианта i
@@ -129,6 +145,6 @@ if __name__ == '__main__':
     vv = varianty()
     open(os.path.join(sys.argv[1], 'dannye.js'), 'w').write(slova(vv))
     for i, v in enumerate(vv, 1):
-        print('вариант', i, '| пути без', v['puti']['vopros']['x'], v['puti']['otvet'], '| волна', v['volna']['start'], '→', v['volna']['sunduk'],
-              v['volna']['shagov'], '| Дейкстра через', v['dejkstra']['vopros']['x'], v['dejkstra']['otvet'], 'строк', v['dejkstra']['strok'],
+        print('вариант', i, '| пути', v['puti']['vopros'], v['puti']['otvet'], '| волна', v['volna']['start'], '→', v['volna']['sunduk'],
+              v['volna']['shagov'], '| Дейкстра', v['dejkstra']['vopros'], v['dejkstra']['otvet'], 'строк', v['dejkstra']['strok'],
               '| дерево', v['derevo']['otvet'], v['derevo']['polsk'])
