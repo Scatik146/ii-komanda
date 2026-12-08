@@ -8,7 +8,7 @@ from pathlib import Path
 ZDES = Path(__file__).parent / "chast-1-bit"
 PRILOZHENIE = ZDES / "P-dlya-lyubopytnyh.md"
 FAJLY = {"А": "A-osnova.md", "Б": "B-zakony.md", "В": "V-bazisy.md",
-         "Г": "G-matematika.md", "Д": "D-zhegalkin.md", "Е": "E-shemy.md"}
+         "0": "0-shag.md", "Г": "G-matematika.md", "Д": "D-zhegalkin.md", "Е": "E-shemy.md"}
 
 
 # stroki_tablicy: строки таблицы П.1 как списки ячеек (без шапки и черты)
@@ -98,7 +98,7 @@ def biografii(tekst):
     for c in chasti:
         imya = c.split(" {#")[0]
         gde = re.findall(r"Где у нас:.*", c)
-        otvet.append((imya, re.findall(r"\[([А-Е]\.\d)\]", gde[0] if gde else "")))
+        otvet.append((imya, re.findall(r"\[([0А-Е]\.\d+)\]", gde[0] if gde else "")))
     return otvet
 
 

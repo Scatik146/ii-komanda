@@ -71,7 +71,7 @@ itogi["отрезки Г.4"] = otrezki_G4()
 
 - leksemy — нижний — строка формулы → список знаков — (встроенные)
 - operand — нижний — буква, константа, ¬… или скобка — vyrazhenie
-- vyrazhenie — средний — разбор по ступеням А.1, стрелка справа налево — operand, STUPEN, DEJSTVIE
+- vyrazhenie — средний — разбор по ступеням 0.10, стрелка справа налево — operand, STUPEN, DEJSTVIE
 - vektor — средний — значения формулы на всех наборах — leksemy, vyrazhenie
 - ravenstvo_verno — средний — все части «A = B = C» дают один вектор — vektor
 - tolko_formula — нижний — в ячейке только знаки логики — (встроенные)
