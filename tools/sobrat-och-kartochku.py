@@ -14,7 +14,7 @@ FORMA = pathlib.Path('komanda/vstavka/claude/03-pravila-och-rabochie.md')
 KARTOCHKA = pathlib.Path('komanda/vstavka/claude/03-och-kartochka.md')
 RAZDELY = ['3', '10', '11']
 SHAPKA = ('# Карточка ОЧ — на каждый ответ\n\n'
-          '**Собрано программой** `tools/sobrat-och-kartochku.py` из `03-pravila-och-rabochie.md` (§ 3, 10, 11); '
+          '**Собрано программой** `tools/sobrat-och-kartochku.py` из `03-pravila-och-rabochie.md` (§ 3, 10, 11 и пункты [слой 1]); '
           'руками не править. Рабочая форма целиком — на воротах (публикация, каталог, «готово», экспертиза) '
           'и после паузы больше получаса. Расходится с формой — верна форма; с листком Е.8 — верен листок.\n\n')
 
@@ -25,10 +25,23 @@ def razdely(tekst):
     return {re.match(r'## (\d+)\.', k).group(1): k.rstrip() + '\n' for k in kuski if re.match(r'## \d+\. ', k)}
 
 
-# sobrat: шапка и нужные разделы по порядку
+# sloj_1: пункты с меткой [слой 1] из других разделов (учитель 13.12 00:32) — пункт вместе с его строками-продолжениями
+def sloj_1(vse):
+    punkty = []
+    for n, tekst in vse.items():
+        if n in RAZDELY:
+            continue
+        for punkt in re.split(r'(?m)^(?=- )', tekst):
+            if '[слой 1]' in punkt and punkt.startswith('- '):
+                punkty.append(punkt.rstrip() + f' (форма § {n})')
+    return ('## Слой 1 из других разделов\n\n' + '\n'.join(punkty) + '\n') if punkty else ''
+
+
+# sobrat: шапка, нужные разделы по порядку и слой 1 из остальных
 def sobrat(tekst):
     vse = razdely(tekst)
-    return SHAPKA + '\n---\n\n'.join(vse[n] for n in RAZDELY)
+    chasti = [vse[n] for n in RAZDELY] + [x for x in [sloj_1(vse)] if x]
+    return SHAPKA + '\n---\n\n'.join(chasti)
 
 
 if __name__ == '__main__':
