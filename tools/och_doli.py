@@ -49,6 +49,12 @@ def znak_itoga(yachejka):
     return najdeno.group(0) if najdeno else '0'
 
 
+# kto_nashel: кто нашёл пропуск — пометка в ячейке итога «! нашёл: сама | учитель | эксперт» (учитель 13.12 00:28); нет пометки — «не сказано»
+def kto_nashel(yachejka):
+    najdeno = re.search(r'нашл?[ёе]?л?а?:\s*(сама|учитель|эксперт)', yachejka)
+    return najdeno.group(1) if najdeno else 'не сказано'
+
+
 # dubli: кандидат-дубль → строки листка (столбец «Решение» файла кандидатов: «дубль Л16, Л28»)
 def dubli(tekst):
     karta = {}
@@ -97,6 +103,12 @@ def glavnoe():
     tekst = (f"Случаев в журнале: {len(stroki)}.\n\n" + tablica(schet) +
              "\n\nСтроки листка, которые ещё не применялись: " + ', '.join(f'Л{n}' for n in ne_primenyalis(schet)) +
              '.\n\nМетки ОЧ-01, ОЧ-Б2 и подобные — номера старого свода; их место в листке сверить (одно знание — одно место).\n')
+    kto = defaultdict(int)
+    for s in stroki:
+        if znak_itoga(s[4]) == '!':
+            kto[kto_nashel(s[4])] += 1
+    tekst += ('\nПропуски «!» — кто нашёл (пометка «нашёл: …» в итоге, с 13.12): ' +
+              ', '.join(f'{k} {kto[k]}' for k in ('сама', 'учитель', 'эксперт', 'не сказано')) + '.\n')
     print(tekst)
     if '--md' in sys.argv:
         Path(sys.argv[sys.argv.index('--md') + 1]).write_text(tekst, encoding='utf-8')
