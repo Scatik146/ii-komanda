@@ -5,6 +5,7 @@
        = ничего не изменило, ? не хватило правила; знака нет — 0 (не размечено).
 Выход: таблица «правило → применений, +, −, =, ?, доля помогло» и правила листка, которые не применялись.
 Запуск из корня ii-komanda: python3 -I tools/och_doli.py [--md файл]
+Код выхода 1 — в журнале есть строки не в пять ячеек: счёт неполный.
 Доли — счёт программы, а не вывод: при малом числе случаев это 0 (Л40).
 """
 import re
@@ -18,7 +19,10 @@ LISTOK_STROK = 46
 
 
 # stroki_tablicy: строки журнала с датой в первой ячейке; «\|» внутри текста — не граница ячейки.
-# Строка не в пять ячеек не считается: её номер печатается, счёт идёт дальше
+# Строка не в пять ячеек не считается: её номер печатается, счёт идёт дальше; число таких — в PROPUSHCHENO (замок, Л18)
+PROPUSHCHENO = []
+
+
 def stroki_tablicy(tekst):
     stroki = []
     for n, s in enumerate(tekst.splitlines(), 1):
@@ -29,6 +33,7 @@ def stroki_tablicy(tekst):
             stroki.append(k)
         else:
             print(f'строка {n}: ячеек {len(k)}, а не 5 — не посчитана', file=sys.stderr)
+            PROPUSHCHENO.append(n)
     return stroki
 
 
@@ -95,6 +100,9 @@ def glavnoe():
     print(tekst)
     if '--md' in sys.argv:
         Path(sys.argv[sys.argv.index('--md') + 1]).write_text(tekst, encoding='utf-8')
+    if PROPUSHCHENO:  # замок: неполный счёт не выдаётся за полный (13.12 — 39 строк пропускались молча)
+        print(f'НЕ ПОСЧИТАНО строк журнала: {len(PROPUSHCHENO)} — счёт выше неполный, это 0. Поправить строки в пять ячеек.', file=sys.stderr)
+        sys.exit(1)
 
 
 if __name__ == '__main__':
