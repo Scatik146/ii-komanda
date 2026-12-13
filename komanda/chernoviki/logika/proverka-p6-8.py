@@ -112,19 +112,29 @@ chk(ops('((x ∧ y) ∨ (x ∧ (¬y)))') == 4, '0.8: четыре знака')
 for v, n in [('1101',13), ('0011',3), ('1111',15), ('0000',0)]: chk(int(v, 2) == n and f'№ {n}' in s8, f'0.8: ({v}) - № {n}')
 
 # --- 0.9 ---
-# каждая строка блоков кода 0.9 - «формула = вектор»; формула в полных скобках, вектор - счётом
+# блок кода 0.9 - столбик: [знак] вектор [подпись]; строка из «-»; итог. Итог = операция по разрядам; подпись - формула, её вектор - счётом
 s9 = txt[txt.find('## 0.9.'):txt.find('## Правки')]
 chk('## 0.9.' in txt, '0.9: раздела нет')
-blk = re.findall(r'```\n(.*?)```', s9, re.S); chk(len(blk) == 4, f'0.9: блоков {len(blk)}, ждали 4')
-n9 = 0
-for b in blk:
-    for ln in b.strip().split('\n'):
-        f, v = [p.strip() for p in ln.split('=')]; n9 += 1
-        chk(vec(f) == v, f'0.9: {f} = {vec(f)}, в тексте {v}')
-        chk(len(f) == 1 or f.count('(') == ops(f) == f.count(')'), f'0.9: {f}: скобки не полные')
-print(f'0.9: строк счёта {n9}')
+OP = {'∧': lambda a, b: a & b, '∨': lambda a, b: a | b, '→': lambda a, b: (1 - a) | b, '≡': lambda a, b: int(a == b), '⊕': lambda a, b: a ^ b}
+blk = re.findall(r'```\n(.*?)```', s9, re.S); chk(len(blk) == 8, f'0.9: блоков {len(blk)}, ждали 8')
+for bl in blk:
+    L = [l for l in bl.split('\n') if l.strip() and set(l.strip()) != {'-'}]
+    op = [l[0] for l in L if l[0] != ' ']; chk(len(op) == 1, f'0.9: знак в блоке {L}'); op = op[0]
+    rows = []
+    for l in L:
+        p = l[1:].split(None, 1); rows.append((p[0], p[1] if len(p) > 1 else ''))
+        if p[1:]: f = p[1]; chk((vec(f) if len(p[0]) == 4 else vec3(f)) == p[0], f'0.9: {f} = {p[0]}?')
+        if p[1:] and len(f) > 1: chk(f.count('(') == ops(f) == f.count(')'), f'0.9: {f}: скобки не полные')
+    a = [int(c) for c in rows[0][0]]
+    r = [1 - u for u in a] if op == '¬' else [OP[op](u, int(v)) for u, v in zip(a, rows[1][0])]
+    chk(''.join(map(str, r)) == rows[-1][0], f'0.9: столбик {rows} {op}')
+print(f'0.9: столбиков {len(blk)}')
 for v, n in [('0011',3), ('0101',5), ('1101',13), ('1001',9)]: chk(int(v, 2) == n and f'№ {n}' in s9, f'0.9: ({v}) - № {n}')
-chk(7 * 8 == 56, '7 · 8')
+chk(int('10', 2) == 2 and '1101'[2] == '0' and '00000011'[6] + '01010101'[6] == '10', '0.9: седьмой разряд, приём номера')
+for f, v in [('x','00001111'), ('y','00110011'), ('z','01010101')]: chk(vec3(f) == v and f'{f} = ({v})' in s9, f'0.9: {f} = {vec3(f)}')
+chk(2**8 == 256 and '256' in s9, '0.9: 256')
+# приём номера для всей → : цифра ответа = вектор операции[номер столбца]
+chk(all('1101'[int(a+b, 2)] == c for a, b, c in zip('00000011', '01010101', '11111101')), '0.9: приём номера на (x ∧ y) → z')
 
 # объём: потолок ≈ 6 стр. на 0.7-0.9 (учитель 13.12), страница - 1800 знаков
 for m in re.finditer(r'^## (0\.\d)\..*?(?=^## |\Z)', txt, re.S | re.M):
