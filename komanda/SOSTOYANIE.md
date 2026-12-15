@@ -7,8 +7,8 @@
 > Правило (25.11, аудит лимита): сверху — не больше трёх блоков сессий, по 2–3 строки; старые блоки переносить в `komanda/arhiv/SOSTOYANIE-arhiv.md`. Файл — не больше страницы.
 
 ## teacher-workpad на общих скриптах SourceCraft 16.12 (Claude Opus, экономная сессия + ОЧ)
-**Сделано, ждёт приёмки учителем:** teacher-workpad `7b190f7` — Actions `sajt.yml` (весь корень main → `sajt-sc.mjs` → ветка `sajt`, `5d0a01b`: адресов GitHub 0), `sites.yaml ref: sajt`. ii-komanda `8f92d5d`: `tools/vetka-sajta.sh` — общий (две копии в календаре и scatik146.github.io пока остаются); `sajt-sc.mjs` — подпись `github.com/Scatik146` без https (замок поймал в `lib/drakon-graf/index.html`), тест 2/2.
-**Следующий шаг:** учитель — зеркало SourceCraft и проверка https://scatik146.sourcecraft.site/teacher-workpad/ (адрес не проверяла). Потом: календарь и scatik146.github.io — на общий `vetka-sajta.sh`, drakon-graf — на общий `sajt-sc.mjs`, `server-testy.sh`.
+**Сделано, принято учителем 00:30 («Все верно»):** teacher-workpad `7b190f7` — Actions `sajt.yml` (весь корень main → `sajt-sc.mjs` → ветка `sajt`, `5d0a01b`: адресов GitHub 0), `sites.yaml ref: sajt`. ii-komanda `8f92d5d`: `tools/vetka-sajta.sh` — общий (две копии в календаре и scatik146.github.io пока остаются); `sajt-sc.mjs` — подпись `github.com/Scatik146` без https (замок поймал в `lib/drakon-graf/index.html`), тест 2/2.
+**Следующий шаг:** сайт https://scatik146.sourcecraft.site/teacher-workpad/ проверен учителем (зеркало 00:27 — 8 из 8). Дальше: календарь и scatik146.github.io — на общий `vetka-sajta.sh`, drakon-graf — на общий `sajt-sc.mjs`, `server-testy.sh`.
 
 ## Стартовая страница scatik146.github.io 16.12 (Claude Opus, экономная сессия + ОЧ)
 **Сделано, принято учителем:** https://scatik146.github.io/ (00:15 «Работает, на гитхаб») и https://scatik146.sourcecraft.site/ (00:19 «Да. Все работает»). `main` → Actions `sajt.yml` → `sajt-sc.mjs` → ветка `sajt`; на SourceCraft — репозиторий `scatik146` (корень), строка в `~/.ii-rezerv-sourcecraft`, прогон 8 из 8.
