@@ -84,7 +84,8 @@ obnovit() {
 sverit() {
   local imya="$1" papka="$2" test="$3" paket st nov
   read -r paket st < "$REPO/$papka/lib/VERSIYA" 2>/dev/null || { stroka "$imya" "ОШИБКА: нет $papka/lib/VERSIYA"; return; }
-  nov=$(npm view "$paket" version 2>/dev/null) || { stroka "$imya" "ОШИБКА: npm view $paket"; return; }
+  command -v npm >/dev/null || { stroka "$imya" "ОШИБКА: на сервере нет npm (sudo apt install npm)"; return; }
+  nov=$(npm view "$paket" version 2>&1) || { stroka "$imya" "ОШИБКА: npm view $paket — $(echo "$nov" | grep -m1 -i err)"; return; }
   if   [ "$st" = "$nov" ];         then stroka "$imya" "свежий: $paket $st"
   elif [ "$REZHIM" = proverka ];   then stroka "$imya" "отстаёт: $paket $st, на npm $nov (обновить: --obnovit)"
   else obnovit "$imya" "$papka" "$test" "$paket" "$st" "$nov"
