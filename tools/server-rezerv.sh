@@ -4,11 +4,16 @@
 # Запуск в окне Ubuntu:  bash ~/ii-komanda/tools/server-rezerv.sh
 # Публичные репозитории скрипт находит сам (новые подхватятся). Приватные — по списку в ~/.ii-rezerv-privatnye
 # (по имени в строке; файл вне репозитория — названия приватных репозиториев в публичный не кладём).
+# SourceCraft: после обновления зеркала шлёт его ветки и метки на SourceCraft — по списку ~/.ii-rezerv-sourcecraft,
+# строка «имя_на_GitHub адрес_SourceCraft». Ключ — отдельный, ~/.ssh/id_ed25519_sourcecraft (решение учителя 15.12).
+# Без силы и без удаления: разошлась ветка — строка «ОШИБКА отправки», на SourceCraft ничего не затёрто.
 
 VLADELEC="Scatik146"
 PAPKA="$HOME/rezerv/github"
 ZHURNAL="$HOME/rezerv/zhurnal.txt"
 PRIVATNYE="$HOME/.ii-rezerv-privatnye"
+SPISOK_SC="$HOME/.ii-rezerv-sourcecraft"
+KLYUCH_SC="$HOME/.ssh/id_ed25519_sourcecraft"
 
 stroka() { printf '%-26s %s\n' "$1" "$2"; }
 
@@ -34,10 +39,28 @@ vse-zerkala() {
   { publichnye; privatnye; } | sort -u | while read -r imya; do zerkalo "$imya"; done
 }
 
+# пары-sc: строки «имя адрес» из списка SourceCraft, без пустых строк и комментариев
+pary-sc() {
+  [ -f "$SPISOK_SC" ] && grep -v -e '^\s*$' -e '^#' "$SPISOK_SC"
+}
+
+# na-sourcecraft: зеркало имени → ветки и метки по адресу, без силы и без удаления; печатает итог
+na-sourcecraft() {
+  local imya="$1" adres="$2" cel="$PAPKA/$1.git"
+  GIT_SSH_COMMAND="ssh -i $KLYUCH_SC -o IdentitiesOnly=yes" \
+    git -C "$cel" push -q "$adres" 'refs/heads/*:refs/heads/*' 'refs/tags/*:refs/tags/*' </dev/null >/dev/null 2>&1 \
+    && stroka "$imya → SourceCraft" "отправлен" || stroka "$imya → SourceCraft" "ОШИБКА отправки"
+}
+
+vse-sourcecraft() {
+  pary-sc | while read -r imya adres; do na-sourcecraft "$imya" "$adres"; done
+}
+
 mkdir -p "$PAPKA"
 {
   echo "=== Для Марьям (резерв) $(date '+%d.%m.%Y %H:%M') ==="
   vse-zerkala
+  vse-sourcecraft
   stroka "всего на диске" "$(du -sh "$PAPKA" | cut -f1)"
   echo "=== конец ==="
 } | tee -a "$ZHURNAL"
