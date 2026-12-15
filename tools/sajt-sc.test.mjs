@@ -14,6 +14,8 @@ test('адреса: сайт, файл с якорем, репозиторий, 
   assert.equal(наСорсКрафт('https://github.com/Scatik146\n'), 'https://sourcecraft.dev/scatik146\n');
   assert.equal(наСорсКрафт('`scatik146.github.io/kal`'), '`scatik146.sourcecraft.site/kal`');
   assert.equal(наСорсКрафт('https://github.com/remko/waforth'), 'https://github.com/remko/waforth');
+  assert.equal(наСорсКрафт('<a href="https://github.com/Scatik146/dg">github.com/Scatik146/dg</a>'),
+    '<a href="https://sourcecraft.dev/scatik146/dg">sourcecraft.dev/scatik146/dg</a>');
 });
 
 test('замок: чистый сайт проходит, SourceCraft в сайте GitHub ловится', () => {

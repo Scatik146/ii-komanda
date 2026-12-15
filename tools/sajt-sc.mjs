@@ -18,6 +18,7 @@ export function наСорсКрафт(т) {
     .replace(/https:\/\/github\.com\/Scatik146\/([\w.-]+?)(?:\.git)?(?:#readme)?(?=[\s"'<>)]|$)/g,
       (_, репо) => `https://sourcecraft.dev/scatik146/${репо}`)
     .replace(/https:\/\/github\.com\/Scatik146(?=[\s"'<>)\/]|$)\/?/g, 'https://sourcecraft.dev/scatik146')
+    .replace(/(?<![\/\w.])github\.com\/Scatik146/gi, 'sourcecraft.dev/scatik146')   // подпись без https (teacher-workpad lib/drakon-graf, 16.12)
     .replaceAll('на GitHub', 'на SourceCraft')
     .replaceAll('>GitHub<', '>SourceCraft<');
 }
