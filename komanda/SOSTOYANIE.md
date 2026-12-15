@@ -8,7 +8,7 @@
 
 ## SourceCraft: ночная отправка зеркала — работает 15.12 21:41 (Claude Opus, экономная сессия + ОЧ)
 **Сделано:** `tools/server-rezerv.sh` (`9ce8440`) после обновления зеркал шлёт ветки и метки на SourceCraft по списку `~/.ii-rezerv-sourcecraft` («имя адрес»), ключ `id_ed25519_sourcecraft`, без силы и удаления. Список: `teacher-workpad ssh://ssh.sourcecraft.dev/scatik146/teacher-workpad.git`; прогон учителя 21:41 — «отправлен».
-**Следующий шаг (новый чат):** остальные репозитории — строкой в список после создания на SourceCraft; «Расписания» SourceCraft — проверить. Ночной прогон 03:00 — смотреть `~/rezerv/zhurnal.txt`.
+**Следующий шаг (новый чат):** остальные репозитории — строкой в список после создания на SourceCraft; «Расписания» SourceCraft — проверить. Ночной прогон 03:00 — смотреть `~/rezerv/zhurnal.txt`. Лимит на закрытии 21:42 (учитель): сессия 14 %, неделя 60 %.
 
 ## SourceCraft: зеркало teacher-workpad и сайт — работает 15.12 21:27 (Claude Opus, экономная сессия + ОЧ)
 **Сделано:** публичная организация `scatik146` («Нур ар-Рабии»), репозиторий `scatik146/teacher-workpad` — 18 веток с сервера (`main` = GitHub); `.sourcecraft/sites.yaml` (teacher-workpad `a07f06f`) — сайт https://scatik146.sourcecraft.site/teacher-workpad/ открылся у учителя. Ключ сервера для SourceCraft — отдельный (`~/.ssh/id_ed25519_sourcecraft`, `~/.ssh/config`), подробности — `SERVER.md`.
