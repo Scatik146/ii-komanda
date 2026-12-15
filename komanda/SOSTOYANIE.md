@@ -6,6 +6,10 @@
 
 > Правило (25.11, аудит лимита): сверху — не больше трёх блоков сессий, по 2–3 строки; старые блоки переносить в `komanda/arhiv/SOSTOYANIE-arhiv.md`. Файл — не больше страницы.
 
+## Ссылки SourceCraft: общий скрипт, календарь 16.12 (Claude Opus, экономная сессия + ОЧ)
+**Сделано:** `tools/sajt-sc.mjs` (+ тест 2/2) — копия сайта со ссылками SourceCraft и замок; календарь: Actions берёт скрипт из ii-komanda, ветка `sajt` — из `_site-sc`. Локально: `npm test` 137/137, замок поймал `scatik146.github.io` без https в `sostav.js` (листы печати) — правило расширено.
+**Следующий шаг:** учитель проверяет сайт календаря на sourcecraft.site после Actions и зеркала; затем teacher-workpad, затем drakon-graf перевести на общий скрипт (сейчас своя копия в `site.mjs`), `server-testy.sh`.
+
 ## Сайты GitHub и SourceCraft — раздельные ссылки; сервер доустановлен 15.12 23:47 (Claude Opus, экономная сессия + ОЧ)
 **Сделано:** сервер: pip, node 22, npm 9, chrome, playwright — «всё на месте»; qumir догнан (учитель); swipl-wasm 8.3.0 → 8.3.1 (`server-sborki.sh --obnovit`, первый запуск, тесты 20/20, 21/21; drakon-graf `2193617`). drakon-graf: исходник сайта — только GitHub; `tools/site.mjs` собирает `_site` (gh-pages) и `_site-sc` (ветка `sajt`, все наши ссылки → SourceCraft) с замком против «чужих» ссылок; `sites.yaml ref: sajt` (`8760c82`). Учитель проверил оба сайта 23:47: «все работает». На сервере в клоне drakon-graf — `npm install` + chromium для тестов.
 **Следующий шаг (новый чат):** то же для всех репозиториев с сайтом (учитель 23:34: «так должно работать во всех репозиториях»): общий скрипт замены и замка в ii-komanda; календарь — `sajt` пока копия GitHub (наши адреса в 5 файлах), teacher-workpad — не проверен. Потом `server-testy.sh` (его ещё нет).
@@ -18,10 +22,6 @@
 **Ссылки (22:45):** drakon-graf main — стартовая страница и llms.txt парой GitHub · SourceCraft (формат SC от учителя: `sourcecraft.dev/scatik146/<репо>/browse/<путь>?rev=main`); на сайт выйдет после `tools/deploy-site.sh` (gh-pages с 23.11 — выкладка понесёт всё накопленное). server-sborki 22:28: «ОШИБКА npm view» у обоих — скрипт теперь пишет причину.
 **SourceCraft сам (22:55; учитель: «внесли на GitHub — заработало и на SourceCraft»):** выкладки сайтов — без перезаписи веток (зеркало шлёт без силы): drakon-graf `tools/deploy-site.sh` (e6600ac3), календарь — ветка `sajt` из Actions + `.sourcecraft/sites.yaml`. `tools/server-nuzhno.sh` — проверка программ сервера и колыбели. Перед выкладкой drakon-graf — проверка всех репозиториев (учитель: «сначала проверь, потом выложим»).
 **Следующий шаг (новый чат, учитель 22:52: «последовательно… пошагово»):** 1) учитель: `cd ~/ii-komanda && git pull && bash tools/server-nuzhno.sh` → итог в чат; 2) по шагам: доустановка (`--ustanovit`), `server-forki.sh --obnovit` (qumir), `server-sborki.sh`, проверка Actions календаря и ветки `sajt`, `server-rezerv.sh`, открыть сайты drakon-graf и календаря на sourcecraft.site; 3) `server-testy.sh` — тесты всех репозиториев, потом выкладка drakon-graf (`tools/deploy-site.sh`).
-
-## SourceCraft: 7 публичных репозиториев — импорт и ночная отправка 15.12 22:13 (Claude Opus, экономная сессия + ОЧ)
-**Сделано:** учитель импортировал по URL без токена в `scatik146` (публичные): ii-komanda, komi-perm-game-calendar, drakon-graf, zhivoj-konspekt, skulpt, qumir; строки в `~/.ii-rezerv-sourcecraft` — 7; прогон `server-rezerv.sh` 22:09: 6 «отправлен», zhivoj-konspekt — «no such repository» → импорт, ручной push 22:13 — «Everything up-to-date». Копий skulpt/qumir от авторов на SourceCraft учитель не нашёл.
-**Следующий шаг (новый чат):** работа с форками skulpt и qumir (учитель: «уже сегодня»); приватные (memory_maryam_ai, max-class-bot, info10-class) — осторожно, отдельно, без токена `repo`; «Расписания» SC; ночной прогон 03:00 — `~/rezerv/zhurnal.txt`. Лимит на закрытии 22:15 (учитель): сессия 20 % (1 ч 45 мин из 5 ч, сброс ср 01:30), неделя 61 % (день 4 из 7, сброс сб 13:00).
 
 ## Главное направление (брифинг 13.11)
 - Редактор «Живой конспект»: **сначала онлайн-приложение**, из него — офлайн-версия для Windows, macOS, Linux.

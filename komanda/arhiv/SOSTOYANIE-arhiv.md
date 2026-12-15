@@ -559,3 +559,8 @@ MathJax офлайн, копии «Разработано»/«Доработки
 **Сделано:** `tools/server-rezerv.sh` (`9ce8440`) после обновления зеркал шлёт ветки и метки на SourceCraft по списку `~/.ii-rezerv-sourcecraft` («имя адрес»), ключ `id_ed25519_sourcecraft`, без силы и удаления. Список: `teacher-workpad ssh://ssh.sourcecraft.dev/scatik146/teacher-workpad.git`; прогон учителя 21:41 — «отправлен».
 **Следующий шаг (новый чат):** остальные репозитории — строкой в список после создания на SourceCraft; «Расписания» SourceCraft — проверить. Ночной прогон 03:00 — смотреть `~/rezerv/zhurnal.txt`. Лимит на закрытии 21:42 (учитель): сессия 14 %, неделя 60 %.
 
+
+## SourceCraft: 7 публичных репозиториев — импорт и ночная отправка 15.12 22:13 (Claude Opus, экономная сессия + ОЧ)
+**Сделано:** учитель импортировал по URL без токена в `scatik146` (публичные): ii-komanda, komi-perm-game-calendar, drakon-graf, zhivoj-konspekt, skulpt, qumir; строки в `~/.ii-rezerv-sourcecraft` — 7; прогон `server-rezerv.sh` 22:09: 6 «отправлен», zhivoj-konspekt — «no such repository» → импорт, ручной push 22:13 — «Everything up-to-date». Копий skulpt/qumir от авторов на SourceCraft учитель не нашёл.
+**Следующий шаг (новый чат):** работа с форками skulpt и qumir (учитель: «уже сегодня»); приватные (memory_maryam_ai, max-class-bot, info10-class) — осторожно, отдельно, без токена `repo`; «Расписания» SC; ночной прогон 03:00 — `~/rezerv/zhurnal.txt`. Лимит на закрытии 22:15 (учитель): сессия 20 % (1 ч 45 мин из 5 ч, сброс ср 01:30), неделя 61 % (день 4 из 7, сброс сб 13:00).
+
