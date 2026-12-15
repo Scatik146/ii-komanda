@@ -7,8 +7,8 @@
 > Правило (25.11, аудит лимита): сверху — не больше трёх блоков сессий, по 2–3 строки; старые блоки переносить в `komanda/arhiv/SOSTOYANIE-arhiv.md`. Файл — не больше страницы.
 
 ## Стартовая страница scatik146.github.io 16.12 (Claude Opus, экономная сессия + ОЧ)
-**Сделано:** `index.html` (сайты: teacher-workpad, drakon-graf + генератор, календарь; в разработке: zhivoj-konspekt, ii-komanda, форки), `sajt.yml` → `sajt-sc.mjs` (замок: код 0, 11 ссылок заменены) → ветка `sajt`; `main@0c25899`. Ссылки на сайты не открывала (сервер к github.io не пускает) — проверка учителем.
-**GitHub принят** (учитель 16.12 00:15: «Работает, на гитхаб»). **Ждёт учителя:** SourceCraft: корень `scatik146.sourcecraft.site` отдаёт только репозиторий `scatik146` (документация SC) — `README.md` § 5. Потом: teacher-workpad, drakon-graf на общий скрипт, `server-testy.sh`.
+**Сделано, принято учителем:** https://scatik146.github.io/ (00:15 «Работает, на гитхаб») и https://scatik146.sourcecraft.site/ (00:19 «Да. Все работает»). `main` → Actions `sajt.yml` → `sajt-sc.mjs` → ветка `sajt`; на SourceCraft — репозиторий `scatik146` (корень), строка в `~/.ii-rezerv-sourcecraft`, прогон 8 из 8.
+**Следующий шаг:** teacher-workpad, затем drakon-graf на общий скрипт (своя копия в `site.mjs`), `server-testy.sh`; `vetka-sajta.sh` — кандидат в ii-komanda/tools (две копии).
 
 ## Ссылки SourceCraft: общий скрипт, календарь 16.12 (Claude Opus, экономная сессия + ОЧ)
 **Сделано:** `tools/sajt-sc.mjs` (+ тест 2/2) — копия сайта со ссылками SourceCraft и замок; календарь: Actions берёт скрипт из ii-komanda, ветка `sajt` — из `_site-sc`. Локально: `npm test` 137/137, замок поймал `scatik146.github.io` без https в `sostav.js`; на ветке `sajt` после Actions нашла `NOTICE` с GitHub (файл без расширения замок не читал) — исправлено, второй прогон.
