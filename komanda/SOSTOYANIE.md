@@ -8,7 +8,7 @@
 
 ## Календарь и scatik146.github.io на общем vetka-sajta.sh 16.12 (Claude Opus, экономная сессия + ОЧ)
 **Сделано (учитель 00:34: «отправлять»):** komi-perm-game-calendar `7863b48`, scatik146.github.io `0c7846c` — Actions зовут `bash .ii-komanda/tools/vetka-sajta.sh`, свои копии `scripts/vetka-sajta.sh` удалены; копий скрипта больше нет. `npm test` календаря 137/137; оба прогона Actions — success; ветки `sajt` без нового коммита («сайт не изменился»), в календаре `github.com` — только чужие авторы (шрифты, astronomy), Scatik146 — 0.
-**Следующий шаг (новый чат):** drakon-graf — на общий `sajt-sc.mjs` (своя копия в `site.mjs`), затем `server-testy.sh`.
+**Следующий шаг (новый чат):** drakon-graf — на общий `sajt-sc.mjs` (своя копия в `site.mjs`), затем `server-testy.sh`. Лимит на закрытии 00:38 (учитель): сессия 61 % (4 ч 7 мин из 5 ч, сброс 01:30), неделя 68 % (день 4 из 7, сброс сб 13:00); на открытии — 58 % и 67 % (закрытие прошлого чата 00:31).
 
 ## teacher-workpad на общих скриптах SourceCraft 16.12 (Claude Opus, экономная сессия + ОЧ)
 **Сделано, принято учителем 00:30 («Все верно»):** teacher-workpad `7b190f7` — Actions `sajt.yml` (весь корень main → `sajt-sc.mjs` → ветка `sajt`, `5d0a01b`: адресов GitHub 0), `sites.yaml ref: sajt`. ii-komanda `8f92d5d`: `tools/vetka-sajta.sh` — общий (две копии в календаре и scatik146.github.io пока остаются); `sajt-sc.mjs` — подпись `github.com/Scatik146` без https (замок поймал в `lib/drakon-graf/index.html`), тест 2/2.
