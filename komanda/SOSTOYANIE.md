@@ -6,6 +6,10 @@
 
 > Правило (25.11, аудит лимита): сверху — не больше трёх блоков сессий, по 2–3 строки; старые блоки переносить в `komanda/arhiv/SOSTOYANIE-arhiv.md`. Файл — не больше страницы.
 
+## Календарь и scatik146.github.io на общем vetka-sajta.sh 16.12 (Claude Opus, экономная сессия + ОЧ)
+**Сделано (учитель 00:34: «отправлять»):** komi-perm-game-calendar `7863b48`, scatik146.github.io `0c7846c` — Actions зовут `bash .ii-komanda/tools/vetka-sajta.sh`, свои копии `scripts/vetka-sajta.sh` удалены; копий скрипта больше нет. `npm test` календаря 137/137; оба прогона Actions — success; ветки `sajt` без нового коммита («сайт не изменился»), в календаре `github.com` — только чужие авторы (шрифты, astronomy), Scatik146 — 0.
+**Следующий шаг (новый чат):** drakon-graf — на общий `sajt-sc.mjs` (своя копия в `site.mjs`), затем `server-testy.sh`.
+
 ## teacher-workpad на общих скриптах SourceCraft 16.12 (Claude Opus, экономная сессия + ОЧ)
 **Сделано, принято учителем 00:30 («Все верно»):** teacher-workpad `7b190f7` — Actions `sajt.yml` (весь корень main → `sajt-sc.mjs` → ветка `sajt`, `5d0a01b`: адресов GitHub 0), `sites.yaml ref: sajt`. ii-komanda `8f92d5d`: `tools/vetka-sajta.sh` — общий (две копии в календаре и scatik146.github.io пока остаются); `sajt-sc.mjs` — подпись `github.com/Scatik146` без https (замок поймал в `lib/drakon-graf/index.html`), тест 2/2.
 **Следующий шаг:** сайт https://scatik146.sourcecraft.site/teacher-workpad/ проверен учителем (зеркало 00:27 — 8 из 8). Лимит на закрытии 00:31 (учитель): сессия 58 % (4 ч 1 мин из 5 ч, сброс 01:30), неделя 67 % (день 4 из 7, сброс сб 13:00); на открытии 00:20 — 53 % и 67 %. Дальше (новый чат): календарь и scatik146.github.io — на общий `vetka-sajta.sh`, drakon-graf — на общий `sajt-sc.mjs`, `server-testy.sh`.
@@ -13,10 +17,6 @@
 ## Стартовая страница scatik146.github.io 16.12 (Claude Opus, экономная сессия + ОЧ)
 **Сделано, принято учителем:** https://scatik146.github.io/ (00:15 «Работает, на гитхаб») и https://scatik146.sourcecraft.site/ (00:19 «Да. Все работает»). `main` → Actions `sajt.yml` → `sajt-sc.mjs` → ветка `sajt`; на SourceCraft — репозиторий `scatik146` (корень), строка в `~/.ii-rezerv-sourcecraft`, прогон 8 из 8.
 **Следующий шаг:** teacher-workpad, затем drakon-graf на общий скрипт (своя копия в `site.mjs`), `server-testy.sh`; `vetka-sajta.sh` — кандидат в ii-komanda/tools (две копии). Лимит на закрытии 00:20 (учитель): сессия 53 % (3 ч 50 мин из 5 ч, сброс 01:30), неделя 67 % (день 4 из 7, сброс сб 13:00); на открытии 00:07 — 47 % и 66 %.
-
-## Ссылки SourceCraft: общий скрипт, календарь 16.12 (Claude Opus, экономная сессия + ОЧ)
-**Сделано:** `tools/sajt-sc.mjs` (+ тест 2/2) — копия сайта со ссылками SourceCraft и замок; календарь: Actions берёт скрипт из ii-komanda, ветка `sajt` — из `_site-sc`. Локально: `npm test` 137/137, замок поймал `scatik146.github.io` без https в `sostav.js`; на ветке `sajt` после Actions нашла `NOTICE` с GitHub (файл без расширения замок не читал) — исправлено, второй прогон.
-**Следующий шаг (новый чат, учитель 16.12 00:04: «Делаем»):** стартовая страница со ссылками на все проекты — репозиторий `scatik146.github.io` (создаёт учитель) + ветка `sajt` для SourceCraft через `sajt-sc.mjs`; сначала выяснить, отдаёт ли SourceCraft сайт по корню `scatik146.sourcecraft.site`. Зеркало 16.12 00:00 — календарь на SC «отправлен»; сайт календаря на SC учитель ещё не подтвердил. Лимит на закрытии 00:07 (учитель): сессия 47 % (3 ч 36 мин из 5 ч, сброс 01:30), неделя 66 % (день 4 из 7, сброс сб 13:00). Потом: teacher-workpad, затем drakon-graf перевести на общий скрипт (сейчас своя копия в `site.mjs`), `server-testy.sh`.
 
 ## Главное направление (брифинг 13.11)
 - Редактор «Живой конспект»: **сначала онлайн-приложение**, из него — офлайн-версия для Windows, macOS, Linux.
