@@ -7,7 +7,7 @@
 > Правило (25.11, аудит лимита): сверху — не больше трёх блоков сессий, по 2–3 строки; старые блоки переносить в `komanda/arhiv/SOSTOYANIE-arhiv.md`. Файл — не больше страницы.
 
 ## Ссылки SourceCraft: общий скрипт, календарь 16.12 (Claude Opus, экономная сессия + ОЧ)
-**Сделано:** `tools/sajt-sc.mjs` (+ тест 2/2) — копия сайта со ссылками SourceCraft и замок; календарь: Actions берёт скрипт из ii-komanda, ветка `sajt` — из `_site-sc`. Локально: `npm test` 137/137, замок поймал `scatik146.github.io` без https в `sostav.js` (листы печати) — правило расширено.
+**Сделано:** `tools/sajt-sc.mjs` (+ тест 2/2) — копия сайта со ссылками SourceCraft и замок; календарь: Actions берёт скрипт из ii-komanda, ветка `sajt` — из `_site-sc`. Локально: `npm test` 137/137, замок поймал `scatik146.github.io` без https в `sostav.js`; на ветке `sajt` после Actions нашла `NOTICE` с GitHub (файл без расширения замок не читал) — исправлено, второй прогон.
 **Следующий шаг:** учитель проверяет сайт календаря на sourcecraft.site после Actions и зеркала; затем teacher-workpad, затем drakon-graf перевести на общий скрипт (сейчас своя копия в `site.mjs`), `server-testy.sh`.
 
 ## Сайты GitHub и SourceCraft — раздельные ссылки; сервер доустановлен 15.12 23:47 (Claude Opus, экономная сессия + ОЧ)

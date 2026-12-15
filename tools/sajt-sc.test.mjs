@@ -20,8 +20,9 @@ test('замок: чистый сайт проходит, SourceCraft в сай�
   const к = mkdtempSync(`${tmpdir()}/sc-`);
   mkdirSync(`${к}/s`);
   writeFileSync(`${к}/s/index.html`, '<a href="https://github.com/Scatik146/kal">GitHub</a>');
-  writeFileSync(`${к}/s/NOTICE.txt`, 'https://github.com/Scatik146\n');
+  writeFileSync(`${к}/s/NOTICE`, 'https://github.com/Scatik146\n');
   assert.deepEqual(собрать(`${к}/s`, `${к}/sc`), { вSC: [], вGH: [] });
+  assert.equal(readFileSync(`${к}/sc/NOTICE`, 'utf8'), 'https://sourcecraft.dev/scatik146\n');
   assert.match(readFileSync(`${к}/sc/index.html`, 'utf8'), /sourcecraft\.dev\/scatik146\/kal/);
   writeFileSync(`${к}/s/b.html`, 'https://sourcecraft.dev/x');
   assert.equal(собрать(`${к}/s`, `${к}/sc`).вGH.length, 1);

@@ -5,7 +5,7 @@
 import { cpSync, rmSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
-const ТЕКСТ = /\.(html|js|mjs|txt|md|xml|json|webmanifest|svg|css)$/;
+const ТЕКСТ = /\.(html|js|mjs|txt|md|xml|json|webmanifest|svg|css)$|(^|\/)(NOTICE|LICENSE|README|AUTHORS)$/;   // и файлы без расширения (NOTICE)
 const НАШ_GITHUB = /github\.com\/Scatik146|scatik146\.github\.io/i;
 const SOURCECRAFT = /sourcecraft\./i;
 
