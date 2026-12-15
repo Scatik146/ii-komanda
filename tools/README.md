@@ -97,6 +97,7 @@ python tools\test_koda.py ..\teacher-workpad\docs\komanda\zadaniya\<задани
 - `server-sborki.sh` — Сервер команды (WSL): чужие сборки в drakon-graf (WAForth, swipl-wasm) — сверка с npm; `--obnovit` — замена, тесты стенда, push только при зелёных тестах.
 - `server-git.sh` — Сервер команды (WSL): git может пушить в GitHub (шаг «а»).
 - `server-klyuchi.sh` — Сервер команды (WSL): перенос файла ключей .ii-komanda.env с диска Windows в домашнюю папку Linux.
+- `server-nuzhno.sh` — Сервер команды (WSL): чего не хватает скриптам и «колыбели»; `--ustanovit` — поставить (sudo).
 - `server-proverka.sh` — Сервер команды (WSL Ubuntu): проверка шагов 7–11 инструкции Алисы и сводка «Для Марьям».
 - `server-rezerv.sh` — Сервер команды (WSL): полные копии ВСЕХ репозиториев Scatik146 с GitHub (шаг «в»).
 - `server-svodka.sh` — Сервер команды SCATIKWORK (WSL Ubuntu): сводка конфигурации — программы и железо.
