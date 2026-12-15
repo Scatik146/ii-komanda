@@ -8,7 +8,7 @@
 
 ## Стартовая страница scatik146.github.io 16.12 (Claude Opus, экономная сессия + ОЧ)
 **Сделано, принято учителем:** https://scatik146.github.io/ (00:15 «Работает, на гитхаб») и https://scatik146.sourcecraft.site/ (00:19 «Да. Все работает»). `main` → Actions `sajt.yml` → `sajt-sc.mjs` → ветка `sajt`; на SourceCraft — репозиторий `scatik146` (корень), строка в `~/.ii-rezerv-sourcecraft`, прогон 8 из 8.
-**Следующий шаг:** teacher-workpad, затем drakon-graf на общий скрипт (своя копия в `site.mjs`), `server-testy.sh`; `vetka-sajta.sh` — кандидат в ii-komanda/tools (две копии).
+**Следующий шаг:** teacher-workpad, затем drakon-graf на общий скрипт (своя копия в `site.mjs`), `server-testy.sh`; `vetka-sajta.sh` — кандидат в ii-komanda/tools (две копии). Лимит на закрытии 00:20 (учитель): сессия 53 % (3 ч 50 мин из 5 ч, сброс 01:30), неделя 67 % (день 4 из 7, сброс сб 13:00); на открытии 00:07 — 47 % и 66 %.
 
 ## Ссылки SourceCraft: общий скрипт, календарь 16.12 (Claude Opus, экономная сессия + ОЧ)
 **Сделано:** `tools/sajt-sc.mjs` (+ тест 2/2) — копия сайта со ссылками SourceCraft и замок; календарь: Actions берёт скрипт из ii-komanda, ветка `sajt` — из `_site-sc`. Локально: `npm test` 137/137, замок поймал `scatik146.github.io` без https в `sostav.js`; на ветке `sajt` после Actions нашла `NOTICE` с GitHub (файл без расширения замок не читал) — исправлено, второй прогон.
