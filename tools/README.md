@@ -88,3 +88,17 @@ python tools\test_koda.py ..\teacher-workpad\docs\komanda\zadaniya\<задани
 Из папки `ii-komanda`: `tools\test-zapusk.bat 011 alisa` (задание — номер или имя файла без `.md`; модель — `alisa`, `deepseek`, `glm`). Делает по порядку: для `glm` проверяет `otvet-glm.md` на следы копирования (`tools/chistyj_otvet.py`: `&#x20;`, `\[`) → `git pull --rebase` в ii-komanda и teacher-workpad → `test_koda.py` (для `glm` — `--podstavit otvet-glm.md`) → `git add testy`, `git commit -m "Тест навыка: <задание> · <модель>"`, `git push` (отклонён — `git pull --rebase` и снова). Ручные вопросы `test_koda.py` задаёт по ходу. ДРАКОН-лист — `test-zapusk-list.md`.
 
 С 16.11: перед ручной проверкой `test_koda.py` открывает её файлы в Блокноте; если модель файл не сдала — вопрос не задаётся, в итоге «файл не сдан»; во втором круге модель получает образец оформления (имя — строкой вне ограды, `.md` — в ограде из четырёх кавычек); пути — с `\`.
+
+## Копилка скриптов сервера (WSL, `bash ~/ii-komanda/tools/<имя>`; 15.12.2026)
+
+Рутина сервера — скриптами, а не руками Марьям (учитель 15.12). Подробности и запуск — в шапке каждого файла.
+
+- `server-forki.sh` — Сервер команды (WSL): форки Scatik146 — свежи ли против оригинала (upstream); обновить, если можно без риска.
+- `server-git.sh` — Сервер команды (WSL): git может пушить в GitHub (шаг «а»).
+- `server-klyuchi.sh` — Сервер команды (WSL): перенос файла ключей .ii-komanda.env с диска Windows в домашнюю папку Linux.
+- `server-proverka.sh` — Сервер команды (WSL Ubuntu): проверка шагов 7–11 инструкции Алисы и сводка «Для Марьям».
+- `server-rezerv.sh` — Сервер команды (WSL): полные копии ВСЕХ репозиториев Scatik146 с GitHub (шаг «в»).
+- `server-svodka.sh` — Сервер команды SCATIKWORK (WSL Ubuntu): сводка конфигурации — программы и железо.
+- `server-rezerv-raspisanie.ps1` — Windows, расписание: запускает в WSL tools/server-rezerv.sh. Работает, пока пользователь Windows вошёл в систему (сервер не выходит из учётной записи).
+- `server-ssh-pochinka.ps1` — Windows: замена сломанного OpenSSH-сервера на сборку Microsoft из winget.
+- `server-windows.ps1` — Windows: проверка шагов 1–4, вход по SSH (шаг 12), адрес (шаг 13).
