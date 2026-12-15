@@ -8,7 +8,7 @@
 
 ## server-testy.sh 16.12 (Claude Opus, экономная сессия + ОЧ)
 **Сделано (учитель 00:50: «1. да»):** ii-komanda `tools/server-testy.sh` — тесты 4 репозиториев на свежем main в `~/rezerv/rabota`, таблица «Для Марьям», логи `~/rezerv/testy/`, код выхода = число упавших; тесты teacher-workpad — шаги `run:` из его `proverka.yml`. Прогон в облаке 00:48: ii-komanda 92 OK + 2/2, календарь 137/137; drakon-graf — 0 (npm закрыт); teacher-workpad упал (шаг 2, `tekst.js` 5 кл., README § 5).
-**Следующий шаг:** учитель на сервере — `cd ~/ii-komanda && git pull && bash tools/server-testy.sh` → таблицу в чат; решение по `tekst.js` (новый чат). Лимит не сверяла.
+**Сервер 00:51 (таблица учителя):** ii-komanda, drakon-graf, календарь — прошли; teacher-workpad — упал шаг 2 (тот же `tekst.js`). **Следующий шаг (новый чат):** `tekst.js` 5 кл. «ИИ-помощники» — README § 5. Лимит не сверяла.
 
 ## drakon-graf на общем sajt-sc.mjs 16.12 (Claude Opus, экономная сессия + ОЧ)
 **Сделано (учитель 00:43: «Отправляем»):** drakon-graf `0d4ae61` — своя копия SourceCraft в `tools/site.mjs` удалена (−41 строка), `tools/deploy-site.sh` зовёт `ii-komanda/tools/sajt-sc.mjs` (клон — `$II_KOMANDA`, `../ii-komanda` или временный). Сравнение на исходниках сайта: старая копия и общий скрипт — различий 0, код 0. Полную сборку (`min.js`) не запускала — npm закрыт; `deploy-site.sh` не запускала.
