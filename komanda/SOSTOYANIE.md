@@ -8,7 +8,9 @@
 
 ## Форки skulpt и qumir: скрипт сверки с оригиналом 15.12 22:25 (Claude Opus, экономная сессия + ОЧ)
 **Сделано:** `tools/server-forki.sh` — находит оригинал каждого форка (API GitHub), считает «свои / отстаёт»; по умолчанию только проверка, `--obnovit` — перемотка без силы и только форков без своих коммитов. Копилка скриптов сервера — список в `tools/README.md`. Ручная сверка отсюда: skulpt (develop) — 80 своих коммитов (Viktar Tserashchuk), против skulpt/skulpt master отстаёт на 327; оригинал qumir отсюда не виден (API — 403).
-**Следующий шаг:** учитель на сервере: `cd ~/ii-komanda && git pull && bash tools/server-forki.sh` — итог в чат; потом решать, что делать с отставшими форками (перемотка или слияние руками).
+**Итог сервера 22:22:** qumir — своих 0, отстаёт на 74 (QumirLabs/qumir) → можно `--obnovit`; skulpt — свежий против step-in-dev/skulpt (develop). Учитель: «держал бы всё актуальное».
+**Сборки (22:30):** `tools/server-sborki.sh` — WAForth 0.20.1 (свежая), swipl-wasm 8.3.0 (на npm по тегу 8.3.1 = SWI 10.1.21); версия — `lib/VERSIYA` в drakon-graf. Тесты стендов на старых версиях: Форт 20 из 20, Пролог 20/20, 21/21, ошибок нет. Режим `--obnovit` НЕ испытан (тест с поддельным npm остановила проверка безопасности).
+**Следующий шаг:** на сервере `git pull`, затем `bash tools/server-forki.sh --obnovit`; `bash tools/server-sborki.sh` (сверка), при согласии учителя — `--obnovit`.
 
 ## SourceCraft: 7 публичных репозиториев — импорт и ночная отправка 15.12 22:13 (Claude Opus, экономная сессия + ОЧ)
 **Сделано:** учитель импортировал по URL без токена в `scatik146` (публичные): ii-komanda, komi-perm-game-calendar, drakon-graf, zhivoj-konspekt, skulpt, qumir; строки в `~/.ii-rezerv-sourcecraft` — 7; прогон `server-rezerv.sh` 22:09: 6 «отправлен», zhivoj-konspekt — «no such repository» → импорт, ручной push 22:13 — «Everything up-to-date». Копий skulpt/qumir от авторов на SourceCraft учитель не нашёл.

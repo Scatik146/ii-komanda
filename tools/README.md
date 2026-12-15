@@ -94,6 +94,7 @@ python tools\test_koda.py ..\teacher-workpad\docs\komanda\zadaniya\<задани
 Рутина сервера — скриптами, а не руками Марьям (учитель 15.12). Подробности и запуск — в шапке каждого файла.
 
 - `server-forki.sh` — Сервер команды (WSL): форки Scatik146 — свежи ли против оригинала (upstream); обновить, если можно без риска.
+- `server-sborki.sh` — Сервер команды (WSL): чужие сборки в drakon-graf (WAForth, swipl-wasm) — сверка с npm; `--obnovit` — замена, тесты стенда, push только при зелёных тестах.
 - `server-git.sh` — Сервер команды (WSL): git может пушить в GitHub (шаг «а»).
 - `server-klyuchi.sh` — Сервер команды (WSL): перенос файла ключей .ii-komanda.env с диска Windows в домашнюю папку Linux.
 - `server-proverka.sh` — Сервер команды (WSL Ubuntu): проверка шагов 7–11 инструкции Алисы и сводка «Для Марьям».
