@@ -322,3 +322,9 @@
 название(python_drakon, 'Python ↔ ДРАКОН').
 остановились(python_drakon, '13.11: главная подветка ДРАКОНа в редакторе').
 опирается(python_drakon, drakon_shemy).
+
+узел(derevo_urokov, teacher_workpad, идея).
+название(derevo_urokov, 'Дерево уроков: предмет → класс → урок').
+остановились(derevo_urokov, '18.12: решено делать; данные есть — plan/plan-dannye.js и lessons.js').
+не_закрыто(derevo_urokov, 'страница в teacher-workpad').
+опирается(derevo_urokov, derevo_zadach).   % общая страница-просмотрщик

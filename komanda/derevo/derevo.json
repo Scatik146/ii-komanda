@@ -1092,6 +1092,27 @@
      "№ 46: нет своего источника"
     ]
    }
+  },
+  {
+   "id": "derevo_urokov",
+   "roditel": "teacher_workpad",
+   "status": "идея",
+   "nazvanie": "Дерево уроков: предмет → класс → урок",
+   "ostanovilis": "18.12: решено делать; данные есть — plan/plan-dannye.js и lessons.js",
+   "ne_zakryto": [
+    "страница в teacher-workpad"
+   ],
+   "istochniki": [],
+   "pometki": [],
+   "opiraetsya": [
+    "derevo_zadach"
+   ],
+   "provereno": {
+    "trit": "не_знаю",
+    "pochemu": [
+     "№ 46: нет своего источника"
+    ]
+   }
   }
  ],
  "itog": "не_знаю"
