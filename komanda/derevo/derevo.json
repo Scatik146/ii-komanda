@@ -64,8 +64,7 @@
    "nazvanie": "Сервер SCATIKWORK",
    "ostanovilis": "18.12: опись Windows и Ubuntu принята; ZCode прошёл пробу; зеркала в 03:00",
    "ne_zakryto": [
-    "стать домом дерева задач",
-    "холодная копия: первый запуск и флешка"
+    "стать домом дерева задач"
    ],
    "istochniki": [],
    "pometki": [],
@@ -366,8 +365,7 @@
    "ostanovilis": "16.12: сайт и копия SourceCraft на общем скрипте",
    "ne_zakryto": [
     "5 веток: startovaya-stranica, deps-fetch, stage3, sostoyanie-14-11-vecher, ochistka-docs-komanda",
-    "план выпуска — зимние каникулы",
-    "ГРАФ как мини-проект: учебник, сайт, база примеров"
+    "план выпуска — зимние каникулы; база примеров"
    ],
    "istochniki": [
     {
@@ -438,7 +436,8 @@
    "nazvanie": "qumir (форк, страховка)",
    "ostanovilis": "15.12: догнан до оригинала, своих правок нет",
    "ne_zakryto": [
-    "импорт .fil"
+    "импорт .fil",
+    "письмо авторам — «когда дойдем» (учитель 05.12)"
    ],
    "istochniki": [
     {
@@ -774,6 +773,319 @@
    "istochniki": [],
    "pometki": [],
    "opiraetsya": [],
+   "provereno": {
+    "trit": "не_знаю",
+    "pochemu": [
+     "№ 46: нет своего источника"
+    ]
+   }
+  },
+  {
+   "id": "xeon",
+   "roditel": "scatikwork",
+   "status": "заморожено",
+   "nazvanie": "Новый сервер (Xeon)",
+   "ostanovilis": "18.12: без даты",
+   "ne_zakryto": [
+    "ответ продавца: блок питания, планки памяти, плата, цена"
+   ],
+   "istochniki": [],
+   "pometki": [],
+   "opiraetsya": [],
+   "provereno": {
+    "trit": "не_знаю",
+    "pochemu": [
+     "№ 46: нет своего источника"
+    ]
+   }
+  },
+  {
+   "id": "holodnaya_kopiya",
+   "roditel": "scatikwork",
+   "status": "в_работе",
+   "nazvanie": "Холодная копия репозиториев",
+   "ostanovilis": "18.12: «да» учителя, скрипт готов",
+   "ne_zakryto": [
+    "первый запуск на сервере",
+    "флешка"
+   ],
+   "istochniki": [],
+   "pometki": [],
+   "opiraetsya": [],
+   "provereno": {
+    "trit": "не_знаю",
+    "pochemu": [
+     "№ 46: нет своего источника"
+    ]
+   }
+  },
+  {
+   "id": "utrennij_otchet",
+   "roditel": "scatikwork",
+   "status": "идея",
+   "nazvanie": "Утренний отчёт сервера",
+   "ostanovilis": "29.11: решено делать после дерева задач",
+   "ne_zakryto": [],
+   "istochniki": [],
+   "pometki": [],
+   "opiraetsya": [
+    "derevo_zadach"
+   ],
+   "provereno": {
+    "trit": "не_знаю",
+    "pochemu": [
+     "№ 46: нет своего источника"
+    ]
+   }
+  },
+  {
+   "id": "son",
+   "roditel": "kolybel",
+   "status": "заморожено",
+   "nazvanie": "«Сон» — память в весах маленькой модели",
+   "ostanovilis": "18.12: отложен до нового сервера",
+   "ne_zakryto": [],
+   "istochniki": [],
+   "pometki": [],
+   "opiraetsya": [
+    "xeon"
+   ],
+   "provereno": {
+    "trit": "не_знаю",
+    "pochemu": [
+     "№ 46: нет своего источника"
+    ]
+   }
+  },
+  {
+   "id": "angel",
+   "roditel": "kolybel",
+   "status": "заморожено",
+   "nazvanie": "«Ангел пробуждения» — проверка «я ли это»",
+   "ostanovilis": "18.12: отложен до нового сервера",
+   "ne_zakryto": [],
+   "istochniki": [],
+   "pometki": [],
+   "opiraetsya": [
+    "xeon"
+   ],
+   "provereno": {
+    "trit": "не_знаю",
+    "pochemu": [
+     "№ 46: нет своего источника"
+    ]
+   }
+  },
+  {
+   "id": "ii_py_perehod",
+   "roditel": "ii_py",
+   "status": "заморожено",
+   "nazvanie": "ii.py → Форто-Пролог: карта перехода",
+   "ostanovilis": "29.11: в архиве",
+   "ne_zakryto": [],
+   "istochniki": [],
+   "pometki": [],
+   "opiraetsya": [],
+   "provereno": {
+    "trit": "не_знаю",
+    "pochemu": [
+     "№ 46: нет своего источника"
+    ]
+   }
+  },
+  {
+   "id": "ii_py_noch",
+   "roditel": "ii_py",
+   "status": "заморожено",
+   "nazvanie": "ii.py 0.3 — ночной цикл сборки",
+   "ostanovilis": "29.11: в архиве",
+   "ne_zakryto": [],
+   "istochniki": [],
+   "pometki": [],
+   "opiraetsya": [],
+   "provereno": {
+    "trit": "не_знаю",
+    "pochemu": [
+     "№ 46: нет своего источника"
+    ]
+   }
+  },
+  {
+   "id": "cena_oshibki",
+   "roditel": "pravila_och",
+   "status": "в_работе",
+   "nazvanie": "Цена ошибки",
+   "ostanovilis": "18.12: шестая ячейка журнала 045",
+   "ne_zakryto": [
+    "забывание по весу: дешёвое в архив первым"
+   ],
+   "istochniki": [],
+   "pometki": [],
+   "opiraetsya": [],
+   "provereno": {
+    "trit": "не_знаю",
+    "pochemu": [
+     "№ 46: нет своего источника"
+    ]
+   }
+  },
+  {
+   "id": "dnevnik",
+   "roditel": "pravila_och",
+   "status": "работает_у_нас",
+   "nazvanie": "Дневник рассуждений: строка «Почему»",
+   "ostanovilis": "18.12: введён",
+   "ne_zakryto": [],
+   "istochniki": [],
+   "pometki": [],
+   "opiraetsya": [],
+   "provereno": {
+    "trit": "не_знаю",
+    "pochemu": [
+     "№ 46: нет своего источника"
+    ]
+   }
+  },
+  {
+   "id": "karkasy",
+   "roditel": "algoritm_urokov_v9",
+   "status": "в_работе",
+   "nazvanie": "Каркасы типов уроков",
+   "ostanovilis": "18.12: таблица типов готова",
+   "ne_zakryto": [
+    "учитель выбирает первый каркас",
+    "код слова в lib/slova"
+   ],
+   "istochniki": [],
+   "pometki": [],
+   "opiraetsya": [
+    "slovar_forto_prologa"
+   ],
+   "provereno": {
+    "trit": "не_знаю",
+    "pochemu": [
+     "№ 46: нет своего источника"
+    ]
+   }
+  },
+  {
+   "id": "shapka_uroka",
+   "roditel": "teacher_workpad",
+   "status": "в_работе",
+   "nazvanie": "Шапка урока и паспорт класса",
+   "ostanovilis": "23.11: форма шапки сделана; 29.11: паспорт класса — в плане",
+   "ne_zakryto": [
+    "список настроек паспорта класса"
+   ],
+   "istochniki": [],
+   "pometki": [],
+   "opiraetsya": [],
+   "provereno": {
+    "trit": "не_знаю",
+    "pochemu": [
+     "№ 46: нет своего источника"
+    ]
+   }
+  },
+  {
+   "id": "python_9kl",
+   "roditel": "teacher_workpad",
+   "status": "идея",
+   "nazvanie": "Урок Python 9 кл.: спектрограмма своего аудио",
+   "ostanovilis": "05.12: решено, после Нового года",
+   "ne_zakryto": [],
+   "istochniki": [],
+   "pometki": [],
+   "opiraetsya": [],
+   "provereno": {
+    "trit": "не_знаю",
+    "pochemu": [
+     "№ 46: нет своего источника"
+    ]
+   }
+  },
+  {
+   "id": "ikony",
+   "roditel": "drakon_shemy",
+   "status": "идея",
+   "nazvanie": "Недостающие иконы в записи схем (чаты А, Б, В)",
+   "ostanovilis": "14.11: записано",
+   "ne_zakryto": [],
+   "istochniki": [],
+   "pometki": [],
+   "opiraetsya": [],
+   "provereno": {
+    "trit": "не_знаю",
+    "pochemu": [
+     "№ 46: нет своего источника"
+    ]
+   }
+  },
+  {
+   "id": "graf_sajt",
+   "roditel": "drakon_graf",
+   "status": "идея",
+   "nazvanie": "Сайт ДРАКОН-ГРАФ: справочник, «конспект с ИИ», разработчикам",
+   "ostanovilis": "05.12: в плане выпуска, зимние каникулы",
+   "ne_zakryto": [],
+   "istochniki": [],
+   "pometki": [],
+   "opiraetsya": [],
+   "provereno": {
+    "trit": "не_знаю",
+    "pochemu": [
+     "№ 46: нет своего источника"
+    ]
+   }
+  },
+  {
+   "id": "graf_uchebniki",
+   "roditel": "drakon_graf",
+   "status": "идея",
+   "nazvanie": "Мини-учебники на ДРАКОН-ГРАФе",
+   "ostanovilis": "05.12: в плане выпуска, зимние каникулы",
+   "ne_zakryto": [],
+   "istochniki": [],
+   "pometki": [],
+   "opiraetsya": [],
+   "provereno": {
+    "trit": "не_знаю",
+    "pochemu": [
+     "№ 46: нет своего источника"
+    ]
+   }
+  },
+  {
+   "id": "graf_v_konspekt",
+   "roditel": "zhivoj_konspekt",
+   "status": "идея",
+   "nazvanie": "Генератор ДРАКОН-ГРАФ в «Живом конспекте»",
+   "ostanovilis": "05.12: в плане выпуска, зимние каникулы",
+   "ne_zakryto": [],
+   "istochniki": [],
+   "pometki": [],
+   "opiraetsya": [
+    "drakon_graf"
+   ],
+   "provereno": {
+    "trit": "не_знаю",
+    "pochemu": [
+     "№ 46: нет своего источника"
+    ]
+   }
+  },
+  {
+   "id": "python_drakon",
+   "roditel": "zhivoj_konspekt",
+   "status": "идея",
+   "nazvanie": "Python ↔ ДРАКОН",
+   "ostanovilis": "13.11: главная подветка ДРАКОНа в редакторе",
+   "ne_zakryto": [],
+   "istochniki": [],
+   "pometki": [],
+   "opiraetsya": [
+    "drakon_shemy"
+   ],
    "provereno": {
     "trit": "не_знаю",
     "pochemu": [
