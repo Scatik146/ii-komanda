@@ -19,7 +19,7 @@ def den_stroki(tekst):
         if not re.match(r'\|\s*\d{2}\.\d{2}', s):
             continue
         k = [y.strip() for y in re.split(r'(?<!\\)\|', s.strip().strip('|'))]
-        if len(k) != 5:
+        if len(k) not in (5, 6):
             continue
         znak = re.search(r'[+−=?!]', k[4])
         kto = re.search(r'нашл?[ёе]?л?а?:\s*(сама|учитель|эксперт)', k[4])

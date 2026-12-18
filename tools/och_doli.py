@@ -1,11 +1,12 @@
 """och_doli.py — доли применения правил очень осторожного человека по журналу испытания.
 
-Вход:  komanda/zadaniya/045/ispytanie.md — таблица: когда | момент | правило | что было | итог
+Вход:  komanda/zadaniya/045/ispytanie.md — таблица: когда | момент | правило | что было | итог | цена ошибки
        итог начинается со знака: + помогло, − применила — не помогло, ! нужно было, но не применила,
        = ничего не изменило, ? не хватило правила; знака нет — 0 (не размечено).
+       цена ошибки (шестая ячейка, учитель 18.12 20:59): дорого, дёшево, не знаю; строки до 18.12 — без неё.
 Выход: таблица «правило → применений, +, −, =, ?, доля помогло» и правила листка, которые не применялись.
 Запуск из корня ii-komanda: python3 -I tools/och_doli.py [--md файл]
-Код выхода 1 — в журнале есть строки не в пять ячеек: счёт неполный.
+Код выхода 1 — в журнале есть строки не в пять-шесть ячеек или с другой ценой: счёт неполный.
 Доли — счёт программы, а не вывод: при малом числе случаев это 0 (Л40).
 """
 import re
@@ -16,10 +17,11 @@ from pathlib import Path
 ZHURNAL = Path('komanda/zadaniya/045/ispytanie.md')
 KANDIDATY = Path('komanda/zadaniya/045/kandidaty.md')
 LISTOK_STROK = 46
+CENY = ('дорого', 'дёшево', 'не знаю')
 
 
 # stroki_tablicy: строки журнала с датой в первой ячейке; «\|» внутри текста — не граница ячейки.
-# Строка не в пять ячеек не считается: её номер печатается, счёт идёт дальше; число таких — в PROPUSHCHENO (замок, Л18)
+# Строка не в пять-шесть ячеек или с ценой не из CENY не считается: её номер печатается, счёт идёт дальше; число таких — в PROPUSHCHENO (замок, Л18)
 PROPUSHCHENO = []
 
 
@@ -29,10 +31,10 @@ def stroki_tablicy(tekst):
         if not re.match(r'\|\s*\d{2}\.\d{2}', s):
             continue
         k = [y.strip() for y in re.split(r'(?<!\\)\|', s.strip().strip('|'))]
-        if len(k) == 5:
+        if len(k) == 5 or (len(k) == 6 and k[5] in CENY):
             stroki.append(k)
         else:
-            print(f'строка {n}: ячеек {len(k)}, а не 5 — не посчитана', file=sys.stderr)
+            print(f'строка {n}: ячеек {len(k)}, нужно 5 или 6 с ценой «дорого», «дёшево», «не знаю» — не посчитана', file=sys.stderr)
             PROPUSHCHENO.append(n)
     return stroki
 
@@ -53,6 +55,11 @@ def znak_itoga(yachejka):
 def kto_nashel(yachejka):
     najdeno = re.search(r'нашл?[ёе]?л?а?:\s*(сама|учитель|эксперт)', yachejka)
     return najdeno.group(1) if najdeno else 'не сказано'
+
+
+# cena: цена ошибки из шестой ячейки; ячейки нет — «не указана»
+def cena(stroka):
+    return stroka[5] if len(stroka) == 6 else 'не указана'
 
 
 # dubli: кандидат-дубль → строки листка (столбец «Решение» файла кандидатов: «дубль Л16, Л28»)
@@ -109,11 +116,13 @@ def glavnoe():
             kto[kto_nashel(s[4])] += 1
     tekst += ('\nПропуски «!» — кто нашёл (пометка «нашёл: …» в итоге, с 13.12): ' +
               ', '.join(f'{k} {kto[k]}' for k in ('сама', 'учитель', 'эксперт', 'не сказано')) + '.\n')
+    ceny = [cena(s) for s in stroki if znak_itoga(s[4]) == '!']
+    tekst += 'Цена пропусков «!»: ' + ', '.join(f'{c} {ceny.count(c)}' for c in (*CENY, 'не указана')) + '.\n'
     print(tekst)
     if '--md' in sys.argv:
         Path(sys.argv[sys.argv.index('--md') + 1]).write_text(tekst, encoding='utf-8')
     if PROPUSHCHENO:  # замок: неполный счёт не выдаётся за полный (13.12 — 39 строк пропускались молча)
-        print(f'НЕ ПОСЧИТАНО строк журнала: {len(PROPUSHCHENO)} — счёт выше неполный, это 0. Поправить строки в пять ячеек.', file=sys.stderr)
+        print(f'НЕ ПОСЧИТАНО строк журнала: {len(PROPUSHCHENO)} — счёт выше неполный, это 0. Поправить строки: пять ячеек или шесть с ценой.', file=sys.stderr)
         sys.exit(1)
 
 

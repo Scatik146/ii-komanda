@@ -1,6 +1,6 @@
 # Блок удивления — три слова (этап 1)
 
-Место и порядок — `komanda/README.md` § 6; форма — `komanda/chernoviki/blok-udivleniya-forma.md`. Приёмка учителем — 0 (ждёт).
+Место и порядок — `komanda/README.md` § 6; форма — `komanda/chernoviki/blok-udivleniya-forma.md`. Принято учителем 18.12 20:59.
 
 | Команда (из корня ii-komanda, ФАЙЛ — `prognozy.md` в клоне memory_maryam_ai) | Что |
 |---|---|
