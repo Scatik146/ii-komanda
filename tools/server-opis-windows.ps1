@@ -16,9 +16,9 @@ function Programmy {            # из реестра; Win32_Product не бра
     ForEach-Object { "{0} | {1} | {2} МБ" -f $_.DisplayName, $_.DisplayVersion, [int]($_.EstimatedSize / 1024) }
 }
 
-function Iz-Magazina {          # приложения Microsoft Store, без системных
+function Iz-Magazina {          # из Microsoft Store и поставленные своим пакетом (Claude); без системных
   Get-AppxPackage -ErrorAction SilentlyContinue |
-    Where-Object { -not $_.IsFramework -and $_.SignatureKind -eq 'Store' } |
+    Where-Object { -not $_.IsFramework -and $_.SignatureKind -in 'Store', 'Developer' } |
     Sort-Object Name | ForEach-Object { "{0} | {1}" -f $_.Name, $_.Version }
 }
 
