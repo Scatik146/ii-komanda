@@ -603,18 +603,76 @@
    }
   },
   {
-   "id": "kolybel",
+   "id": "ksandra",
    "roditel": "ii_komanda",
    "status": "в_работе",
-   "nazvanie": "Ксандра («колыбель»): доска и осьминоги",
-   "ostanovilis": "18.12: правило «показать» принято",
+   "nazvanie": "Ксандра — ассистент на Форто-Прологе",
+   "ostanovilis": "06.12: имя, место и три практики характера записаны",
+   "ne_zakryto": [],
+   "istochniki": [],
+   "pometki": [],
+   "opiraetsya": [],
+   "provereno": {
+    "trit": "не_знаю",
+    "pochemu": [
+     "№ 46: нет своего источника"
+    ]
+   }
+  },
+  {
+   "id": "kolybel",
+   "roditel": "ksandra",
+   "status": "в_работе",
+   "nazvanie": "Колыбель — дом Ксандры на SCATIKWORK",
+   "ostanovilis": "06.12: первый шаг — доска и один осьминог",
    "ne_zakryto": [
-    "код и тест правила «показать»",
-    "первый осьминог: кто — не решено"
+    "автозапуск WSL не проверен"
+   ],
+   "istochniki": [],
+   "pometki": [],
+   "opiraetsya": [
+    "scatikwork"
+   ],
+   "provereno": {
+    "trit": "не_знаю",
+    "pochemu": [
+     "№ 46: нет своего источника"
+    ]
+   }
+  },
+  {
+   "id": "doska",
+   "roditel": "kolybel",
+   "status": "в_работе",
+   "nazvanie": "Доска (kolybel/doska.pl)",
+   "ostanovilis": "06.12: ядро принято, 26 из 26; 18.12: правило «показать» принято",
+   "ne_zakryto": [
+    "код и тест «показать» и тест на повтор Id — перед вторым осьминогом"
    ],
    "istochniki": [],
    "pometki": [],
    "opiraetsya": [],
+   "provereno": {
+    "trit": "не_знаю",
+    "pochemu": [
+     "№ 46: нет своего источника"
+    ]
+   }
+  },
+  {
+   "id": "osminogi",
+   "roditel": "kolybel",
+   "status": "идея",
+   "nazvanie": "Осьминоги — помощники у доски",
+   "ostanovilis": "18.12: отложены до блока удивления",
+   "ne_zakryto": [
+    "кто первый — не решено"
+   ],
+   "istochniki": [],
+   "pometki": [],
+   "opiraetsya": [
+    "doska"
+   ],
    "provereno": {
     "trit": "не_знаю",
     "pochemu": [
@@ -696,6 +754,26 @@
    "opiraetsya": [
     "skulpt"
    ],
+   "provereno": {
+    "trit": "не_знаю",
+    "pochemu": [
+     "№ 46: нет своего источника"
+    ]
+   }
+  },
+  {
+   "id": "mir_knigi",
+   "roditel": "komi_perm_game_calendar",
+   "status": "в_работе",
+   "nazvanie": "Мир книги",
+   "ostanovilis": "12.12: грех и добро, финальный суд, манифест родов",
+   "ne_zakryto": [
+    "вопросы о грехе (dusha.md § 4в.6)",
+    "заветы с ангелами, джиннами и людьми — отдельный чат"
+   ],
+   "istochniki": [],
+   "pometki": [],
+   "opiraetsya": [],
    "provereno": {
     "trit": "не_знаю",
     "pochemu": [
