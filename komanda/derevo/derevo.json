@@ -1,5 +1,5 @@
 {
- "sobrano": "2026-11-26",
+ "sobrano": "2026-12-18",
  "iz": "komanda/derevo/derevo.pl",
  "ne_pravit": true,
  "statusy": [
@@ -15,10 +15,10 @@
    "roditel": "корень",
    "status": "работает_у_нас",
    "nazvanie": "ii-komanda — команда ИИ учителя",
-   "ostanovilis": "26.11: дерево задач, шаг 1",
+   "ostanovilis": "18.12: блок удивления, этапы 0–2 приняты",
    "ne_zakryto": [
-    "README § 5: около 15 открытых вопросов",
-    "ветки не убраны: forto-prolog(-2,-3), ekspertiza-forto-prolog, komnata-tri-stilya, migraciya-proverki, pravki-043, resheniya-14-11"
+    "README § 5: открытые вопросы",
+    "11 веток кроме main (новые: navyki-posle-migracii, perenumeraciya-A, perenumeraciya-A-3 и 8 старых)"
    ],
    "istochniki": [
     {
@@ -31,9 +31,9 @@
    ],
    "opiraetsya": [],
    "provereno": {
-    "trit": "не_знаю",
+    "trit": "да",
     "pochemu": [
-     "№ 5: нет списка репозиториев"
+     "№ 15: Scatik146/ii-komanda есть, статус согласен"
     ]
    }
   },
@@ -42,7 +42,7 @@
    "roditel": "ii_komanda",
    "status": "заморожено",
    "nazvanie": "ii.py — конвейер урока",
-   "ostanovilis": "18.11: пауза; версия 0.1, 19 тестов",
+   "ostanovilis": "29.11: в архиве, без нового решения учителя не брать",
    "ne_zakryto": [
     "klyuchi на ноутбуке",
     "команды sborka, vernut, vydacha"
@@ -62,9 +62,10 @@
    "roditel": "ii_komanda",
    "status": "работает_у_нас",
    "nazvanie": "Сервер SCATIKWORK",
-   "ostanovilis": "зеркала репозиториев в 03:00",
+   "ostanovilis": "18.12: опись Windows и Ubuntu принята; ZCode прошёл пробу; зеркала в 03:00",
    "ne_zakryto": [
-    "стать домом дерева задач"
+    "стать домом дерева задач",
+    "холодная копия: первый запуск и флешка"
    ],
    "istochniki": [],
    "pometki": [],
@@ -81,7 +82,7 @@
    "roditel": "ii_komanda",
    "status": "в_работе",
    "nazvanie": "Словарь Форто-Пролога (slovar/, lib/slova)",
-   "ostanovilis": "задача 025",
+   "ostanovilis": "18.12: кандидаты из урока 14 ИИИБ 7 кл.",
    "ne_zakryto": [
     "slovar-iz-koda.py не читает код в HTML"
    ],
@@ -100,7 +101,7 @@
    "roditel": "ii_komanda",
    "status": "в_работе",
    "nazvanie": "Ядро трит",
-   "ostanovilis": "44/44 эталона",
+   "ostanovilis": "06.12: сверено с Прологом на сервере — да",
    "ne_zakryto": [
     "этапы после ревизора"
    ],
@@ -141,9 +142,11 @@
    "roditel": "ii_komanda",
    "status": "в_работе",
    "nazvanie": "Логика (книга, ч. 2)",
-   "ostanovilis": "вычитка",
+   "ostanovilis": "18.12: ч. 1 — 0.1 и 0.7–0.9 опубликованы; ч. 2 — вычитка, глава В поправлена",
    "ne_zakryto": [
+    "ч. 2: вычитка глав Г и Д",
     "Д.1 примеры",
+    "четыре страницы отстали от текста",
     "сверка названий с Поляковым"
    ],
    "istochniki": [],
@@ -161,7 +164,7 @@
    "roditel": "ii_komanda",
    "status": "работает_у_нас",
    "nazvanie": "Комната переговоров",
-   "ostanovilis": "работает",
+   "ostanovilis": "12.12: последняя комната закрыта",
    "ne_zakryto": [],
    "istochniki": [],
    "pometki": [],
@@ -178,7 +181,7 @@
    "roditel": "ii_komanda",
    "status": "работает_у_нас",
    "nazvanie": "Брифинг",
-   "ostanovilis": "работает",
+   "ostanovilis": "18.12: брифинг пройден",
    "ne_zakryto": [],
    "istochniki": [],
    "pometki": [],
@@ -212,10 +215,10 @@
    "roditel": "ii_komanda",
    "status": "в_работе",
    "nazvanie": "Дерево задач",
-   "ostanovilis": "26.11: шаг 1 — факты Пролога",
+   "ostanovilis": "18.12: шаг 2 готов, список репозиториев получен",
    "ne_zakryto": [
-    "Python -> JSON",
-    "страница JS"
+    "шаг 3: страница JS",
+    "обновление по расписанию на сервере"
    ],
    "istochniki": [],
    "pometki": [],
@@ -254,7 +257,8 @@
    "nazvanie": "Правила ОЧ: карточка и испытание",
    "ostanovilis": "испытание карточки, журнал задания 045",
    "ne_zakryto": [
-    "карточку не трогать до ≈ 23.12"
+    "карточку не трогать до ≈ 23.12",
+    "20.12: второй слепой суд"
    ],
    "istochniki": [],
    "pometki": [],
@@ -294,9 +298,9 @@
    "roditel": "корень",
    "status": "работает_у_нас",
    "nazvanie": "teacher-workpad — сайт уроков",
-   "ostanovilis": "25.11: урок 13 ИИИБ 6 кл.",
+   "ostanovilis": "18.12: урок 14 ИИИБ 7 кл. (OSINT) в каталоге",
    "ne_zakryto": [
-    "11 веток кроме main (урок 11 от 22.11, deepseek/proposed-change, zadanie-005-priemka)",
+    "17 веток кроме main и sajt",
     "хвосты 16.11: фото слайдов, «Дело № 6-ИИ», программа 10 кл.",
     "MathJax офлайн"
    ],
@@ -309,9 +313,9 @@
    "pometki": [],
    "opiraetsya": [],
    "provereno": {
-    "trit": "не_знаю",
+    "trit": "да",
     "pochemu": [
-     "№ 5: нет списка репозиториев"
+     "№ 15: Scatik146/teacher-workpad есть, статус согласен"
     ]
    }
   },
@@ -320,9 +324,10 @@
    "roditel": "teacher_workpad",
    "status": "в_работе",
    "nazvanie": "Курс «ИИ и ИБ» (1–11 кл.)",
-   "ostanovilis": "26.11: урок 13 6 кл. проведён",
+   "ostanovilis": "18.12: урок 14 7 кл. принят",
    "ne_zakryto": [
-    "разбор уроков 23–26.11"
+    "разбор уроков 23–26.11",
+    "урок 15 7 кл. — к 25.12"
    ],
    "istochniki": [],
    "pometki": [],
@@ -358,9 +363,10 @@
    "roditel": "корень",
    "status": "работает_у_нас",
    "nazvanie": "ДРАКОН-ГРАФ",
-   "ostanovilis": "23.11: стартовая страница",
+   "ostanovilis": "16.12: сайт и копия SourceCraft на общем скрипте",
    "ne_zakryto": [
-    "ветки startovaya-stranica, deps-fetch, stage3, sostoyanie-14-11-vecher",
+    "5 веток: startovaya-stranica, deps-fetch, stage3, sostoyanie-14-11-vecher, ochistka-docs-komanda",
+    "план выпуска — зимние каникулы",
     "ГРАФ как мини-проект: учебник, сайт, база примеров"
    ],
    "istochniki": [
@@ -372,9 +378,9 @@
    "pometki": [],
    "opiraetsya": [],
    "provereno": {
-    "trit": "не_знаю",
+    "trit": "да",
     "pochemu": [
-     "№ 5: нет списка репозиториев"
+     "№ 15: Scatik146/drakon-graf есть, статус согласен"
     ]
    }
   },
@@ -397,9 +403,9 @@
    "pometki": [],
    "opiraetsya": [],
    "provereno": {
-    "trit": "не_знаю",
+    "trit": "да",
     "pochemu": [
-     "№ 5: нет списка репозиториев"
+     "№ 15: Scatik146/zhivoj-konspekt есть, статус согласен"
     ]
    }
   },
@@ -408,7 +414,7 @@
    "roditel": "zhivoj_konspekt",
    "status": "в_работе",
    "nazvanie": "skulpt (форк)",
-   "ostanovilis": "14.11: ветка zhivoj-konspekt, printLastExpr",
+   "ostanovilis": "14.11: ветка zhivoj-konspekt, printLastExpr; 15.12: сверен с оригиналом",
    "ne_zakryto": [],
    "istochniki": [
     {
@@ -419,9 +425,9 @@
    "pometki": [],
    "opiraetsya": [],
    "provereno": {
-    "trit": "не_знаю",
+    "trit": "да",
     "pochemu": [
-     "№ 5: нет списка репозиториев"
+     "№ 15: Scatik146/skulpt есть, статус согласен"
     ]
    }
   },
@@ -430,7 +436,7 @@
    "roditel": "zhivoj_konspekt",
    "status": "заморожено",
    "nazvanie": "qumir (форк, страховка)",
-   "ostanovilis": "13.11: последнее — апстрим",
+   "ostanovilis": "15.12: догнан до оригинала, своих правок нет",
    "ne_zakryto": [
     "импорт .fil"
    ],
@@ -445,7 +451,7 @@
    "provereno": {
     "trit": "не_знаю",
     "pochemu": [
-     "№ 5: нет списка репозиториев"
+     "№ 9: статус «заморожено», а пуш 3 дн. назад"
     ]
    }
   },
@@ -454,11 +460,11 @@
    "roditel": "корень",
    "status": "работает_у_нас",
    "nazvanie": "Коми-пермяцкий игровой календарь",
-   "ostanovilis": "22.11: PR #29; 25.11: CLAUDE.md",
+   "ostanovilis": "16.12: ветка sajt для SourceCraft",
    "ne_zakryto": [
     "шаг 5 РПЦ",
-    "методика зманим (README § 5)",
-    "31 ветка"
+    "методика зманим — отложена учителем 05.12",
+    "30 веток кроме main и sajt"
    ],
    "istochniki": [
     {
@@ -469,9 +475,9 @@
    "pometki": [],
    "opiraetsya": [],
    "provereno": {
-    "trit": "не_знаю",
+    "trit": "да",
     "pochemu": [
-     "№ 5: нет списка репозиториев"
+     "№ 15: Scatik146/komi-perm-game-calendar есть, статус согласен"
     ]
    }
   },
@@ -480,7 +486,7 @@
    "roditel": "корень",
    "status": "работает_у_нас",
    "nazvanie": "memory_maryam_ai — резерв ii-komanda",
-   "ostanovilis": "25.11",
+   "ostanovilis": "18.12: навыки обновлены",
    "ne_zakryto": [
     "ветка navyki-posle-migracii"
    ],
@@ -493,9 +499,9 @@
    "pometki": [],
    "opiraetsya": [],
    "provereno": {
-    "trit": "не_знаю",
+    "trit": "да",
     "pochemu": [
-     "№ 5: нет списка репозиториев"
+     "№ 15: Scatik146/memory_maryam_ai есть, статус согласен"
     ]
    }
   },
@@ -518,9 +524,9 @@
    "pometki": [],
    "opiraetsya": [],
    "provereno": {
-    "trit": "не_знаю",
+    "trit": "да",
     "pochemu": [
-     "№ 5: нет списка репозиториев"
+     "№ 15: Scatik146/info10-class есть, статус согласен"
     ]
    }
   },
@@ -549,8 +555,8 @@
    "provereno": {
     "trit": "не_знаю",
     "pochemu": [
-     "№ 5: нет списка репозиториев",
-     "№ 5: нет списка репозиториев"
+     "№ 5: sourcecraft — не сверяю",
+     "№ 15: Scatik146/max-class-bot есть, статус согласен"
     ]
    }
   },
@@ -570,9 +576,130 @@
    "pometki": [],
    "opiraetsya": [],
    "provereno": {
+    "trit": "да",
+    "pochemu": [
+     "№ 15: Scatik146/drawman есть, статус согласен"
+    ]
+   }
+  },
+  {
+   "id": "forto_prolog",
+   "roditel": "ii_komanda",
+   "status": "в_работе",
+   "nazvanie": "Форто-Пролог: модель языка",
+   "ostanovilis": "19.11: решения Р1–Р75 внесены, черновик",
+   "ne_zakryto": [
+    "внести Р76–Р82",
+    "сверить с логикой и ядром трит — не раньше 26.12"
+   ],
+   "istochniki": [],
+   "pometki": [],
+   "opiraetsya": [],
+   "provereno": {
     "trit": "не_знаю",
     "pochemu": [
-     "№ 5: нет списка репозиториев"
+     "№ 46: нет своего источника"
+    ]
+   }
+  },
+  {
+   "id": "kolybel",
+   "roditel": "ii_komanda",
+   "status": "в_работе",
+   "nazvanie": "Ксандра («колыбель»): доска и осьминоги",
+   "ostanovilis": "18.12: правило «показать» принято",
+   "ne_zakryto": [
+    "код и тест правила «показать»",
+    "первый осьминог: кто — не решено"
+   ],
+   "istochniki": [],
+   "pometki": [],
+   "opiraetsya": [],
+   "provereno": {
+    "trit": "не_знаю",
+    "pochemu": [
+     "№ 46: нет своего источника"
+    ]
+   }
+  },
+  {
+   "id": "blok_udivleniya",
+   "roditel": "ii_komanda",
+   "status": "в_работе",
+   "nazvanie": "Блок удивления",
+   "ostanovilis": "18.12: этапы 0–2 приняты",
+   "ne_zakryto": [
+    "этап 3: нужно ≈ 20 прогнозов"
+   ],
+   "istochniki": [],
+   "pometki": [],
+   "opiraetsya": [],
+   "provereno": {
+    "trit": "не_знаю",
+    "pochemu": [
+     "№ 46: нет своего источника"
+    ]
+   }
+  },
+  {
+   "id": "kontur_glm",
+   "roditel": "ii_komanda",
+   "status": "в_работе",
+   "nazvanie": "Запасной контур: GLM в ZCode",
+   "ostanovilis": "18.12: проба 058 — 3 ошибки из 3",
+   "ne_zakryto": [
+    "автопродление подписки — проверить до 25.12"
+   ],
+   "istochniki": [],
+   "pometki": [],
+   "opiraetsya": [],
+   "provereno": {
+    "trit": "не_знаю",
+    "pochemu": [
+     "№ 46: нет своего источника"
+    ]
+   }
+  },
+  {
+   "id": "startovaya",
+   "roditel": "корень",
+   "status": "работает_у_нас",
+   "nazvanie": "scatik146.github.io — стартовая страница",
+   "ostanovilis": "16.12: кнопки стендов",
+   "ne_zakryto": [
+    "стенды Forth и Prolog: включить кнопки, когда будут готовы"
+   ],
+   "istochniki": [
+    {
+     "vid": "github",
+     "put": "Scatik146/scatik146.github.io"
+    }
+   ],
+   "pometki": [],
+   "opiraetsya": [],
+   "provereno": {
+    "trit": "да",
+    "pochemu": [
+     "№ 15: Scatik146/scatik146.github.io есть, статус согласен"
+    ]
+   }
+  },
+  {
+   "id": "stend_python",
+   "roditel": "teacher_workpad",
+   "status": "работает_у_нас",
+   "nazvanie": "Стенд «Python в браузере»",
+   "ostanovilis": "24.11: запуск и input, вывод текстом",
+   "ne_zakryto": [],
+   "istochniki": [],
+   "pometki": [],
+   "opiraetsya": [
+    "skulpt"
+   ],
+   "provereno": {
+    "trit": "не_знаю",
+    "pochemu": [
+     "№ 46: нет своего источника"
     ]
    }
   }
