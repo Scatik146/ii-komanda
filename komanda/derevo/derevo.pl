@@ -324,7 +324,7 @@
 опирается(python_drakon, drakon_shemy).
 
 узел(derevo_urokov, teacher_workpad, идея).
-название(derevo_urokov, 'Дерево уроков: предмет → класс → урок').
+название(derevo_urokov, 'Уроки: предмет → класс → урок (поддерево teacher-workpad)').
 остановились(derevo_urokov, '18.12: решено делать; данные есть — plan/plan-dannye.js и lessons.js').
-не_закрыто(derevo_urokov, 'страница в teacher-workpad').
-опирается(derevo_urokov, derevo_zadach).   % общая страница-просмотрщик
+не_закрыто(derevo_urokov, 'подключить уроки из данных teacher-workpad к этому узлу').
+опирается(derevo_urokov, derevo_zadach).   % уроки сюда не переписывать: ветку достраивает программа

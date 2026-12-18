@@ -1097,10 +1097,10 @@
    "id": "derevo_urokov",
    "roditel": "teacher_workpad",
    "status": "идея",
-   "nazvanie": "Дерево уроков: предмет → класс → урок",
+   "nazvanie": "Уроки: предмет → класс → урок (поддерево teacher-workpad)",
    "ostanovilis": "18.12: решено делать; данные есть — plan/plan-dannye.js и lessons.js",
    "ne_zakryto": [
-    "страница в teacher-workpad"
+    "подключить уроки из данных teacher-workpad к этому узлу"
    ],
    "istochniki": [],
    "pometki": [],
