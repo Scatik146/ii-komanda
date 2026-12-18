@@ -47,7 +47,7 @@ def metka(tekst, razdel):
 # telo: Markdown → HTML с таблицами и якорями заголовков
 def telo(md):
     toc = {"toc": {"slugify": metka}}
-    html = markdown.markdown(md, extensions=["tables", "attr_list", "toc"], extension_configs=toc)
+    html = markdown.markdown(md, extensions=["tables", "attr_list", "toc", "fenced_code"], extension_configs=toc)
     return html
 
 
