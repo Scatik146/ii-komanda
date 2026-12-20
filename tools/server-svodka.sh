@@ -5,6 +5,8 @@
 #   curl -fsSL https://raw.githubusercontent.com/Scatik146/ii-komanda/main/tools/server-svodka.sh | bash
 # Итог — в komanda/SERVER.md (переносит Марьям). Брифинг 05.12 23:43, § 4.
 
+export LC_ALL=C.UTF-8           # lscpu и free печатают по-английски и в русской системе
+
 stroka() { printf '%-16s %s\n' "$1" "$2"; }
 
 versiya() {                      # имя команда → первая строка версии или «НЕТ»
@@ -61,7 +63,7 @@ zhelezo-windows() {
 }
 
 svodka() {
-  echo "=== Для Марьям: сводка SCATIKWORK ($(date '+%d.%m.%Y %H:%M')) ==="
+  echo "=== Для Марьям: сводка $(uname -n) ($(date '+%d.%m.%Y %H:%M')) ==="
   programmy
   zhelezo-wsl
   zhelezo-windows
