@@ -117,7 +117,8 @@ ochered() {
 case "$1" in
   --hod)  tail -15 "$2/zhurnal.txt"; exit ;;
   --stop) tmux kill-session -t "$SESSIYA" && echo "остановлено"; exit ;;
-  --vhod) ELECTRON_RUN_AS_NODE=1 ZCODE_BUILTIN_PROVIDER_CONFIG_FILE="$NABOR" "$(dvizhok)" "$CJS" login zai; exit ;;
+  --vhod) ELECTRON_RUN_AS_NODE=1 ZCODE_BUILTIN_PROVIDER_CONFIG_FILE="$NABOR" ZCODE_PERSONAL_PROVIDER_CONFIG_FILE="$SVOI" \
+          "$(dvizhok)" "$CJS" login zai; exit ;;
   --ochered) PAPKA="$2"; shift 2; ochered "$@"; exit ;;
 esac
 PAPKA=$(realpath "$1" 2>/dev/null); shift
@@ -129,9 +130,10 @@ tmux has-session -t "$SESSIYA" 2>/dev/null && beda "очередь уже идё
 vybrat-model || beda "не записала выбор модели"
 est-yashchik && echo "песочница: да" || echo "песочница: НЕТ, поэтому без программ проверки"
 echo "проба связи, до 3 минут…"
+NET_VHODA="нет входа из терминала (входа в окне ZCode мало): bash $SAM --vhod, потом та же команда"
 PROBA=$(mktemp); PREDEL=3m glm "Ответь одним словом: да" 2>"$PROBA" | tail -3
 if [ "${PIPESTATUS[0]}" -ne 0 ]; then
-  [ "$(vid-bedy "$PROBA")" = limit ] && echo "лимит кончился, очередь подождёт сброса" || beda "GLM не ответил: $(tail -c 500 "$PROBA")"
+  [ "$(vid-bedy "$PROBA")" = limit ] && echo "лимит кончился, очередь подождёт сброса" || { grep -q "Select a model before" "$PROBA" && beda "$NET_VHODA"; beda "GLM не ответил: $(tail -c 500 "$PROBA")"; }
 fi
 tmux new-session -d -s "$SESSIYA" "bash '$SAM' --ochered '$PAPKA' $*" || beda "tmux не запустился"
 echo "=== ОЧЕРЕДЬ ПОШЛА: $* — терминал можно закрыть ==="
