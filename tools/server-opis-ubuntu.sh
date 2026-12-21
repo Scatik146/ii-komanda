@@ -19,7 +19,7 @@ rukami() {                       # пакеты, поставленные пос
 }
 
 istoriya() {                     # что ставили через apt, последние 20 команд
-  grep -h '^Commandline: .*install' /var/log/apt/history.log 2>/dev/null | sed 's/^Commandline: //' | tail -20
+  grep -h '^Commandline: .*install' /var/log/apt/history.log 2>/dev/null | sed 's/^Commandline: //' | cut -c1-200 | tail -20
 }
 
 snapy()  { est snap && snap list 2>/dev/null || echo "нет"; }
