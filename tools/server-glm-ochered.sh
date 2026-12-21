@@ -3,6 +3,7 @@
 # Часть — новый чат ZCode. Лимит кончился — ждёт сброса (время берёт из ответа z.ai) и запускает часть снова. Готовые не повторяет.
 # Запуск:   bash ~/ii-komanda/tools/server-glm-ochered.sh ПАПКА E1 E2 …      — проба связи, затем очередь в tmux «glm»
 #           bash …/server-glm-ochered.sh --hod ПАПКА                         — чем занято: последние строки журнала
+#           bash …/server-glm-ochered.sh --vhod                              — войти в z.ai через браузер, если вход не найден
 #           bash …/server-glm-ochered.sh --stop                              — остановить; потом тот же запуск продолжит
 # Права: GLM в песочнице (bwrap) видит только ПАПКУ, свои настройки ~/.zcode и связку ключей
 #        системы (там его вход); файлов с ключами и репозиториев не видит.
@@ -13,6 +14,7 @@ SAM=$(realpath "$0"); SESSIYA=glm
 NE_NADO="AskUserQuestion EnterPlanMode ExitPlanMode WebFetch WebSearch"
 PAUZA="${PAUZA:-300}"; PREDEL="${PREDEL:-3h}"            # пауза после сбоя, предел на одну часть
 CJS="${ZCODE_CJS:-/opt/ZCode/resources/glm/zcode.cjs}"
+NABOR="${ZCODE_NABOR:-/opt/ZCode/resources/config/provider/zcode-builtin.json}"   # встроенный список моделей: без окна сама не находит
 NASTROJKI="$HOME/.zcode/v2/provider_config.json"          # настройки окна: только читаем
 SVOI="$HOME/.zcode/v2/ochered-provider.json"             # копия с выбранной моделью
 MODEL="${MODEL:-GLM-5.4}"; USILIE="${USILIE:-max}"; POSTAVSHCHIK="${POSTAVSHCHIK:-account:zai-individual-coding-plan}"
@@ -36,7 +38,8 @@ est-yashchik() { command -v xdg-dbus-proxy >/dev/null && SHINA= yashchik true >/
 
 glm() {                          # glm "текст" → ответ; ошибки в stderr. Вход ZCode лежит в связке ключей системы
   local adres="${DBUS_SESSION_BUS_ADDRESS:-unix:path=/run/user/$(id -u)/bus}" papka_shiny filtr kod
-  local sreda=(env -i HOME="$HOME" PATH=/usr/local/bin:/usr/bin:/bin LANG=C.UTF-8 ELECTRON_RUN_AS_NODE=1 ZCODE_PERSONAL_PROVIDER_CONFIG_FILE="$SVOI")
+  local sreda=(env -i HOME="$HOME" PATH=/usr/local/bin:/usr/bin:/bin LANG=C.UTF-8 ELECTRON_RUN_AS_NODE=1
+    ZCODE_BUILTIN_PROVIDER_CONFIG_FILE="$NABOR" ZCODE_PERSONAL_PROVIDER_CONFIG_FILE="$SVOI")
   local zcode=("$(dvizhok)" "$CJS" --prompt "$1" --cwd "$PAPKA" --no-color)
   if est-yashchik; then
     papka_shiny=$(mktemp -d); SHINA="$papka_shiny/bus"
@@ -114,12 +117,14 @@ ochered() {
 case "$1" in
   --hod)  tail -15 "$2/zhurnal.txt"; exit ;;
   --stop) tmux kill-session -t "$SESSIYA" && echo "остановлено"; exit ;;
+  --vhod) ELECTRON_RUN_AS_NODE=1 ZCODE_BUILTIN_PROVIDER_CONFIG_FILE="$NABOR" "$(dvizhok)" "$CJS" login zai; exit ;;
   --ochered) PAPKA="$2"; shift 2; ochered "$@"; exit ;;
 esac
 PAPKA=$(realpath "$1" 2>/dev/null); shift
 [ -f "$PAPKA/zadanie.md" ] && [ $# -gt 0 ] || beda "нужны папка с zadanie.md и имена частей"
 for x in "$@"; do [ -f "$PAPKA/$x.md" ] || beda "нет файла $x.md"; done
 [ -f "$CJS" ] && [ -n "$(dvizhok)" ] || beda "не нашла программу ZCode"
+[ -f "$NABOR" ] || beda "не нашла список моделей $NABOR"
 tmux has-session -t "$SESSIYA" 2>/dev/null && beda "очередь уже идёт: --hod $PAPKA"
 vybrat-model || beda "не записала выбор модели"
 est-yashchik && echo "песочница: да" || echo "песочница: НЕТ, поэтому без программ проверки"
