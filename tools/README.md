@@ -100,6 +100,7 @@ python tools\test_koda.py ..\teacher-workpad\docs\komanda\zadaniya\<задани
 - `server-nuzhno.sh` — Сервер команды (WSL): чего не хватает скриптам и «колыбели»; `--ustanovit` — поставить (sudo).
 - `server-proverka.sh` — Сервер команды (WSL Ubuntu): проверка шагов 7–11 инструкции Алисы и сводка «Для Марьям».
 - `sajt-sc.mjs` (node) — копия собранного сайта для SourceCraft: наши ссылки GitHub → SourceCraft, замок против утечек (код 1); тест `sajt-sc.test.mjs`. Подключён: календарь (Actions). Образец — drakon-graf `tools/site.mjs`.
+- `server-glm-ochered.sh` — SCATIKSERVER: щупальце GLM, очередь частей задания без окна ZCode; при исчерпанном лимите ждёт сброса и продолжает; `--hod ПАПКА`, `--stop`.
 - `server-holodnaya-kopiya.sh` — Сервер команды (WSL): холодная копия всех зеркал в папку с датой (`.bundle` + суммы); `--proverit ПАПКА` — цела ли копия, и на флешке тоже.
 - `server-rezerv.sh` — Сервер команды (WSL): полные копии ВСЕХ репозиториев Scatik146 с GitHub (шаг «в»).
 - `server-svodka.sh` — Сервер команды SCATIKWORK (WSL Ubuntu): сводка конфигурации — программы и железо.
