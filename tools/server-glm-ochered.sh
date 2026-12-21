@@ -7,13 +7,15 @@
 # Права: GLM в песочнице (bwrap) видит только ПАПКУ, свои настройки ~/.zcode и связку ключей
 #        системы (там его вход); файлов с ключами и репозиториев не видит.
 # Песочницы нет — без команд (Bash закрыт): вычитка пойдёт, программ проверки не будет.
-# Модель — та, что в настройках ZCode по умолчанию; ждём 5.4, с другой — ключ --lyubaya-model первым.
+# Модель: GLM-5.4, усилие max, личный Coding Plan z.ai. Другая — MODEL=… USILIE=… POSTAVSHCHIK=… перед командой.
 
 SAM=$(realpath "$0"); SESSIYA=glm
 NE_NADO="AskUserQuestion EnterPlanMode ExitPlanMode WebFetch WebSearch"
 PAUZA="${PAUZA:-300}"; PREDEL="${PREDEL:-3h}"            # пауза после сбоя, предел на одну часть
 CJS="${ZCODE_CJS:-/opt/ZCode/resources/glm/zcode.cjs}"
-NASTROJKI="$HOME/.zcode/v2/provider_config.json"
+NASTROJKI="$HOME/.zcode/v2/provider_config.json"          # настройки окна: только читаем
+SVOI="$HOME/.zcode/v2/ochered-provider.json"             # копия с выбранной моделью
+MODEL="${MODEL:-GLM-5.4}"; USILIE="${USILIE:-max}"; POSTAVSHCHIK="${POSTAVSHCHIK:-account:zai-individual-coding-plan}"
 
 pishi() { echo "$(date '+%d.%m %H:%M') $*" | tee -a "$PAPKA/zhurnal.txt"; }
 beda()  { echo "СТОП: $*"; [ -d "$PAPKA" ] && echo "$(date '+%d.%m %H:%M') СТОП: $*" >> "$PAPKA/zhurnal.txt"; exit 1; }
@@ -34,7 +36,7 @@ est-yashchik() { command -v xdg-dbus-proxy >/dev/null && SHINA= yashchik true >/
 
 glm() {                          # glm "текст" → ответ; ошибки в stderr. Вход ZCode лежит в связке ключей системы
   local adres="${DBUS_SESSION_BUS_ADDRESS:-unix:path=/run/user/$(id -u)/bus}" papka_shiny filtr kod
-  local sreda=(env -i HOME="$HOME" PATH=/usr/local/bin:/usr/bin:/bin LANG=C.UTF-8 ELECTRON_RUN_AS_NODE=1)
+  local sreda=(env -i HOME="$HOME" PATH=/usr/local/bin:/usr/bin:/bin LANG=C.UTF-8 ELECTRON_RUN_AS_NODE=1 ZCODE_PERSONAL_PROVIDER_CONFIG_FILE="$SVOI")
   local zcode=("$(dvizhok)" "$CJS" --prompt "$1" --cwd "$PAPKA" --no-color)
   if est-yashchik; then
     papka_shiny=$(mktemp -d); SHINA="$papka_shiny/bus"
@@ -52,11 +54,20 @@ glm() {                          # glm "текст" → ответ; ошибки
   return "$kod"
 }
 
-model() {                        # только имя модели; ключи из файла не печатаем
-  python3 -I - "$NASTROJKI" <<'P' 2>/dev/null
-import json, sys
-m = json.load(open(sys.argv[1])).get("config", {}).get("defaultModelSelection") or {}
-print(m.get("modelId", ""))
+# vybrat-model: копия настроек ZCode, где моделью записана MODEL с усилием USILIE; печатает, что выбрано.
+# Настройки окна не меняются. Ключи из файла не печатаем.
+vybrat-model() {
+  python3 -I - "$NASTROJKI" "$SVOI" "$POSTAVSHCHIK" "$MODEL" "$USILIE" <<'P'
+import json, os, sys
+otkuda, kuda, postavshchik, model, usilie = sys.argv[1:]
+d = json.load(open(otkuda)) if os.path.exists(otkuda) else {
+    "schemaVersion": 1, "config": {"providerConfigRules": {"providerRules": []},
+    "modelConfigRules": {"providerModelRules": [], "manualProviderModelRules": []}}}
+d["config"]["defaultModelSelection"] = {
+    "providerId": postavshchik, "modelId": model, "options": {"reasoningLevel": usilie}}
+with os.fdopen(os.open(kuda, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w") as f:
+    json.dump(d, f, ensure_ascii=False)
+print(f"модель: {model}, усилие {usilie}, поставщик {postavshchik}")
 P
 }
 
@@ -105,14 +116,12 @@ case "$1" in
   --stop) tmux kill-session -t "$SESSIYA" && echo "остановлено"; exit ;;
   --ochered) PAPKA="$2"; shift 2; ochered "$@"; exit ;;
 esac
-LYUBAYA=; [ "$1" = "--lyubaya-model" ] && { LYUBAYA=1; shift; }
 PAPKA=$(realpath "$1" 2>/dev/null); shift
 [ -f "$PAPKA/zadanie.md" ] && [ $# -gt 0 ] || beda "нужны папка с zadanie.md и имена частей"
 for x in "$@"; do [ -f "$PAPKA/$x.md" ] || beda "нет файла $x.md"; done
 [ -f "$CJS" ] && [ -n "$(dvizhok)" ] || beda "не нашла программу ZCode"
 tmux has-session -t "$SESSIYA" 2>/dev/null && beda "очередь уже идёт: --hod $PAPKA"
-M=$(model); echo "модель: ${M:-не знаю}"
-[ -z "$LYUBAYA" ] && case "$M" in *5.4*) ;; *) beda "ждали GLM-5.4; выбрать её в ZCode или запустить с --lyubaya-model" ;; esac
+vybrat-model || beda "не записала выбор модели"
 est-yashchik && echo "песочница: да" || echo "песочница: НЕТ, поэтому без программ проверки"
 echo "проба связи, до 3 минут…"
 PROBA=$(mktemp); PREDEL=3m glm "Ответь одним словом: да" 2>"$PROBA" | tail -3
