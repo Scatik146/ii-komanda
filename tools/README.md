@@ -103,6 +103,7 @@ python tools\test_koda.py ..\teacher-workpad\docs\komanda\zadaniya\<задани
 - `server-holodnaya-kopiya.sh` — Сервер команды (WSL): холодная копия всех зеркал в папку с датой (`.bundle` + суммы); `--proverit ПАПКА` — цела ли копия, и на флешке тоже.
 - `server-rezerv.sh` — Сервер команды (WSL): полные копии ВСЕХ репозиториев Scatik146 с GitHub (шаг «в»).
 - `server-svodka.sh` — Сервер команды SCATIKWORK (WSL Ubuntu): сводка конфигурации — программы и железо.
+- `server-rezerv-raspisanie.sh` — SCATIKSERVER (Ubuntu): резерв по расписанию (через 5 минут после включения и в 21:00), таймер systemd; `--snyat` — снять.
 - `server-rezerv-raspisanie.ps1` — Windows, расписание: запускает в WSL tools/server-rezerv.sh. Работает, пока пользователь Windows вошёл в систему (сервер не выходит из учётной записи).
 - `server-ssh-pochinka.ps1` — Windows: замена сломанного OpenSSH-сервера на сборку Microsoft из winget.
 - `server-windows.ps1` — Windows: проверка шагов 1–4, вход по SSH (шаг 12), адрес (шаг 13).
