@@ -40,10 +40,10 @@
 нужно(движок, 'ELECTRON_RUN_AS_NODE=1 /opt/ZCode/zcode', 1).
 нужно(программа, '/opt/ZCode/resources/glm/zcode.cjs', 1).
 нужно(список_моделей, 'ZCODE_BUILTIN_PROVIDER_CONFIG_FILE', 1).
-нужно(своя_модель, 'ZCODE_PERSONAL_PROVIDER_CONFIG_FILE', 0).
-нужно(свой_дом, 'ZCODE_DATA_BASE_DIR', 0).
-нужно(свой_ключ, 'ZCODE_CREDENTIAL_SECRET_FILE', 0).
-нужно(вход, 'server-glm-ochered.sh --vhod', 0).
+нужно(своя_модель, 'ZCODE_PERSONAL_PROVIDER_CONFIG_FILE', 1).
+нужно(свой_дом, 'ZCODE_DATA_BASE_DIR', 1).
+нужно(свой_ключ, 'ZCODE_CREDENTIAL_SECRET_FILE', 1).
+нужно(вход, 'server-glm-ochered.sh --vhod', 1).
 
 % подтверждено: это уже сработало на сервере. пример: 13; контрпример: 14.
 подтверждено(Что) :-
