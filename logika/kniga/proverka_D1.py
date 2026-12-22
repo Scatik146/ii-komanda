@@ -90,6 +90,15 @@ BOJ_ILI_DOZHD = ("ИЛИ", ("p",), ("d",))
 assert len(BOJ_I_DOZHD) == 4
 assert po_variantam(BOJ_ILI_DOZHD, BOJ_I_DOZHD) == 0 == znachenie(BOJ_ILI_DOZHD, {"p": 0, "d": 0})
 
+# будильник: математика (p) или замена (НЕ p); r, z - рано ли вставать на каждую
+BUDILNIK = ("ИЛИ", ("И", P, ("r",)), ("И", NP, ("z",)))
+assert po_variantam(BUDILNIK, [{"p": a, "r": 1, "z": 1} for a in (1, -1)]) == 1
+assert znachenie(BUDILNIK, {"p": 0, "r": 1, "z": 1}) == 0
+# контрпример: на замену вставать не рано - уверенность пропала
+assert po_variantam(BUDILNIK, [{"p": a, "r": 1, "z": -1} for a in (1, -1)]) == 0
+# два обещания: дома И не дома
+assert po_variantam(I_, SRAZHENIE) == -1 and znachenie(I_, NE_ZNAYU) == 0
+
 # цена: n неизвестных - 2^n вариантов
 assert len(list(product((1, -1), repeat=10))) == 1024
 
