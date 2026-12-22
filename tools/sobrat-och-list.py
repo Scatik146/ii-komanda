@@ -45,7 +45,12 @@ def listok(kniga):
     chasti = razdel(kniga, "Е.8.").split("\n---\n")
     if len(chasti) < 3:
         raise SystemExit("в листке Е.8 не найдены черты «---»")
-    return chasti[1].strip()
+    # законы в духе Мерфи над правилами помощникам не нужны: берём группы (**…**) и правила с номерами
+    kuski = re.findall(r"^(?:\*\*.+\*\*|\d+\. .+)$", chasti[1], flags=re.M)
+    tekst = ""
+    for k in kuski:
+        tekst += ("\n" if k[0].isdigit() and tekst.split("\n")[-2:-1] and tekst.split("\n")[-1][:1].isdigit() else "\n\n") + k
+    return tekst.strip()
 
 
 # chislo_pravil: сколько нумерованных строк в листке

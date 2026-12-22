@@ -64,6 +64,11 @@ for _, stroki in gruppy:
 for n in ("Е.0", "Е.1", "Е.8"):
     assert pravil(r[n][1]) == 0
 
+# 6. Над каждым правилом - свой закон, законы не повторяются
+stroki_lista = [x for x in r["Е.8"][1].splitlines() if x.strip()]
+zakony = [stroki_lista[i - 1] for i, x in enumerate(stroki_lista) if re.match(r"\d+\. ", x)]
+assert len(set(zakony)) == VSEGO and not any(re.match(r"\d+\. |\*\*|\|", z) for z in zakony)
+
 print("групп:", len(gruppy), "строк:", len(nomera), "самая длинная:",
       max(len(s) for _, st in gruppy for _, s in st))
 print("Е.8: все проверки прошли")
