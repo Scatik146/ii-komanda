@@ -59,8 +59,8 @@ def zakon_merfi(otvety, polnyj):
     return otvet
 
 
-# gotovitsya: трит действия - готовиться, пока «не так» не исключено
-def gotovitsya(otvety, polnyj):
+# strahovatsya: трит действия - страховаться, пока «не так» не исключено
+def strahovatsya(otvety, polnyj):
     otvet = 1
     if mozhet_byt(otvety, polnyj) == -1:
         otvet = -1
@@ -90,11 +90,11 @@ assert zakon_merfi([1, -1], True) == 1 and neotvratimo([1, -1], True) == 0   # �
 
 # 4. Закон Мерфи как правило действия
 for otvety in VSE:
-    assert gotovitsya(otvety, False) == 1         # список неполный - готовиться всегда
-    if gotovitsya(otvety, True) == -1:
-        assert all(x == -1 for x in otvety)       # не готовиться - только если во всех вариантах всё так
-assert gotovitsya([-1, -1, -1], True) == -1
-assert gotovitsya([-1, -1, -1], False) == 1
+    assert strahovatsya(otvety, False) == 1         # список неполный - страховаться всегда
+    if strahovatsya(otvety, True) == -1:
+        assert all(x == -1 for x in otvety)       # не страховаться - только если во всех вариантах всё так
+assert strahovatsya([-1, -1, -1], True) == -1
+assert strahovatsya([-1, -1, -1], False) == 1
 
 print("датчики монеткой: вариантов", len(MONETKA), "все наоборот", dolya_vse_naoborot(MONETKA))
 print("датчики одним человеком: все наоборот", dolya_vse_naoborot(ODIN_CHELOVEK))

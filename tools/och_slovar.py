@@ -59,7 +59,7 @@ def vektor_po_slovam(slova):
     chasti = [f'{s} {vektor(*SLOVA[s])}' for s in slova if s in SLOVA]
     svoego_net = [s for s in slova if s not in SLOVA]
     tekst = '; '.join(chasti) + ('; ' if chasti and svoego_net else '')
-    return tekst + (f'своего нет ({", ".join(svoego_net)})' if svoego_net else '')
+    return tekst + (f'своего нет ({", ".join(re.sub(r'^(только набор|своего слова нет) [(](.*)[)]$', r'\2', x) for x in svoego_net)})' if svoego_net else '')
 
 
 
