@@ -1,19 +1,21 @@
 # сбор подключаемого листа правил очень осторожного человека
 # Марьям, 23.11.2026. Одно знание — одно место (строка 28 листка): лист руками не пишется,
-# он собирается из листка Е.8 книги (последняя версия правил) и кандидатов (komanda/zadaniya/045/kandidaty.md); logika/ только читает.
+# он собирается из заголовков правил Е.2–Е.7 книги и кандидатов (komanda/zadaniya/045/kandidaty.md); logika/ только читает.
 # Запуск: python3 tools/sobrat-och-list.py  → пишет pravila/OCHEN-OSTOROZHNYJ.md
 
 import re
 from pathlib import Path
+import och_slovar  # правила из книги: одно знание — одно место
 
 KOREN = Path(__file__).resolve().parent.parent
 KNIGA = KOREN / "logika" / "kniga" / "chast-2-trit" / "E-pravila.md"
 KANDIDATY = KOREN / "komanda" / "zadaniya" / "045" / "kandidaty.md"
 VYHOD = KOREN / "pravila" / "OCHEN-OSTOROZHNYJ.md"
-VSEGO = 46          # столько строк в листке Е.8; изменилось — проверить сборку
+EPIGRAF = "**Все правила проверены. К сожалению, на авторе.**"
+VSEGO = 46          # столько правил в Е.2–Е.7 и строк в листке Е.8; изменилось — проверить сборку
 
 SHAPKA = """<!-- Собрано программой tools/sobrat-och-list.py — руками не править.
-     Источники: листок Е.8 книги (logika/kniga/chast-2-trit/E-pravila.md) и komanda/zadaniya/045/kandidaty.md. -->
+     Источники: правила Е.2–Е.7 книги (logika/kniga/chast-2-trit/E-pravila.md) и komanda/zadaniya/045/kandidaty.md. -->
 # Правила очень осторожного человека — подключаемый лист
 
 **Главный принцип (учитель):** неизвестное не превращается ни в «да», ни в «нет». Наружу и к ученикам проходит только то, что и верно, и проверено.
@@ -40,17 +42,16 @@ def razdel(tekst, nachalo):
     return chast[1].split("\n## ", 1)[0]
 
 
-# listok: строки листка Е.8 — между первой и второй чертой «---», без вступления
+# listok: точные формулировки — заголовки правил Е.2–Е.7, номера сквозные, как в листке Е.8
+# (в самом листке с 22.12.2026 — те же правила в духе Мерфи, помощникам нужны точные)
 def listok(kniga):
-    chasti = razdel(kniga, "Е.8.").split("\n---\n")
-    if len(chasti) < 3:
-        raise SystemExit("в листке Е.8 не найдены черты «---»")
-    # законы в духе Мерфи над правилами помощникам не нужны: берём группы (**…**) и правила с номерами
-    kuski = re.findall(r"^(?:\*\*.+\*\*|\d+\. .+)$", chasti[1], flags=re.M)
-    tekst = ""
-    for k in kuski:
-        tekst += ("\n" if k[0].isdigit() and tekst.split("\n")[-2:-1] and tekst.split("\n")[-1][:1].isdigit() else "\n\n") + k
-    return tekst.strip()
+    razdely, stroki, n = och_slovar.razdely(kniga), [EPIGRAF], 0
+    for g in och_slovar.GRUPPY:
+        stroki.append(f"\n**{razdely[g][0]}**\n")
+        for zagolovok, _ in och_slovar.pravila_razdela(razdely[g][1]):
+            n += 1
+            stroki.append(f"{n}. {zagolovok}")
+    return "\n".join(stroki)
 
 
 # chislo_pravil: сколько нумерованных строк в листке
@@ -78,7 +79,7 @@ def sobrat():
     if not kand:
         raise SystemExit("кандидаты не прочитаны")
     return (SHAPKA
-            + "\n## Листок: действующие правила (книга, Е.8)\n\n" + tekst
+            + "\n## Листок: действующие правила (книга, Е.2–Е.7; номера — листка Е.8)\n\n" + tekst
             + "\n\n## Кандидаты (0 — ждут решения автора, задание 045)\n\n" + "\n".join(kand)
             + "\n\nКандидат — не правило: применять как подсказку, ссылаться — с пометкой «кандидат».\n")
 

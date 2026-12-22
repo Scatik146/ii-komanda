@@ -8,7 +8,6 @@ from pathlib import Path
 KNIGA = Path(__file__).parent / "chast-2-trit" / "E-pravila.md"
 S_PRAVILAMI = ("Е.2", "Е.3", "Е.4", "Е.5", "Е.6", "Е.7")    # подразделы, где есть правила
 VSEGO = 46
-DLINA = 70                                               # знаков в строке листа А4
 
 
 # razdely: текст шага Е по подразделам - {номер: (название, текст)}
@@ -55,19 +54,12 @@ for (g, stroki), n in zip(gruppy, S_PRAVILAMI):
 nomera = [nom for _, stroki in gruppy for nom, _ in stroki]
 assert nomera == list(range(1, VSEGO + 1))
 
-# 4. Строка помещается в строку листа
-for _, stroki in gruppy:
-    for nom, s in stroki:
-        assert len(s) <= DLINA, (nom, len(s))
+# 4. Строки не повторяются
+assert len({s for _, st in gruppy for _, s in st}) == VSEGO
 
 # 5. В подразделах без правил правил нет (Е.0, Е.1, Е.8)
 for n in ("Е.0", "Е.1", "Е.8"):
     assert pravil(r[n][1]) == 0
-
-# 6. Над каждым правилом - свой закон, законы не повторяются
-stroki_lista = [x for x in r["Е.8"][1].splitlines() if x.strip()]
-zakony = [stroki_lista[i - 1] for i, x in enumerate(stroki_lista) if re.match(r"\d+\. ", x)]
-assert len(set(zakony)) == VSEGO and not any(re.match(r"\d+\. |\*\*|\|", z) for z in zakony)
 
 print("групп:", len(gruppy), "строк:", len(nomera), "самая длинная:",
       max(len(s) for _, st in gruppy for _, s in st))

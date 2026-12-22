@@ -176,7 +176,7 @@ def sluchai(schet, m):
 # blok_knigi: атом правила листка текстом
 def blok_knigi(a, stroka, slova, schet, dubli, v_svode=()):
     svoi = [k for k, l in dubli.items() if a['id'] in l]
-    stroki = [f"### {a['id']} · {stroka}", '', '```атом', f"id: {a['id']}", 'тип: правило ОЧ',
+    stroki = [f"### {a['id']} · {a['pravilo']}", '', '```атом', f"id: {a['id']}", 'тип: правило ОЧ',
               f"строка листка: {stroka}", f"правило в книге: {a['pravilo']}", f"группа: {a['gruppa']}",
               f"слово: {', '.join(slova) or 'нет в таблице Е.8'}", f"формула: {a['formula']}",
               f"вектор правила (книга): {a['vektor']}", f"векторы слов (программа): {vektor_po_slovam(slova)}",
