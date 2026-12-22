@@ -1,0 +1,16 @@
+22.12 00:29 СТОП: ждали GLM-5.4; выбрать её в ZCode или запустить с --lyubaya-model
+22.12 00:34 СТОП: GLM не ответил: 无法定位 CLI ZCode Built-in Provider Config：/opt/ZCode/resources/glm/provider/zcode-builtin.json, /config/provider/zcode-builtin.json
+22.12 00:36 СТОП: GLM не ответил: Error: Select a model before sending a message (traceId: 382f1a47-b9d1-492d-b9f0-0ff6dc8e5c27)
+22.12 00:44 E1: начали
+22.12 00:57 E1: ГОТОВА
+22.12 00:57 E2: начали
+22.12 01:20 E2: ГОТОВА
+22.12 01:20 E3: начали
+22.12 01:34 E3: ГОТОВА
+22.12 01:34 E5: начали
+22.12 01:53 E5: ГОТОВА
+22.12 01:53 E6: начали
+22.12 02:05 E6: ГОТОВА
+22.12 02:05 E7: начали
+22.12 02:26 E7: ГОТОВА
+22.12 02:26 === ВСЁ ГОТОВО ===
