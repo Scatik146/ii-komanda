@@ -1,4 +1,4 @@
-"""Правка строки листка Е.8: книга, таблица для вычитки и словарь ОЧ разом.
+"""Правка строки листка Е.8: книга (листок и эпиграф над правилом в Е.2-Е.7), таблица для вычитки и словарь ОЧ разом.
 Запуск из корня ii-komanda: python3 komanda/chernoviki/logika/listok_pravka.py 4 "новая строка" [5 "…"]"""
 import re
 import subprocess
@@ -32,9 +32,33 @@ def tablica(kniga):
     return "\n".join(t) + "\n"
 
 
-kniga = o.KNIGA.read_text("utf-8")
+# snyat_epigrafy: убрать прежние эпиграфы - только слово в слово строки листка
+def snyat_epigrafy(kniga):
+    for stroka in o.listok(o.razdely(kniga)["Е.8"][1]).values():
+        kniga = kniga.replace(f"\n> {stroka}\n\n**Правило ", "\n**Правило ")
+    return kniga
+
+
+# epigrafy: над каждым «**Правило N. …**» в Е.2-Е.7 - строка листка цитатой
+def epigrafy(kniga):
+    stroki, n = o.listok(o.razdely(kniga)["Е.8"][1]), 0
+
+    def odin(m):
+        nonlocal n
+        n += 1
+        return f"> {stroki[n]}\n\n{m[0]}"
+
+    nachalo, konec = kniga.split("\n## Е.8. ", 1)
+    nachalo = re.sub(r"^\*\*Правило \d+\. .+\*\*$", odin, nachalo, flags=re.M)
+    if n != 46:
+        raise SystemExit(f"правил {n}, ждали 46")
+    return nachalo + "\n## Е.8. " + konec
+
+
+kniga = snyat_epigrafy(o.KNIGA.read_text("utf-8"))
 for nomer, stroka in zip(sys.argv[1::2], sys.argv[2::2]):
     kniga = vnesti(kniga, int(nomer), stroka)
+kniga = epigrafy(kniga)
 o.KNIGA.write_text(kniga, "utf-8")
 TABLICA.write_text(tablica(kniga), "utf-8")
 for komanda in ("tools/och_slovar.py", "logika/kniga/proverka_E8.py"):

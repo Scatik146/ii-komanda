@@ -61,6 +61,10 @@ assert len({s for _, st in gruppy for _, s in st}) == VSEGO
 for n in ("Е.0", "Е.1", "Е.8"):
     assert pravil(r[n][1]) == 0
 
+# 6. Над каждым правилом Е.2-Е.7 эпиграфом стоит его строка листка
+epigrafy = [e for n in S_PRAVILAMI for e in re.findall(r"^> (.+)\n\n\*\*Правило \d+\. ", r[n][1], flags=re.M)]
+assert epigrafy == [s for _, st in gruppy for _, s in st]
+
 print("групп:", len(gruppy), "строк:", len(nomera), "самая длинная:",
       max(len(s) for _, st in gruppy for _, s in st))
 print("Е.8: все проверки прошли")
