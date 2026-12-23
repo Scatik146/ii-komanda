@@ -77,9 +77,9 @@
 название(algoritm_urokov_v9, 'Алгоритм уроков v9').
 остановились(algoritm_urokov_v9, 'работает').
 
-узел(derevo_zadach, ii_komanda, в_работе).
+узел(derevo_zadach, ii_komanda, работает_у_нас).
 название(derevo_zadach, 'Дерево задач').
-остановились(derevo_zadach, '23.12: шаг 3 — страница принята учителем; место — GitHub Pages ii-komanda').
+остановились(derevo_zadach, '23.12: страница принята и работает на GitHub Pages').
 не_закрыто(derevo_zadach, 'проверить копию на SourceCraft после резерва').
 не_закрыто(derevo_zadach, 'обновление по расписанию на сервере').
 
@@ -326,7 +326,7 @@
 остановились(python_drakon, '13.11: главная подветка ДРАКОНа в редакторе').
 опирается(python_drakon, drakon_shemy).
 
-узел(derevo_urokov, teacher_workpad, в_работе).
+узел(derevo_urokov, teacher_workpad, завершено).
 название(derevo_urokov, 'Уроки: предмет → класс → урок (поддерево teacher-workpad)').
 остановились(derevo_urokov, '23.12: ветка уроков на странице дерева, принята').
 опирается(derevo_urokov, derevo_zadach).   % уроки сюда не переписывать: ветку достраивает программа

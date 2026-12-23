@@ -214,9 +214,9 @@
   {
    "id": "derevo_zadach",
    "roditel": "ii_komanda",
-   "status": "в_работе",
+   "status": "работает_у_нас",
    "nazvanie": "Дерево задач",
-   "ostanovilis": "23.12: шаг 3 — страница принята учителем; место — GitHub Pages ii-komanda",
+   "ostanovilis": "23.12: страница принята и работает на GitHub Pages",
    "ne_zakryto": [
     "проверить копию на SourceCraft после резерва",
     "обновление по расписанию на сервере"
@@ -1098,7 +1098,7 @@
   {
    "id": "derevo_urokov",
    "roditel": "teacher_workpad",
-   "status": "в_работе",
+   "status": "завершено",
    "nazvanie": "Уроки: предмет → класс → урок (поддерево teacher-workpad)",
    "ostanovilis": "23.12: ветка уроков на странице дерева, принята",
    "ne_zakryto": [],
