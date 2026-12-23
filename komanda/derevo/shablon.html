@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Дерево задач</title>
+<style>
+:root{--fon:#f3f6f5;--list:#fff;--tekst:#18302c;--tiho:#5a6f6b;--lin:#cfdad7;--akc:#0b6b5d;--vyd:#dcebe7;
+--rab:#1d7f4e;--delo:#1f62b5;--ideya:#8a5a00;--led:#5f6f7d;--opora:#b03a68}
+@media(prefers-color-scheme:dark){:root{--fon:#10191a;--list:#182425;--tekst:#e4eeeb;--tiho:#9db1ac;--lin:#2f4140;--akc:#6fd0bd;--vyd:#21403b;
+--rab:#6cce97;--delo:#86b6f5;--ideya:#e5b356;--led:#a9b8c4;--opora:#f08db3}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fon);color:var(--tekst);font:16px/1.45 "Segoe UI",system-ui,sans-serif}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--akc);outline-offset:1px}
+header{padding:18px 24px 12px;border-bottom:1px solid var(--lin);background:var(--list)}
+h1{margin:0;font-size:26px}
+#svod{margin:2px 0 12px;color:var(--tiho)}
+.ryad{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ryad button{border:1px solid var(--lin);background:var(--list);border-radius:6px;padding:6px 12px;cursor:pointer}
+.ryad button[aria-pressed=true]{background:var(--vyd);border-color:var(--akc);font-weight:600}
+#poisk{border:1px solid var(--lin);background:var(--fon);border-radius:6px;padding:6px 12px;width:230px;max-width:100%}
+.razd{width:1px;height:24px;background:var(--lin)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;padding:16px 24px;max-width:1500px;margin:auto;align-items:start}
+#pole{position:relative;background:var(--list);border:1px solid var(--lin);border-radius:8px;padding:10px 56px 10px 10px;min-height:300px}
+#dugi{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#dugi path{fill:none;stroke:var(--opora);stroke-width:2;stroke-dasharray:6 5}
+#derevo ul{list-style:none;margin:0;padding:0 0 0 13px;border-left:1px solid var(--lin);margin-left:13px}
+#derevo>ul{border:0;padding:0;margin:0}
+.str{display:flex;align-items:center;border-radius:6px}
+.str:hover{background:var(--fon)}
+.str.vybran{background:var(--vyd)}
+.kr{flex:none;width:28px;height:34px;border:0;background:none;cursor:pointer;color:var(--tiho);padding:0}
+.kr::before{content:"▸";display:inline-block}
+.kr[aria-expanded=true]::before{transform:rotate(90deg)}
+.pusto{flex:none;width:28px}
+.imya{flex:1;min-width:0;display:flex;gap:9px;align-items:center;text-align:left;border:0;background:none;padding:5px 8px 5px 2px;cursor:pointer}
+.imya>span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}
+.dolg,.dni{flex:none;font-size:14px;color:var(--tiho);white-space:nowrap}
+.dni{width:78px;text-align:right}
+.zn{flex:none;width:14px;height:14px;border:2px solid currentColor;border-radius:50%}
+.работает_у_нас{color:var(--rab)}.в_работе{color:var(--delo)}.идея{color:var(--ideya)}.заморожено{color:var(--led)}.завершено{color:var(--rab)}
+.zn.работает_у_нас{background:currentColor}
+.zn.в_работе{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.zn.идея{border-style:dashed}
+.zn.заморожено{border-radius:2px}
+.zn.завершено{border-radius:2px;background:currentColor}
+.zn.gotovo{color:var(--rab);background:currentColor}.zn.pravka{color:var(--delo);background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.zn.chernovik{color:var(--ideya);border-style:dashed}.zn.net{color:var(--lin)}.zn.neizv{color:var(--led);border-radius:2px}
+#kart{position:sticky;top:12px;background:var(--list);border:1px solid var(--lin);border-radius:8px;padding:16px 18px;max-height:calc(100vh - 24px);overflow:auto}
+#kart h2{margin:0 0 6px;font-size:20px;line-height:1.25}
+#kart h3{margin:16px 0 4px;font-size:15px;color:var(--tiho);font-weight:600}
+#kart ul{margin:0;padding-left:20px}#kart li{margin:4px 0}
+#kart p{margin:4px 0}
+.ssyl{border:0;background:none;color:var(--akc);text-decoration:underline;cursor:pointer;padding:0;text-align:left}
+a{color:var(--akc)}
+.net-nichego{padding:24px;color:var(--tiho)}
+[hidden]{display:none!important}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);padding:12px}header{padding:14px 12px}#kart{position:static;max-height:none;order:-1}#pole{padding-right:34px}.dni{width:auto}}
+@media print{header .ryad,#kart{display:none}main{display:block}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Дерево задач</h1>
+  <p id="svod"></p>
+  <div class="ryad">
+    <button id="v-derevo" aria-pressed="true">Дерево</button>
+    <button id="v-davno" aria-pressed="false">Куда вернуться</button>
+    <span class="razd"></span>
+    <span id="filtry" class="ryad"></span>
+    <span class="razd"></span>
+    <input id="poisk" type="search" placeholder="Найти ветку" aria-label="Найти ветку">
+    <button id="vse">Раскрыть всё</button>
+  </div>
+</header>
+<main>
+  <section id="pole"><div id="derevo"></div><svg id="dugi" aria-hidden="true"></svg></section>
+  <aside id="kart" aria-live="polite"></aside>
+</main>
+<script>
+// === Данные (вписывает stranica.py) ===
+const D = /*ДАННЫЕ*/null;
+const СТАТУС = {работает_у_нас:'работает', в_работе:'в работе', идея:'идея', заморожено:'заморожено', завершено:'завершено'};
+const УРОК = {gotovo:'готов', pravka:'правка', chernovik:'черновик', net:'урока нет', neizv:'неизвестно'};
+const ТРИТ = {да:'да', нет:'нет', не_знаю:'не знаю'};
+const УРОКИ = 'derevo_urokov';
+const САЙТ = 'https://scatik146.github.io/teacher-workpad/';
+
+// === Слова ===
+const $ = id => document.getElementById(id);
+// эл: сделать элемент с классом и текстом
+const эл = (т, к, текст) => { const e = document.createElement(т); if (к) e.className = к; if (текст != null) e.textContent = текст; return e; };
+// форма: 1 хвост, 2 хвоста, 5 хвостов
+const форма = (n, а, б, в) => n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? а : n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14) ? б : в);
+// дата: «18.12: …» → день; год — год сборки, а если вышло будущее — прошлый
+function дата(текст) {
+  const m = /^(\d\d)\.(\d\d)/.exec(текст || ''); if (!m) return null;
+  const г = +D.sobrano.slice(0, 4), d = new Date(г, m[2] - 1, +m[1]);
+  return d > new Date(D.sobrano + 'T23:59') ? new Date(г - 1, m[2] - 1, +m[1]) : d;
+}
+const дней = d => d ? Math.max(0, Math.floor((new Date() - d) / 864e5)) : null;
+const давность = n => n == null ? '' : n === 0 ? 'сегодня' : форма(n, 'день', 'дня', 'дней');
+
+// === Узлы: проекты и ветка уроков в одном виде ===
+const узлы = new Map();
+for (const u of D.uzly) узлы.set(u.id, {id:u.id, р:u.roditel, имя:u.nazvanie, знак:u.status, факт:u, дней:дней(дата(u.ostanovilis)), дети:[]});
+for (const п of D.uroki) {
+  const пид = 'у-' + п.id; узлы.set(пид, {id:пид, р:УРОКИ, имя:п.nazvanie, знак:null, дети:[], уроки:п.klassy.flatMap(к => к.uroki)});
+  for (const к of п.klassy) {
+    const кид = пид + '-' + к.klass; узлы.set(кид, {id:кид, р:пид, имя:к.klass + ' класс', знак:null, дети:[], уроки:к.uroki, откуда:к.otkuda});
+    к.uroki.forEach((у, i) => узлы.set(кид + '-' + i, {id:кид + '-' + i, р:кид, имя:у.n + '. ' + у.t, знак:у.f, урок:у, дети:[]}));
+  }
+}
+const корни = [];
+for (const у of узлы.values()) (узлы.has(у.р) ? узлы.get(у.р).дети : корни).push(у);
+const проекты = [...узлы.values()].filter(у => у.факт);
+const опираются = id => проекты.filter(у => у.факт.opiraetsya.includes(id));
+const живой = у => у.знак === 'в_работе' || у.знак === 'работает_у_нас';
+
+// === Состояние ===
+const сост = {вид:'дерево', статус:null, найти:'', выбран:null, открыты:new Set(корни.map(у => у.id))};
+
+// подходит: сам узел проходит фильтр и поиск
+function подходит(у) {
+  if (сост.статус && у.знак !== сост.статус) return false;
+  const слова = (у.имя + ' ' + (у.факт ? у.факт.ostanovilis + ' ' + у.факт.ne_zakryto.join(' ') : '')).toLowerCase();
+  return !сост.найти || слова.includes(сост.найти);
+}
+const отбор = () => сост.статус || сост.найти;
+// видные: подходящие узлы вместе со всеми предками
+function видные() {
+  const s = new Set();
+  for (const у of узлы.values()) if (подходит(у)) for (let x = у; x && !s.has(x.id); x = узлы.get(x.р)) s.add(x.id);
+  return s;
+}
+
+// === Рисование ===
+function строка(у, путь) {
+  const r = эл('div', 'str' + (сост.выбран === у.id ? ' vybran' : '')); r.dataset.id = у.id;
+  if (путь == null && у.дети.length) {
+    const k = эл('button', 'kr'); k.setAttribute('aria-expanded', раскрыт(у)); k.setAttribute('aria-label', 'Ветка: ' + у.имя);
+    k.onclick = () => { сост.открыты.has(у.id) ? сост.открыты.delete(у.id) : сост.открыты.add(у.id); рисовать(); };
+    r.append(k);
+  } else r.append(эл('span', 'pusto'));
+  const b = эл('button', 'imya'); b.onclick = () => выбрать(у.id);
+  const зн = эл('span', у.знак ? 'zn ' + у.знак : ''); if (у.знак) зн.title = СТАТУС[у.знак] || УРОК[у.знак];
+  b.append(зн, эл('span', '', у.имя));
+  if (у.факт) {
+    const n = у.факт.ne_zakryto.length;
+    if (n) b.append(эл('span', 'dolg', форма(n, 'хвост', 'хвоста', 'хвостов')));
+    b.append(эл('span', 'dni', давность(у.дней)));
+  } else if (у.уроки) b.append(эл('span', 'dolg', счёт(у.уроки)));
+  r.append(b); return r;
+}
+// счёт: сколько уроков уже начато; неизвестное не считаем за «нет»
+function счёт(уу) {
+  const есть = уу.filter(у => у.f !== 'net' && у.f !== 'neizv').length, неизв = уу.filter(у => у.f === 'neizv').length;
+  return неизв === уу.length ? 'неизвестно' : есть + ' из ' + уу.length + (неизв ? ', неизвестно ' + неизв : '');
+}
+const раскрыт = у => отбор() ? true : сост.открыты.has(у.id);
+function ветка(список, видно) {
+  const ul = эл('ul');
+  for (const у of список) if (видно.has(у.id)) {
+    const li = эл('li'); li.append(строка(у));
+    if (у.дети.length && раскрыт(у)) { const д = ветка(у.дети, видно); if (д.children.length) li.append(д); }
+    ul.append(li);
+  }
+  return ul;
+}
+// вернуться: живые ветки с хвостами, самые забытые сверху; без даты — в конце
+function вернуться() {
+  const ul = эл('ul');
+  проекты.filter(у => у.факт.ne_zakryto.length && подходит(у) && (сост.статус || живой(у)))
+    .sort((а, б) => (б.дней ?? -1) - (а.дней ?? -1)).forEach(у => { const li = эл('li'); li.append(строка(у, 1)); ul.append(li); });
+  return ul;
+}
+function рисовать() {
+  const ul = сост.вид === 'дерево' ? ветка(корни, видные()) : вернуться();
+  $('derevo').replaceChildren(ul.children.length ? ul : эл('p', 'net-nichego', 'Ничего не нашлось. Снимите отбор или измените слово.'));
+  $('v-derevo').setAttribute('aria-pressed', сост.вид === 'дерево'); $('v-davno').setAttribute('aria-pressed', сост.вид !== 'дерево');
+  $('vse').hidden = сост.вид !== 'дерево' || !!отбор();
+  $('vse').textContent = всё() ? 'Свернуть всё' : 'Раскрыть всё';
+  for (const b of $('filtry').children) b.setAttribute('aria-pressed', сост.статус === b.dataset.s);
+  дуги();
+}
+const сДетьми = () => проекты.filter(у => у.дети.length && у.id !== УРОКИ);
+const всё = () => сДетьми().every(у => сост.открыты.has(у.id));
+// дуги: пунктир от выбранного узла к его опорам и к тем, кто опирается на него
+function дуги() {
+  const svg = $('dugi'), поле = $('pole').getBoundingClientRect(); svg.replaceChildren();
+  const у = узлы.get(сост.выбран); if (!у || !у.факт) return;
+  const где = id => { const e = document.querySelector('[data-id="' + id + '"]'); if (!e) return null; const r = e.getBoundingClientRect(); return {x:r.right - поле.left, y:r.top + r.height / 2 - поле.top}; };
+  const а = где(у.id); if (!а) return;
+  for (const id of [...у.факт.opiraetsya, ...опираются(у.id).map(x => x.id)]) {
+    const б = где(id); if (!б) continue;
+    const в = Math.min(44, 14 + Math.abs(а.y - б.y) / 14), p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('d', `M${а.x} ${а.y}C${а.x + в} ${а.y} ${б.x + в} ${б.y} ${б.x} ${б.y}`); svg.append(p);
+  }
+}
+
+// === Карточка ===
+function показать(id) { for (let x = узлы.get(узлы.get(id).р); x; x = узлы.get(x.р)) сост.открыты.add(x.id); }
+function выбрать(id, перейти) {
+  сост.выбран = id;
+  if (перейти) { сост.вид = 'дерево'; сост.статус = null; сост.найти = ''; $('poisk').value = ''; показать(id); }
+  const фокус = document.activeElement && document.activeElement.classList.contains('imya');
+  рисовать(); карточка();
+  const e = document.querySelector('[data-id="' + id + '"] .imya');
+  if (e && (фокус || перейти)) e.focus({preventScroll:!перейти});
+  if (e && перейти) e.scrollIntoView({block:'center'});
+}
+const список = (к, имя, части) => { if (!части.length) return; const ul = эл('ul'); части.forEach(ч => { const li = эл('li'); li.append(ч); ul.append(li); }); к.append(эл('h3', '', имя), ul); };
+const переход = id => { const b = эл('button', 'ssyl', узлы.get(id).имя); b.onclick = () => выбрать(id, true); return b; };
+const ссылка = (адрес, текст) => { const a = эл('a', '', текст); a.href = адрес; a.target = '_blank'; a.rel = 'noopener'; return a; };
+function карточка() {
+  const к = $('kart'), у = узлы.get(сост.выбран); к.replaceChildren();
+  if (!у) {
+    к.append(эл('h2', '', 'Выберите ветку'), эл('p', '', 'Здесь появится, где остановились и что не закрыто. Пунктир справа покажет, на что ветка опирается.'),
+      эл('p', '', '«Куда вернуться» — живые ветки с хвостами, самые забытые сверху.')); return;
+  }
+  к.append(эл('h2', '', у.имя));
+  if (у.факт) {
+    const ф = у.факт; к.append(эл('p', у.знак, СТАТУС[у.знак]));
+    if (ф.ostanovilis) к.append(эл('h3', '', 'Где остановились'), эл('p', '', ф.ostanovilis));
+    список(к, 'Не закрыто', ф.ne_zakryto); список(к, 'Помнить', ф.pometki);
+    список(к, 'Опирается на', ф.opiraetsya.map(переход)); список(к, 'На неё опираются', опираются(у.id).map(x => переход(x.id)));
+    список(к, 'Репозиторий', ф.istochniki.map(и => и.vid === 'github' ? ссылка('https://github.com/' + и.put, и.put) : 'SourceCraft: ' + и.put));
+    список(к, 'Статус сверен с GitHub: ' + (ТРИТ[ф.provereno.trit] || ф.provereno.trit), ф.provereno.pochemu);
+  } else if (у.урок) {
+    к.append(эл('p', '', УРОК[у.урок.f]));
+    if (у.урок.p) к.append(ссылка(САЙТ + у.урок.p, 'Открыть папку урока на сайте'));
+  } else {
+    список(к, 'Уроки', Object.keys(УРОК).map(f => [f, у.уроки.filter(x => x.f === f).length]).filter(x => x[1]).map(([f, n]) => УРОК[f] + ': ' + n));
+    if (у.откуда) к.append(эл('h3', '', 'Откуда данные'), ссылка('https://github.com/Scatik146/teacher-workpad/blob/main/plan/' + у.откуда + '.md', 'plan/' + у.откуда + '.md'));
+  }
+}
+
+// === Запуск ===
+const счётСтат = s => проекты.filter(у => у.знак === s).length;
+for (const s of D.statusy) if (счётСтат(s)) {
+  const b = эл('button', s, СТАТУС[s] + ' ' + счётСтат(s)); b.dataset.s = s;
+  b.onclick = () => { сост.статус = сост.статус === s ? null : s; рисовать(); }; $('filtry').append(b);
+}
+$('svod').textContent = форма(проекты.length, 'ветка', 'ветки', 'веток') + ', не закрыто: ' + проекты.reduce((n, у) => n + у.факт.ne_zakryto.length, 0) +
+  '. Данные собраны ' + D.sobrano.split('-').reverse().join('.') + '.';
+$('v-derevo').onclick = () => { сост.вид = 'дерево'; рисовать(); };
+$('v-davno').onclick = () => { сост.вид = 'вернуться'; рисовать(); };
+$('poisk').oninput = e => { сост.найти = e.target.value.trim().toLowerCase(); рисовать(); };
+$('vse').onclick = () => { const a = всё(); сДетьми().forEach(у => a ? сост.открыты.delete(у.id) : сост.открыты.add(у.id)); рисовать(); };
+addEventListener('resize', дуги);
+рисовать(); карточка();
+</script>
+</body>
+</html>
