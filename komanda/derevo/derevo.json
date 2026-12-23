@@ -216,9 +216,9 @@
    "roditel": "ii_komanda",
    "status": "в_работе",
    "nazvanie": "Дерево задач",
-   "ostanovilis": "23.12: шаг 3 — страница собрана, ждёт приёмки учителя",
+   "ostanovilis": "23.12: шаг 3 — страница принята учителем; место — GitHub Pages ii-komanda",
    "ne_zakryto": [
-    "шаг 3: приёмка страницы учителем",
+    "включить Pages у ii-komanda (учитель) и проверить адрес",
     "обновление по расписанию на сервере"
    ],
    "istochniki": [],
@@ -1100,10 +1100,8 @@
    "roditel": "teacher_workpad",
    "status": "в_работе",
    "nazvanie": "Уроки: предмет → класс → урок (поддерево teacher-workpad)",
-   "ostanovilis": "23.12: ветка уроков собрана на странице дерева, ждёт приёмки",
-   "ne_zakryto": [
-    "приёмка учителем"
-   ],
+   "ostanovilis": "23.12: ветка уроков на странице дерева, принята",
+   "ne_zakryto": [],
    "istochniki": [],
    "pometki": [],
    "opiraetsya": [
