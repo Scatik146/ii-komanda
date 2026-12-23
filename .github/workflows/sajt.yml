@@ -1,0 +1,32 @@
+name: Копия сайта для SourceCraft
+
+# GitHub Pages показывает страницу прямо из main (корень репозитория, сборки нет).
+# Здесь — только копия со ссылками SourceCraft в ветку sajt (.sourcecraft/sites.yaml: ref: sajt); дальше её несёт зеркало (server-rezerv.sh).
+# В копию идут только страницы сайта, а не весь репозиторий: в журналах есть адреса SourceCraft, замок их не пропустит.
+on:
+  push:
+    branches: [main]
+    paths: [index.html, komanda/derevo/derevo.html, tools/sajt-sc.mjs, tools/vetka-sajta.sh, .github/workflows/sajt.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # ветка sajt
+
+concurrency:
+  group: sajt
+  cancel-in-progress: false
+
+jobs:
+  sajt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Сайт — страницы дерева
+        run: mkdir _site && cp --parents index.html .nojekyll komanda/derevo/derevo.html _site
+      - name: Копия для SourceCraft — ссылки → SourceCraft, замок против утечек
+        run: node tools/sajt-sc.mjs _site _site-sc
+      - name: Копия — в ветку sajt (без перезаписи истории)
+        run: bash tools/vetka-sajta.sh

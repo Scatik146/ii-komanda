@@ -181,7 +181,7 @@
 источник(max_class_bot, github('Scatik146/max-class-bot')).   % пуст
 остановились(max_class_bot, '26.11: бот запущен, но только шаблон; стоит').
 не_закрыто(max_class_bot, 'учитель не может за него взяться').
-не_закрыто(max_class_bot, 'код на sourcecraft.dev и в Yandex Cloud, на GitHub пусто').
+не_закрыто(max_class_bot, 'код в SourceCraft и в Yandex Cloud, репозиторий GitHub пуст').
 
 узел(drawman, корень, заморожено).
 название(drawman, 'drawman — «Чертежник на Пайтоне»').

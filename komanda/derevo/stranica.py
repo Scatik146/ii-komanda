@@ -5,6 +5,7 @@
 # Правятся derevo.pl и shablon.html; derevo.json и derevo.html собираются программой (Л28).
 # Код выхода: 0 — страница записана, 2 — входа нет или он не разобран (derevo.html не тронут).
 import json
+import os
 import re
 import sys
 
@@ -14,8 +15,11 @@ SHABLON = 'komanda/derevo/shablon.html'
 VYHOD = 'komanda/derevo/derevo.html'
 METKA = '/*ДАННЫЕ*/null'
 NA_DELE = 'na-dele/'
+PLAN = 'https://github.com/Scatik146/teacher-workpad/blob/main/plan/{}.md'   # адрес целиком: sajt-sc.mjs меняет только целые
 PREDMETY = [('iiib', 'ИИ и информационная безопасность'), ('inf', 'Информатика'), ('prog', 'Программирование'),
             ('rpz', 'Решение практических задач'), ('trud', 'Труд (технология)')]
+SAJT = 'https://scatik146.github.io/teacher-workpad/'
+PAPKA = 'https://github.com/Scatik146/teacher-workpad/tree/main/'
 FLAGI = {'gotovo', 'pravka', 'chernovik', 'net', 'neizv'}
 
 
@@ -51,15 +55,23 @@ def klassy(kursy):
     return vse
 
 
+# adres: папка урока → страница на сайте; нет index.html — папка в репозитории; нет папки — пусто
+def adres(papka, koren):
+    na_diske = os.path.join(koren, papka)
+    if not papka or not os.path.isdir(na_diske):
+        return ''
+    return (SAJT if os.path.isfile(os.path.join(na_diske, 'index.html')) else PAPKA) + papka
+
+
 # urok: урок плана → короткая запись страницы
-def urok(u):
-    return {'n': u['n'], 't': u['tema'], 'f': u['flag'], 'p': u['papka']}
+def urok(u, koren):
+    return {'n': u['n'], 't': u['tema'], 'f': u['flag'], 'a': adres(u['papka'], koren)}
 
 
 # vetka: предмет → классы → уроки
-def vetka(vse):
+def vetka(vse, koren):
     return [{'id': i, 'nazvanie': n, 'klassy': [
-        {'klass': k, 'otkuda': vse[(p, k)][1], 'uroki': [urok(u) for u in vse[(p, k)][2]]}
+        {'klass': k, 'otkuda': vse[(p, k)][1], 'adres': PLAN.format(vse[(p, k)][1]), 'uroki': [urok(u, koren) for u in vse[(p, k)][2]]}
         for p, k in sorted(vse) if p == i]} for i, n in PREDMETY]
 
 
@@ -86,7 +98,7 @@ def glavnoe(argv):
     if bedy:
         print('не знаю:', '; '.join(bedy))
         return 2
-    derevo['uroki'] = vetka(vse)
+    derevo['uroki'] = vetka(vse, os.path.dirname(os.path.dirname(argv[1])))
     tekst = json.dumps(derevo, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     with open(VYHOD, 'w', encoding='utf-8') as f:
         f.write(shablon.replace(METKA, tekst))

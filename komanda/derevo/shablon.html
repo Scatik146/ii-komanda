@@ -86,7 +86,12 @@ const СТАТУС = {работает_у_нас:'работает', в_рабо
 const УРОК = {gotovo:'готов', pravka:'правка', chernovik:'черновик', net:'урока нет', neizv:'неизвестно'};
 const ТРИТ = {да:'да', нет:'нет', не_знаю:'не знаю'};
 const УРОКИ = 'derevo_urokov';
+// адреса GitHub; в копии для SourceCraft их меняет tools/sajt-sc.mjs, поэтому адрес пишем целиком, не по частям
 const САЙТ = 'https://scatik146.github.io/teacher-workpad/';
+const КОД = 'https://github.com/Scatik146';
+const НА_SC = !КОД.includes('github');
+// ЗЕРКАЛА: что есть на SourceCraft (komanda/SERVER.md, 16.12: 8 из 8); стартовая страница там зовётся scatik146
+const ЗЕРКАЛА = ['ii-komanda', 'teacher-workpad', 'drakon-graf', 'komi-perm-game-calendar', 'zhivoj-konspekt', 'skulpt', 'qumir', 'scatik146'];
 
 // === Слова ===
 const $ = id => document.getElementById(id);
@@ -109,7 +114,7 @@ for (const u of D.uzly) узлы.set(u.id, {id:u.id, р:u.roditel, имя:u.nazv
 for (const п of D.uroki) {
   const пид = 'у-' + п.id; узлы.set(пид, {id:пид, р:УРОКИ, имя:п.nazvanie, знак:null, дети:[], уроки:п.klassy.flatMap(к => к.uroki)});
   for (const к of п.klassy) {
-    const кид = пид + '-' + к.klass; узлы.set(кид, {id:кид, р:пид, имя:к.klass + ' класс', знак:null, дети:[], уроки:к.uroki, откуда:к.otkuda});
+    const кид = пид + '-' + к.klass; узлы.set(кид, {id:кид, р:пид, имя:к.klass + ' класс', знак:null, дети:[], уроки:к.uroki, откуда:к.otkuda, адрес:к.adres});
     к.uroki.forEach((у, i) => узлы.set(кид + '-' + i, {id:кид + '-' + i, р:кид, имя:у.n + '. ' + у.t, знак:у.f, урок:у, дети:[]}));
   }
 }
@@ -214,6 +219,13 @@ function выбрать(id, перейти) {
 const список = (к, имя, части) => { if (!части.length) return; const ul = эл('ul'); части.forEach(ч => { const li = эл('li'); li.append(ч); ul.append(li); }); к.append(эл('h3', '', имя), ul); };
 const переход = id => { const b = эл('button', 'ssyl', узлы.get(id).имя); b.onclick = () => выбрать(id, true); return b; };
 const ссылка = (адрес, текст) => { const a = эл('a', '', текст); a.href = адрес; a.target = '_blank'; a.rel = 'noopener'; return a; };
+// репо: источник → ссылка; на SourceCraft не перенесён — просто текст, чтобы ссылка не вела в никуда
+function репо(и) {
+  if (и.vid !== 'github') return 'SourceCraft: ' + и.put;
+  const имя = и.put.split('/')[1]; if (!НА_SC) return ссылка(КОД + '/' + имя, имя);
+  const там = имя.startsWith('scatik146.') ? 'scatik146' : имя;
+  return ЗЕРКАЛА.includes(там) ? ссылка(КОД + '/' + там, там) : имя + ' (на SourceCraft не перенесён)';
+}
 function карточка() {
   const к = $('kart'), у = узлы.get(сост.выбран); к.replaceChildren();
   if (!у) {
@@ -226,14 +238,14 @@ function карточка() {
     if (ф.ostanovilis) к.append(эл('h3', '', 'Где остановились'), эл('p', '', ф.ostanovilis));
     список(к, 'Не закрыто', ф.ne_zakryto); список(к, 'Помнить', ф.pometki);
     список(к, 'Опирается на', ф.opiraetsya.map(переход)); список(к, 'На неё опираются', опираются(у.id).map(x => переход(x.id)));
-    список(к, 'Репозиторий', ф.istochniki.map(и => и.vid === 'github' ? ссылка('https://github.com/' + и.put, и.put) : 'SourceCraft: ' + и.put));
+    список(к, 'Репозиторий', ф.istochniki.map(репо));
     список(к, 'Статус сверен с GitHub: ' + (ТРИТ[ф.provereno.trit] || ф.provereno.trit), ф.provereno.pochemu);
   } else if (у.урок) {
     к.append(эл('p', '', УРОК[у.урок.f]));
-    if (у.урок.p) к.append(ссылка(САЙТ + у.урок.p, 'Открыть папку урока на сайте'));
+    if (у.урок.a) к.append(ссылка(у.урок.a, у.урок.a.startsWith(САЙТ) ? 'Открыть урок' : 'Открыть папку с материалами'));
   } else {
     список(к, 'Уроки', Object.keys(УРОК).map(f => [f, у.уроки.filter(x => x.f === f).length]).filter(x => x[1]).map(([f, n]) => УРОК[f] + ': ' + n));
-    if (у.откуда) к.append(эл('h3', '', 'Откуда данные'), ссылка('https://github.com/Scatik146/teacher-workpad/blob/main/plan/' + у.откуда + '.md', 'plan/' + у.откуда + '.md'));
+    if (у.откуда) к.append(эл('h3', '', 'Откуда данные'), ссылка(у.адрес, 'plan/' + у.откуда + '.md'));
   }
 }
 
