@@ -80,7 +80,7 @@
 узел(derevo_zadach, ii_komanda, в_работе).
 название(derevo_zadach, 'Дерево задач').
 остановились(derevo_zadach, '23.12: шаг 3 — страница принята учителем; место — GitHub Pages ii-komanda').
-не_закрыто(derevo_zadach, 'включить Pages у ii-komanda (учитель) и проверить адрес').
+не_закрыто(derevo_zadach, 'проверить копию на SourceCraft после резерва').
 не_закрыто(derevo_zadach, 'обновление по расписанию на сервере').
 
 узел(avtomatizaciya_dz, ii_komanda, идея).
