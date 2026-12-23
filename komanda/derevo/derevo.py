@@ -24,8 +24,8 @@ SVEZHIJ = 14   # дней: пуш свежее — у замороженного
 STARYJ = 60    # дней: пуша нет дольше — у живого это «устарело?» (№ 37)
 ZHIV = {'работает_у_нас': DA, 'в_работе': DA, 'заморожено': NET, 'завершено': NET, 'идея': NOL}
 ARITY = {'статус': 1, 'узел': 3, 'название': 2, 'остановились': 2, 'не_закрыто': 2,
-         'источник': 2, 'пометка': 2, 'опирается': 2}
-SPISKI = {'не_закрыто': 'ne_zakryto', 'пометка': 'pometki', 'опирается': 'opiraetsya'}
+         'источник': 2, 'пометка': 2, 'опирается': 2, 'история': 4}
+SPISKI = {'не_закрыто': 'ne_zakryto', 'пометка': 'pometki', 'опирается': 'opiraetsya', 'история': 'istoriya'}
 ODNO = {'название': 'nazvanie', 'остановились': 'ostanovilis'}
 ARG_RE = re.compile(r"\s*(?:'((?:[^']|'')*)'|(\w+)\('((?:[^']|'')*)'\)|(\w+))\s*")
 MUTANTY = ('есть_ли', 'согласие')
@@ -100,7 +100,7 @@ def fakty(tekst):
 # pustoj_uzel: узел без свойств — из факта узел/3
 def pustoj_uzel(args):
     return {'id': args[0], 'roditel': args[1], 'status': args[2], 'nazvanie': '', 'ostanovilis': '',
-            'ne_zakryto': [], 'istochniki': [], 'pometki': [], 'opiraetsya': []}
+            'ne_zakryto': [], 'istochniki': [], 'pometki': [], 'opiraetsya': [], 'istoriya': []}
 
 
 # svojstvo: положить одно свойство в узел
@@ -121,7 +121,7 @@ def uzly(spisok):
         if imya in ('узел', 'статус'):
             continue
         if a[0] in vse:
-            svojstvo(vse[a[0]], imya, a[1])
+            svojstvo(vse[a[0]], imya, a[1] if len(a) == 2 else list(a[1:]))
         else:
             bez_uzla.append(imya + '(' + a[0] + ')')
     return vse, bez_uzla
