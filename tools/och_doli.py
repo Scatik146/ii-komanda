@@ -57,6 +57,12 @@ def kto_nashel(yachejka):
     return najdeno.group(1) if najdeno else 'не сказано'
 
 
+# podtverdil: слово учителя о строке — «подтвердил: 1 | −1»; нет пометки — 0 (не смотрел), а не «да» (учитель 30.11, 24.12)
+def podtverdil(yachejka):
+    najdeno = re.search(r'подтвердил:\s*([−-]?1)', yachejka)
+    return najdeno.group(1).replace('-', '−') if najdeno else '0'
+
+
 # cena: цена ошибки из шестой ячейки; ячейки нет — «не указана»
 def cena(stroka):
     return stroka[5] if len(stroka) == 6 else 'не указана'
@@ -118,6 +124,8 @@ def glavnoe():
               ', '.join(f'{k} {kto[k]}' for k in ('сама', 'учитель', 'эксперт', 'не сказано')) + '.\n')
     ceny = [cena(s) for s in stroki if znak_itoga(s[4]) == '!']
     tekst += 'Цена пропусков «!»: ' + ', '.join(f'{c} {ceny.count(c)}' for c in (*CENY, 'не указана')) + '.\n'
+    para = [podtverdil(s[4]) for s in stroki if znak_itoga(s[4]) == '+']
+    tekst += 'Пара «сработало × подтвердил учитель»: ' + ', '.join(f'{z}: {para.count(z)}' for z in ('1', '0', '−1')) + '.\n'
     print(tekst)
     if '--md' in sys.argv:
         Path(sys.argv[sys.argv.index('--md') + 1]).write_text(tekst, encoding='utf-8')
