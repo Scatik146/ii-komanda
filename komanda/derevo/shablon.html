@@ -66,6 +66,9 @@ a{color:var(--akc)}
   <h1>Дерево задач</h1>
   <p id="svod"></p>
   <div class="ryad">
+    <button id="r-akt" aria-pressed="true">Активное</button>
+    <button id="r-poln" aria-pressed="false">Полное</button>
+    <span class="razd"></span>
     <button id="v-derevo" aria-pressed="true">Дерево</button>
     <button id="v-davno" aria-pressed="false">Куда вернуться</button>
     <span class="razd"></span>
@@ -106,6 +109,7 @@ function дата(текст) {
   return d > new Date(D.sobrano + 'T23:59') ? new Date(г - 1, m[2] - 1, +m[1]) : d;
 }
 const дней = d => d ? Math.max(0, Math.floor((new Date() - d) / 864e5)) : null;
+const деньМесяц = s => s.slice(8) + '.' + s.slice(5, 7);
 const давность = n => n == null ? '' : n === 0 ? 'сегодня' : форма(n, 'день', 'дня', 'дней');
 
 // === Узлы: проекты и ветка уроков в одном виде ===
@@ -118,17 +122,27 @@ for (const п of D.uroki) {
     к.uroki.forEach((у, i) => узлы.set(кид + '-' + i, {id:кид + '-' + i, р:кид, имя:у.n + '. ' + у.t, знак:у.f, урок:у, дети:[]}));
   }
 }
+// сделанное: у каждой ветки — папка «Сделано» с шагами, видна только в полном режиме
+for (const ш of D.shagi) {
+  const гид = 'с-' + ш.u;
+  if (!узлы.has(гид)) узлы.set(гид, {id:гид, р:ш.u, имя:'Сделано', знак:'завершено', дети:[], шаги:[]});
+  const г = узлы.get(гид), ид = гид + '-' + г.шаги.length; г.шаги.push(ш);
+  узлы.set(ид, {id:ид, р:гид, имя:ш.t, знак:'завершено', дети:[], шаг:ш, дней:дней(new Date(ш.d + 'T00:00'))});
+}
 const корни = [];
 for (const у of узлы.values()) (узлы.has(у.р) ? узлы.get(у.р).дети : корни).push(у);
 const проекты = [...узлы.values()].filter(у => у.факт);
 const опираются = id => проекты.filter(у => у.факт.opiraetsya.includes(id));
+// сделаноВсего: шаги ветки вместе со всеми подветками
+const сделаноВсего = у => (у.шаги ? у.шаги.length : 0) + у.дети.reduce((n, x) => n + сделаноВсего(x), 0);
 const живой = у => у.знак === 'в_работе' || у.знак === 'работает_у_нас';
 
 // === Состояние ===
-const сост = {вид:'дерево', статус:null, найти:'', выбран:null, открыты:new Set(корни.map(у => у.id))};
+const сост = {полный:false, вид:'дерево', статус:null, найти:'', выбран:null, открыты:new Set(корни.map(у => у.id))};
 
 // подходит: сам узел проходит фильтр и поиск
 function подходит(у) {
+  if (!сост.полный && у.знак === 'завершено') return false;
   if (сост.статус && у.знак !== сост.статус) return false;
   const слова = (у.имя + ' ' + (у.факт ? у.факт.ostanovilis + ' ' + у.факт.ne_zakryto.join(' ') : '')).toLowerCase();
   return !сост.найти || слова.includes(сост.найти);
@@ -154,9 +168,13 @@ function строка(у, путь) {
   b.append(зн, эл('span', '', у.имя));
   if (у.факт) {
     const n = у.факт.ne_zakryto.length;
+    const с = сост.полный ? сделаноВсего(у) : 0;
+    if (с) b.append(эл('span', 'dolg завершено', 'сделано ' + с));
     if (n) b.append(эл('span', 'dolg', форма(n, 'хвост', 'хвоста', 'хвостов')));
     b.append(эл('span', 'dni', давность(у.дней)));
-  } else if (у.уроки) b.append(эл('span', 'dolg', счёт(у.уроки)));
+  } else if (у.шаги) b.append(эл('span', 'dolg', форма(у.шаги.length, 'шаг', 'шага', 'шагов')));
+  else if (у.шаг) b.append(эл('span', 'dni', деньМесяц(у.шаг.d)));
+  else if (у.уроки) b.append(эл('span', 'dolg', счёт(у.уроки)));
   r.append(b); return r;
 }
 // счёт: сколько уроков уже начато; неизвестное не считаем за «нет»
@@ -187,7 +205,9 @@ function рисовать() {
   $('v-derevo').setAttribute('aria-pressed', сост.вид === 'дерево'); $('v-davno').setAttribute('aria-pressed', сост.вид !== 'дерево');
   $('vse').hidden = сост.вид !== 'дерево' || !!отбор();
   $('vse').textContent = всё() ? 'Свернуть всё' : 'Раскрыть всё';
-  for (const b of $('filtry').children) b.setAttribute('aria-pressed', сост.статус === b.dataset.s);
+  for (const b of $('filtry').children) { b.setAttribute('aria-pressed', сост.статус === b.dataset.s); b.hidden = b.dataset.s === 'завершено' && !сост.полный; }
+  $('r-akt').setAttribute('aria-pressed', !сост.полный); $('r-poln').setAttribute('aria-pressed', сост.полный);
+  свод();
   дуги();
 }
 const сДетьми = () => проекты.filter(у => у.дети.length && у.id !== УРОКИ);
@@ -240,6 +260,11 @@ function карточка() {
     список(к, 'Опирается на', ф.opiraetsya.map(переход)); список(к, 'На неё опираются', опираются(у.id).map(x => переход(x.id)));
     список(к, 'Репозиторий', ф.istochniki.map(репо));
     список(к, 'Статус сверен с GitHub: ' + (ТРИТ[ф.provereno.trit] || ф.provereno.trit), ф.provereno.pochemu);
+  } else if (у.шаг) {
+    к.append(эл('p', 'завершено', 'сделано ' + деньМесяц(у.шаг.d)), эл('h3', '', 'Ветка')); к.append(переход(у.шаг.u));
+  } else if (у.шаги) {
+    const м = {}; у.шаги.forEach(ш => м[ш.d.slice(0, 7)] = (м[ш.d.slice(0, 7)] || 0) + 1);
+    список(к, 'Шагов по месяцам', Object.entries(м).map(([k, n]) => k.slice(5) + '.' + k.slice(0, 4) + ': ' + n));
   } else if (у.урок) {
     к.append(эл('p', '', УРОК[у.урок.f]));
     if (у.урок.a) к.append(ссылка(у.урок.a, у.урок.a.startsWith(САЙТ) ? 'Открыть урок' : 'Открыть папку с материалами'));
@@ -251,12 +276,15 @@ function карточка() {
 
 // === Запуск ===
 const счётСтат = s => проекты.filter(у => у.знак === s).length;
-for (const s of D.statusy) if (счётСтат(s)) {
-  const b = эл('button', s, СТАТУС[s] + ' ' + счётСтат(s)); b.dataset.s = s;
+for (const s of D.statusy) if (счётСтат(s) || s === 'завершено') {
+  const b = эл('button', s, s === 'завершено' ? 'сделано ' + (D.shagi.length + счётСтат(s)) : СТАТУС[s] + ' ' + счётСтат(s)); b.dataset.s = s;
   b.onclick = () => { сост.статус = сост.статус === s ? null : s; рисовать(); }; $('filtry').append(b);
 }
-$('svod').textContent = форма(проекты.length, 'ветка', 'ветки', 'веток') + ', не закрыто: ' + проекты.reduce((n, у) => n + у.факт.ne_zakryto.length, 0) +
-  '. Данные собраны ' + D.sobrano.split('-').reverse().join('.') + '.';
+// свод: в активном — что впереди, в полном — ещё и сколько пройдено
+function свод() { $('svod').textContent = форма(проекты.length, 'ветка', 'ветки', 'веток') + ', не закрыто: ' + проекты.reduce((n, у) => n + у.факт.ne_zakryto.length, 0) +
+  '. ' + (сост.полный ? 'Сделано: ' + форма(D.shagi.length, 'шаг', 'шага', 'шагов') + ' с ' + деньМесяц(D.shagi.at(-1).d) + ' (шаг — одна записанная рабочая сессия). ' : '') + 'Данные собраны ' + D.sobrano.split('-').reverse().join('.') + '.'; }
+const режим = п => { сост.полный = п; if (!п && сост.статус === 'завершено') сост.статус = null; рисовать(); };
+$('r-akt').onclick = () => режим(false); $('r-poln').onclick = () => режим(true);
 $('v-derevo').onclick = () => { сост.вид = 'дерево'; рисовать(); };
 $('v-davno').onclick = () => { сост.вид = 'вернуться'; рисовать(); };
 $('poisk').oninput = e => { сост.найти = e.target.value.trim().toLowerCase(); рисовать(); };

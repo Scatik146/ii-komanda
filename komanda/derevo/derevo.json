@@ -1098,7 +1098,7 @@
   {
    "id": "derevo_urokov",
    "roditel": "teacher_workpad",
-   "status": "завершено",
+   "status": "работает_у_нас",
    "nazvanie": "Уроки: предмет → класс → урок (поддерево teacher-workpad)",
    "ostanovilis": "23.12: ветка уроков на странице дерева, принята",
    "ne_zakryto": [],

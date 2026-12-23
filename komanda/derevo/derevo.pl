@@ -326,7 +326,7 @@
 остановились(python_drakon, '13.11: главная подветка ДРАКОНа в редакторе').
 опирается(python_drakon, drakon_shemy).
 
-узел(derevo_urokov, teacher_workpad, завершено).
+узел(derevo_urokov, teacher_workpad, работает_у_нас).
 название(derevo_urokov, 'Уроки: предмет → класс → урок (поддерево teacher-workpad)').
 остановились(derevo_urokov, '23.12: ветка уроков на странице дерева, принята').
 опирается(derevo_urokov, derevo_zadach).   % уроки сюда не переписывать: ветку достраивает программа

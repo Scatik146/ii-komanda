@@ -9,6 +9,9 @@ import os
 import re
 import sys
 
+sys.path.insert(0, 'komanda/derevo')
+import sdelano  # noqa: E402
+
 # === Данные ===
 DEREVO = 'komanda/derevo/derevo.json'
 SHABLON = 'komanda/derevo/shablon.html'
@@ -94,7 +97,9 @@ def glavnoe(argv):
     except (OSError, ValueError, KeyError, IndexError) as e:
         print('не знаю: вход не прочитан —', repr(e))
         return 2
-    bedy = proverit(vse) + ([] if shablon.count(METKA) == 1 else ['в шаблоне нет метки данных'])
+    derevo['shagi'] = sdelano.shagi()
+    chuzhie = {s['u'] for s in derevo['shagi']} - {u['id'] for u in derevo['uzly']}
+    bedy = [f'шаг: нет узла {u}' for u in chuzhie] + proverit(vse) + ([] if shablon.count(METKA) == 1 else ['в шаблоне нет метки данных'])
     if bedy:
         print('не знаю:', '; '.join(bedy))
         return 2
@@ -102,7 +107,7 @@ def glavnoe(argv):
     tekst = json.dumps(derevo, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     with open(VYHOD, 'w', encoding='utf-8') as f:
         f.write(shablon.replace(METKA, tekst))
-    print(f"узлов {len(derevo['uzly'])}, классов {len(vse)}, уроков {sum(len(x[2]) for x in vse.values())} → {VYHOD}")
+    print(f"узлов {len(derevo['uzly'])}, шагов {len(derevo['shagi'])}, классов {len(vse)}, уроков {sum(len(x[2]) for x in vse.values())} → {VYHOD}")
     return 0
 
 
