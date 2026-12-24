@@ -14,3 +14,4 @@ cd ~/ii-komanda && git pull --ff-only && python3 -I komanda/zadaniya/proverki/06
 **Ход:** `bash ~/ii-komanda/tools/server-glm-ochered.sh --hod ~/zcode-kniga-P`
 **Граница:** смысл и счёт. Папку `logika/` меняет только решение учителя.
 **Выход:** `proverki/063/otvet-P2.md`, `otvet-P1.md`; в папке очереди - ещё `proverka-P2.py`, `proverka-P1.py`, `zhurnal.txt`.
+**24.12 23:50:** очередь пошла, «P2: начали» (строка от учителя). Ответов ещё нет.
