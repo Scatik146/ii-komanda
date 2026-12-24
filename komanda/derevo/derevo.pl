@@ -1,5 +1,6 @@
 % Дерево задач — факты (шаг 1, 26.11; источник — shag-0.md, сверен учителем 26.11; обновлено 18.12, учитель 21:26: «Факты верны»;
-% 23.12 — узлы kniga_logika, derevo_zadach, derevo_urokov, pravila_och по komanda/SOSTOYANIE.md, учитель ещё не сверял).
+% 23.12 — узлы kniga_logika, derevo_zadach, derevo_urokov, pravila_och по komanda/SOSTOYANIE.md, учитель ещё не сверял;
+% 24.12 — ii_komanda, teacher_workpad, forto_prolog, blok_udivleniya и строки о ветках; учитель ещё не сверял).
 % Схема (по-графовски: факт — подписанная связь):
 %   узел(Ид, Родитель, Статус)    — связь Ид -> Родитель: «родитель»; корень — атом корень
 %   название(Ид, Текст)           — как называем
@@ -25,9 +26,9 @@
 узел(ii_komanda, корень, работает_у_нас).
 название(ii_komanda, 'ii-komanda — команда ИИ учителя').
 источник(ii_komanda, github('Scatik146/ii-komanda')).
-остановились(ii_komanda, '18.12: блок удивления, этапы 0–2 приняты').
+остановились(ii_komanda, '24.12: список веток, Р76–Р82 в отдельной ветке').
 не_закрыто(ii_komanda, 'README § 5: открытые вопросы').
-не_закрыто(ii_komanda, '11 веток кроме main (новые: navyki-posle-migracii, perenumeraciya-A, perenumeraciya-A-3 и 8 старых)').
+не_закрыто(ii_komanda, '12 веток кроме main и sajt, слито 9: komanda/vetki-2026-12-24.md, удаление — слово учителя').
 пометка(ii_komanda, 'Принцип команды: на каждом этапе — ИИ из трёх стран (США, Россия, Китай), если возможно: гибкость, выживаемость, три взгляда на мир.').
 
 узел(ii_py, ii_komanda, заморожено).
@@ -112,8 +113,9 @@
 узел(teacher_workpad, корень, работает_у_нас).
 название(teacher_workpad, 'teacher-workpad — сайт уроков').
 источник(teacher_workpad, github('Scatik146/teacher-workpad')).
-остановились(teacher_workpad, '18.12: урок 14 ИИИБ 7 кл. (OSINT) в каталоге').
-не_закрыто(teacher_workpad, '17 веток кроме main и sajt').
+остановились(teacher_workpad, '24.12: регулярные выражения, 11 кл., в каталоге').
+не_закрыто(teacher_workpad, '17 веток кроме main и sajt, слито 16').
+не_закрыто(teacher_workpad, 'контрольная 9 кл., вариант 3: ключ верный, на рисунке 20 пересечений — упростить ли, решает учитель').
 не_закрыто(teacher_workpad, 'хвосты 16.11: фото слайдов, «Дело № 6-ИИ», программа 10 кл.').
 не_закрыто(teacher_workpad, 'MathJax офлайн').
 
@@ -133,7 +135,7 @@
 название(drakon_graf, 'ДРАКОН-ГРАФ').
 источник(drakon_graf, github('Scatik146/drakon-graf')).
 остановились(drakon_graf, '16.12: сайт и копия SourceCraft на общем скрипте').
-не_закрыто(drakon_graf, '5 веток: startovaya-stranica, deps-fetch, stage3, sostoyanie-14-11-vecher, ochistka-docs-komanda').
+не_закрыто(drakon_graf, '4 слитые ветки и служебная deps-fetch; gh-pages — сам сайт').
 не_закрыто(drakon_graf, 'план выпуска — зимние каникулы; база примеров').
 
 % история идеи (учитель 23.12 23:34: когда пришла, что сделали, куда привело — поэтапно);
@@ -178,13 +180,13 @@
 остановились(komi_perm_game_calendar, '16.12: ветка sajt для SourceCraft').
 не_закрыто(komi_perm_game_calendar, 'шаг 5 РПЦ').
 не_закрыто(komi_perm_game_calendar, 'методика зманим — отложена учителем 05.12').
-не_закрыто(komi_perm_game_calendar, '30 веток кроме main и sajt').
+не_закрыто(komi_perm_game_calendar, '32 ветки кроме main и sajt, слито 25').
 
 узел(memory_maryam_ai, корень, работает_у_нас).
 название(memory_maryam_ai, 'memory_maryam_ai — резерв ii-komanda').
 источник(memory_maryam_ai, github('Scatik146/memory_maryam_ai')).
 остановились(memory_maryam_ai, '18.12: навыки обновлены').
-не_закрыто(memory_maryam_ai, 'ветка navyki-posle-migracii').
+не_закрыто(memory_maryam_ai, 'ветка navyki-posle-migracii: слита содержимым, можно удалить').
 
 узел(info10_class, корень, заморожено).
 название(info10_class, 'info10-class — информатика 10 кл.: учить работать с GitHub (накрыт курсом ИИ 1–11 кл.)').
@@ -209,8 +211,9 @@
 % новые узлы 18.12
 узел(forto_prolog, ii_komanda, в_работе).
 название(forto_prolog, 'Форто-Пролог: модель языка').
-остановились(forto_prolog, '19.11: решения Р1–Р75 внесены, черновик').
-не_закрыто(forto_prolog, 'внести Р76–Р82').
+остановились(forto_prolog, '24.12: Р76–Р82 внесены в ветке forto-prolog-r76-r82, ждут учителя').
+не_закрыто(forto_prolog, 'слить ветку Р76–Р82 — слово учителя; вопрос: выпускать ли страницы и код без истинности').
+не_закрыто(forto_prolog, 'FORTO-PROLOG-YAZYK.md отстал: «проверено» там да/нет и О12').
 не_закрыто(forto_prolog, 'сверить с логикой и ядром трит — не раньше 26.12').
 
 узел(ksandra, ii_komanda, в_работе).
@@ -236,8 +239,8 @@
 
 узел(blok_udivleniya, ii_komanda, в_работе).
 название(blok_udivleniya, 'Блок удивления').
-остановились(blok_udivleniya, '18.12: этапы 0–2 приняты').
-не_закрыто(blok_udivleniya, 'этап 3: нужно ≈ 20 прогнозов').
+остановились(blok_udivleniya, '24.12: прогнозы — по всему; записано 27').
+не_закрыто(blok_udivleniya, 'этап 3: прогнозов хватает, ждём факты по оставшимся').
 
 узел(kontur_glm, ii_komanda, в_работе).
 название(kontur_glm, 'Запасной контур: GLM в ZCode').
