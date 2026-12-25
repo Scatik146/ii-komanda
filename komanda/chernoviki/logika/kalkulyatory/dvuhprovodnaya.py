@@ -72,7 +72,8 @@ def izmerit_slovo(baza, imya):
     s = Shema(baza)
     xs, ys = (np.array(c) for c in zip(*itertools.product(T, T)))
     x, y = ((s.vhod(), s.vhod()), (s.vhod(), s.vhod())) if baza == DVOICHNYJ else (s.vhod(), s.vhod())
-    v = SLOVA_KNIGI[imya](nabor(s), x, y)
+    kratko = baza == DVOICHNYJ and imya == 'согласие'  # (n∨m)∧(n∧m) = n∧m: на проводах хватает двух И
+    v = (i_(s, x[0], y[0]), i_(s, x[1], y[1])) if kratko else SLOVA_KNIGI[imya](nabor(s), x, y)
     vyh = list(v) if baza == DVOICHNYJ else [v]
     zn = {**dict(zip(x, v_provoda(xs))), **dict(zip(y, v_provoda(ys)))} if baza == DVOICHNYJ else {x: xs, y: ys}
     r = vychislit(s, zn, vyh)

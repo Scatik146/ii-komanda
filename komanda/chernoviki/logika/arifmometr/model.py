@@ -153,7 +153,7 @@ def stepen_3(e):
         e //= 3
     cifry.reverse()
     mul = 1 if 2 in cifry else 0
-    mul += sum(2 + (1 if c else 0) for c in cifry[1:]) + (1 if cifry[0] == 2 else 0)
+    mul += sum(2 + (1 if c else 0) for c in cifry[1:])  # старшая 2 - это готовый x²
     return mul
 
 

@@ -94,6 +94,42 @@ def sdvig_vpravo(n):
     return otvet
 
 
+# stroki: строки столбика умножения сверху вниз (по цифрам множителя справа налево, ноль - строки нет)
+def stroki(x, y):
+    otvet = [zapis(c * x) + '0' * i for i, c in enumerate(cifry(y)[::-1]) if c != 0]
+    return otvet
+
+
+# summa_razryada: наибольшая (по размеру) сумма цифр с переносом при сложении двух чисел столбиком
+def summa_razryada(x, y):
+    a, b = cifry(x)[::-1], cifry(y)[::-1]
+    p, otvet = 0, 0
+    for i in range(max(len(a), len(b))):
+        c, d = a[i] if i < len(a) else 0, b[i] if i < len(b) else 0
+        otvet = max(otvet, abs(c + d + p))
+        p = slozhit_cifry(c, d, p)[1]
+    return otvet
+
+
+# summa_po_dve: наибольшая сумма в разряде, если строки умножения складывать по две
+def summa_po_dve(x, y):
+    s = [chislo(z) for z in stroki(x, y)]
+    otvet = max([summa_razryada(sum(s[:i]), s[i]) for i in range(1, len(s))] or [0])
+    return otvet
+
+
+# shagi: деление, как в тексте: делитель сдвигаю влево, пока не станет больше делимого, и иду назад → (делитель, цифра, остаток)
+def shagi(n, d):
+    k, r, otvet = 0, n, []
+    while d * 3 ** k <= abs(n):
+        k += 1
+    for shag in (d * 3 ** i for i in range(k, -1, -1)):
+        c = min((0, 1, -1), key=lambda c: abs(r - c * shag))
+        r -= c * shag
+        otvet.append((shag, ZNAKI[c], r))
+    return otvet
+
+
 # Деление столбиком: на каждом шаге прибавить, вычесть или пропустить сдвинутый делитель — остаток ближе к нулю.
 # razdelit: частное и остаток, |остаток| ≤ |делитель| / 2
 def razdelit(n, d):
@@ -135,13 +171,17 @@ def proverki_chisel():
 def proverki_primerov():
     otvet = [
         ('5 − 4 = 1: +−− и перевёрнутое ++ (то есть −−) дают +', zapis(vychest(5, 4)) == '+'),
-        ('5 · 4 = 20 = +−+−', zapis(umnozhit(5, 4)) == '+−+−'),
+        ('7 · 5: строки −+−, −+−0, +−+00', stroki(7, 5) == ['−+−', '−+−0', '+−+00']),
         ('7 · 5 = 35: 7 = +−+, 5 = +−−, итог ++0−', (zapis(7), zapis(umnozhit(7, 5))) == ('+−+', '++0−')),
         ('2 · 7 = 7 · 3 − 7 = 14', vychest(chislo(zapis(7) + '0'), 7) == 14),
         ('14 сдвиг вправо: частное 5, остаток −1', sdvig_vpravo(14) == (5, -1)),
         ('19 : 5 = 4, остаток −1; по-школьному 3, остаток 4', (razdelit(19, 5), po_shkolnomu(4, -1, 5)) == ((4, -1), (3, 4))),
         ('17 : 5 = 3, остаток 2 — как в школе', razdelit(17, 5) == (3, 2)),
         ('19 = +−0+', zapis(19) == '+−0+'),
+        ('19 : 5 по шагам: 45 пропустить, 15 вычесть, 5 вычесть; частное 0++', shagi(19, 5) == [(45, '0', 19), (15, '+', 4), (5, '+', -1)]),
+        ('7 : 3 по шагам: 9 вычесть, 3 прибавить; частное +−, остаток 1', shagi(7, 3) == [(9, '+', -2), (3, '−', 1)]),
+        ('сравнение: 2 < 4 (+− и ++), −3 > −4 (−0 и −−)', [zapis(n) for n in (2, 4, -3, -4)] == ['+−', '++', '−0', '−−']
+         and sravnenie_po_cifram(2, 4) and sravnenie_po_cifram(-4, -3)),
     ]
     return otvet
 
@@ -174,6 +214,9 @@ def proverki_dejstvij():
         ('сдвиг вправо: n = частное·3 + остаток, остаток −1, 0 или 1', all(sdvig_vpravo(n)[0] * 3 + sdvig_vpravo(n)[1] == n for n in DIAPAZON)),
         ('деление столбиком: n = q·d + r, |r| ≤ |d|/2', all(razdelit(n, d)[0] * d + razdelit(n, d)[1] == n and 2 * abs(razdelit(n, d)[1]) <= abs(d)
                                                        for n in DIAPAZON for d in range(-30, 31) if d)),
+        ('деление по шагам текста: то же правило остатка', all(chislo(''.join(z for _, z, _ in s)) * d + s[-1][2] == n and 2 * abs(s[-1][2]) <= d
+                                                               for n in DIAPAZON for d in range(1, 31) for s in [shagi(n, d)])),
+        ('строки умножения по две: в разряде не больше 3', max(summa_po_dve(x, y) for x in range(-40, 41) for y in range(-40, 41)) == 3),
         ('по-школьному: q = n // d, r = n % d (d > 0)', all(po_shkolnomu(*razdelit(n, d), d) == (n // d, n % d) for n in DIAPAZON for d in range(1, 31))),
         ('отбросить младшие цифры = ближайшее кратное (k = 1, 2, 3)',
          all(otbrosit(n, k) == blizhajshee(n, k) for n in DIAPAZON for k in (1, 2, 3))),
