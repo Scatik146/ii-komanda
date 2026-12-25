@@ -11,7 +11,7 @@ id: 9468-zapolnit-storonu2-mashinnoe-obuchenie
 проверено: нет
 источник: [А] teacher-workpad@a6ea32d 10-klass/iiib-11-mashinnoe-obuchenie/list.js: «// zapolnitStoronu2: каркас конспекта, буквы без имён, домашнее задание»
 лицензия: неизвестно
-статус: удалено из кода | 2026-11-29 | Claude
+статус: черновик | 2026-11-29 | Claude
 версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1

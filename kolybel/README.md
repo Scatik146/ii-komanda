@@ -7,6 +7,7 @@
 | `reshenie.pl` | **шаг ноль:** троичное решение — делать, узнать, не делать |
 | `doska.pl` | доска: задачи, ответы, кто что вправе |
 | `osminog_glm.pl` | щупальце GLM: как запустить, беды и лечение, лимит, права |
+| `resheniya.pl` | решения учителя, прочитанные целиком: суть, его слова, место; спрашивать по теме и другими словами |
 | `uroki.pl` | уроки: думали — вышло — правило |
 | `osminog_zhivoj.pl` | живой осьминог: факты книги (трит 0), где сравнение врёт, чего не нашли |
 | `osminog-rasskaz.md` | рассказ Марьям о книге для сравнения: **сначала читает и отвечает сама Ксандра**, потом открывает рассказ |
@@ -30,4 +31,6 @@
 3. Ошиблись — урок в `uroki.pl`: думали, вышло, правило. Старые уроки не правим.
 4. Тест рядом: `<тема>_test.pl`, с примером и контрпримером. Строка в таблице выше.
 
-Проверка: `swipl -g run_tests -t halt kolybel/osminog_glm_test.pl` и так же `kolybel/reshenie_test.pl`, `kolybel/osminog_zhivoj_test.pl`
+Проверка: `swipl -g run_tests -t halt kolybel/osminog_glm_test.pl` и так же `kolybel/reshenie_test.pl`, `kolybel/resheniya_test.pl`, `kolybel/osminog_zhivoj_test.pl`
+
+**Решения, перед вопросом учителю:** `node kolybel/resheniya_proverka.cjs <drakon-graf>/site/experiments/prolog/lib заменено` - тесты, сверка слов учителя с файлами и ответ `есть_ли`: 1 - решали, открыть место и прочитать целиком; 0 - не знаю, искать дальше.

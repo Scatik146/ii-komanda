@@ -11,7 +11,7 @@ id: 9365-stroka-razdela-shapka-uroka
 проверено: нет
 источник: [А] teacher-workpad@0e9817e instrumenty/shapka-uroka/shapka.js: «// strokaRazdela: одна строка шапки «N) Раздел. Поле: …; Поле: …»»
 лицензия: неизвестно
-статус: заменено 10150 | 2026-11-29 | Claude
+статус: черновик | 2026-11-29 | Claude
 версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1

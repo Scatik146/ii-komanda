@@ -11,7 +11,7 @@ id: 9217-sdvinut-perevodchik-cvet
 проверено: нет
 источник: [А] teacher-workpad@0e9817e 1-klass/iiib-11-cvet/trenazher.js: «// sdvinutPerevodchik: следующий цвет переводчика»
 лицензия: неизвестно
-статус: заменено 10140 | 2026-11-29 | Claude
+статус: черновик | 2026-11-29 | Claude
 версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1

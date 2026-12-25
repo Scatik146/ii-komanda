@@ -127,9 +127,10 @@ def istochnik_atoma(fajl):
     return {"nomer": nomer_fajla(fajl), "kommit": m.group(1), "fajl": m.group(2), "imya": m.group(3)} if m else None
 
 
-# zamenen: атом заменён другим или удалён из кода (статус «заменено N», «удалено из кода»)
+# zamenen: атом заменён другим или удалён из кода (последняя запись истории «заменено N», «удалено из кода» — Р90)
 def zamenen(fajl):
-    return re.search(r"^статус: (заменено|удалено)", fajl.read_text(encoding="utf-8"), re.M) is not None
+    zapisi = re.findall(r"^- \d{4}-\d\d-\d\d \| [^|]+ \| (.*)$", fajl.read_text(encoding="utf-8"), re.M)
+    return bool(zapisi) and re.match(r"заменено \d+|удалено из кода", zapisi[-1]) is not None
 
 
 # gotovye_atomy: действующие атомы-коды папки словаря, у которых источник распознан

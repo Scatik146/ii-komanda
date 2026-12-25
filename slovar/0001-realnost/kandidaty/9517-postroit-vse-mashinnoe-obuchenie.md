@@ -11,7 +11,7 @@ id: 9517-postroit-vse-mashinnoe-obuchenie
 проверено: нет
 источник: [А] teacher-workpad@a6ea32d 10-klass/iiib-11-mashinnoe-obuchenie/prilozhenie.js: «// postroitVse: нарисовать все три экрана из состояния»
 лицензия: неизвестно
-статус: заменено 10158 | 2026-11-29 | Claude
+статус: черновик | 2026-11-29 | Claude
 версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1

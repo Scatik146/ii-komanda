@@ -11,7 +11,7 @@ id: 9345-spisok-vyborov-shapka-uroka
 проверено: нет
 источник: [А] teacher-workpad@0e9817e instrumenty/shapka-uroka/shapka.js: «// spisokVyborov: выпадающий список с пустым пунктом «—»»
 лицензия: неизвестно
-статус: заменено 10146 | 2026-11-29 | Claude
+статус: черновик | 2026-11-29 | Claude
 версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1

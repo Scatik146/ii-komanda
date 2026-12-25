@@ -11,7 +11,7 @@ id: 9489-hod-vetka-mashinnoe-obuchenie
 проверено: нет
 источник: [А] teacher-workpad@a6ea32d 10-klass/iiib-11-mashinnoe-obuchenie/prilozhenie.js: «// hodVetka: ученик выбирает поправку (порядок кнопок перемешан)»
 лицензия: неизвестно
-статус: заменено 10157 | 2026-11-29 | Claude
+статус: черновик | 2026-11-29 | Claude
 версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
