@@ -9,10 +9,10 @@ id: 10995-postroit-esli-derevo-vyrazheniya
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@438cf00 9-klass/inf-13-derevo-vyrazheniya/urok.js: «// postroitEsli: ячейки, формула, шаги вычисления (tablica_esli.py) и дерево формулы»
+источник: [А] teacher-workpad@438cf00 9-klass/inf-13-derevo-vyrazheniya/urok.js: «// postroitEsli: ячейки, формула, шаги вычисления (tablica_esli.py) и дерево формулы»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9169, 9170, 10982, 10994

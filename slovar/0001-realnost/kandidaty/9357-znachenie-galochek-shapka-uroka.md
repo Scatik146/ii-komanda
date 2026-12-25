@@ -9,10 +9,10 @@ id: 9357-znachenie-galochek-shapka-uroka
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@0e9817e instrumenty/shapka-uroka/shapka.js: «// znachenieGalochek: галочки и число экранов»
+источник: [А] teacher-workpad@0e9817e instrumenty/shapka-uroka/shapka.js: «// znachenieGalochek: галочки и число экранов»
 лицензия: неизвестно
 статус: черновик | 2026-11-23 | Claude
-версия: 2026-11-23 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9169

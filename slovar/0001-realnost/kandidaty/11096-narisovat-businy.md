@@ -9,10 +9,10 @@ id: 11096-narisovat-businy
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@7d1b980 1-klass/iiib-13-businy/busy.js: «// narisovat: бусина в слое roditel; s_birkoj — подписать букву»
+источник: [А] teacher-workpad@7d1b980 1-klass/iiib-13-businy/busy.js: «// narisovat: бусина в слое roditel; s_birkoj — подписать букву»
 лицензия: неизвестно
 статус: черновик | 2026-12-06 | Claude
-версия: 2026-12-06 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11089, 11092, 11094, 11095

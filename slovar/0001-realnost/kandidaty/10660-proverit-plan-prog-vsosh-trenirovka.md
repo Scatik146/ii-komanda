@@ -9,10 +9,10 @@ id: 10660-proverit-plan-prog-vsosh-trenirovka
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@44cf443 7-klass/prog-vsosh-trenirovka/prilozhenie.js: «// proveritPlan: план переливаний → {verno, tekst}»
+источник: [А] teacher-workpad@44cf443 7-klass/prog-vsosh-trenirovka/prilozhenie.js: «// proveritPlan: план переливаний → {verno, tekst}»
 лицензия: неизвестно
 статус: черновик | 2026-12-04 | Claude
-версия: 2026-12-04 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10659

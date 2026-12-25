@@ -9,10 +9,10 @@ id: 9845-sobrat-vyvod-ii-pomoshchniki
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d 5-klass/iiib-08-ii-pomoshchniki/index.html: «// sobratVyvod: части вывода (с лишними) — нажимать по порядку»
+источник: [А] teacher-workpad@1b23b2d 5-klass/iiib-08-ii-pomoshchniki/index.html: «// sobratVyvod: части вывода (с лишними) — нажимать по порядку»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9743, 9745, 9846, 9884

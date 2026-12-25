@@ -9,10 +9,10 @@ id: 11623-zona-odinakovye-i-raznye-businy
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@319bb63 1-klass/iiib-14-odinakovye-i-raznye-businy/businy.js: «// zona: место предмета в кругах по условиям левого и правого круга»
+источник: [А] teacher-workpad@319bb63 1-klass/iiib-14-odinakovye-i-raznye-businy/businy.js: «// zona: место предмета в кругах по условиям левого и правого круга»
 лицензия: неизвестно
 статус: черновик | 2026-12-13 | Claude
-версия: 2026-12-13 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11621

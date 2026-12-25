@@ -9,10 +9,10 @@ id: 10190-ekran-projden-soedinyaem-liniej
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@3242ef1 1-klass/iiib-12-soedinyaem-liniej/igra.js: «// ekranProjden: экран пройден — часть робота ожила, кнопки перехода»
+источник: [А] teacher-workpad@3242ef1 1-klass/iiib-12-soedinyaem-liniej/igra.js: «// ekranProjden: экран пройден — часть робота ожила, кнопки перехода»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10175, 10180, 10183

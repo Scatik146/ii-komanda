@@ -9,10 +9,10 @@ id: 11840-novaya-smena-cvet-i-razmer-shrifta
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@96864da 2-klass/iiib-14-cvet-i-razmer-shrifta/moroz.js: «// novayaSmena: всё с начала для следующего ученика»
+источник: [А] teacher-workpad@96864da 2-klass/iiib-14-cvet-i-razmer-shrifta/moroz.js: «// novayaSmena: всё с начала для следующего ученика»
 лицензия: неизвестно
 статус: черновик | 2026-12-13 | Claude
-версия: 2026-12-13 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11743, 11831, 11839

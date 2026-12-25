@@ -9,10 +9,10 @@ id: 11508-vpered-vidy-vredonosnyh
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@efc440c 6-klass/iiib-15-vidy-vredonosnyh/slajdy.js: «// vpered: кадр сцены, скрытая строка или следующий слайд»
+источник: [А] teacher-workpad@efc440c 6-klass/iiib-15-vidy-vredonosnyh/slajdy.js: «// vpered: кадр сцены, скрытая строка или следующий слайд»
 лицензия: неизвестно
 статус: черновик | 2026-12-10 | Claude
-версия: 2026-12-10 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11505, 11506, 11507

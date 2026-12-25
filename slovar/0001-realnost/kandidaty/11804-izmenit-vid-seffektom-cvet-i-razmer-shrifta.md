@@ -9,10 +9,10 @@ id: 11804-izmenit-vid-seffektom-cvet-i-razmer-shrifta
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@96864da 2-klass/iiib-14-cvet-i-razmer-shrifta/moroz.js: «// izmenitVidSEffektom: поменять вид выделенного и показать, что ожило»
+источник: [А] teacher-workpad@96864da 2-klass/iiib-14-cvet-i-razmer-shrifta/moroz.js: «// izmenitVidSEffektom: поменять вид выделенного и показать, что ожило»
 лицензия: неизвестно
 статус: черновик | 2026-12-13 | Claude
-версия: 2026-12-13 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11766, 11767, 11768, 11796

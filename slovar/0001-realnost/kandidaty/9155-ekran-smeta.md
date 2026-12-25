@@ -9,10 +9,10 @@ id: 9155-ekran-smeta
 изменяет: нет
 истинность: —
 проверено: нет
-источник: [О] komanda/chernoviki/teacher-workpad/razbor-obrazcov: DP экран-смета (sloi.md)
+источник: [А] komanda/chernoviki/teacher-workpad/razbor-obrazcov: DP экран-смета (sloi.md)
 лицензия: неизвестно
 статус: черновик | 2026-11-17 | Марьям
-версия: 2026-11-17 | Марьям
+версия: 2026-12-26 | Марьям
 автор: учитель
 критичный: -1
 состав: 9103, 9135, 9139

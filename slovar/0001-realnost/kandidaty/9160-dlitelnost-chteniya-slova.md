@@ -9,10 +9,10 @@ id: 9160-dlitelnost-chteniya-slova
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1cc93a3 lib/slova/govorun.js: «// dlitelnostChteniya: сколько мс нужно, чтобы реплику успели прочитать вслух»
+источник: [А] teacher-workpad@1cc93a3 lib/slova/govorun.js: «// dlitelnostChteniya: сколько мс нужно, чтобы реплику успели прочитать вслух»
 лицензия: неизвестно
 статус: черновик | 2026-11-23 | Claude
-версия: 2026-11-23 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: нет

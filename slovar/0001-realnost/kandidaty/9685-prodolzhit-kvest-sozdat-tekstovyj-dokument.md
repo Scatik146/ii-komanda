@@ -9,10 +9,10 @@ id: 9685-prodolzhit-kvest-sozdat-tekstovyj-dokument
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d 2-klass/iiib-11-sozdat-tekstovyj-dokument/ostrov.js: «// prodolzhitKvest: продолжить квест — шаг после перехода через меню или перезагрузки»
+источник: [А] teacher-workpad@1b23b2d 2-klass/iiib-11-sozdat-tekstovyj-dokument/ostrov.js: «// prodolzhitKvest: продолжить квест — шаг после перехода через меню или перезагрузки»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9616, 9661, 9662, 9665, 9669, 9676, 9680, 9682, 9684, 9707

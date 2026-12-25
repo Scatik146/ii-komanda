@@ -9,10 +9,10 @@ id: 11030-svg-zapisi-grafy-seti
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@438cf00 lib/grafy-seti/derevo-vyrazheniya.js: «// svgZapisi: запись выражения в состоянии s»
+источник: [А] teacher-workpad@438cf00 lib/grafy-seti/derevo-vyrazheniya.js: «// svgZapisi: запись выражения в состоянии s»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10782, 11029

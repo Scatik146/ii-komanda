@@ -9,10 +9,10 @@ id: 11447-haffman-nazad-shifry-koshka-myshka
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@49b4387 8-klass/iiib-11-shifry-koshka-myshka/shifry.js: «// haffmanNazad: читать 0 и 1, пока набранное не совпадёт с кодом из словаря»
+источник: [А] teacher-workpad@49b4387 8-klass/iiib-11-shifry-koshka-myshka/shifry.js: «// haffmanNazad: читать 0 и 1, пока набранное не совпадёт с кодом из словаря»
 лицензия: неизвестно
 статус: черновик | 2026-12-08 | Claude
-версия: 2026-12-08 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: нет

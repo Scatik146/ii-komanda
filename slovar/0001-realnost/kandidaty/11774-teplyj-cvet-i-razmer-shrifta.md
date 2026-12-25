@@ -9,10 +9,10 @@ id: 11774-teplyj-cvet-i-razmer-shrifta
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@96864da 2-klass/iiib-14-cvet-i-razmer-shrifta/moroz.js: «// teplyj: знак не в сугробе и не во льду»
+источник: [А] teacher-workpad@96864da 2-klass/iiib-14-cvet-i-razmer-shrifta/moroz.js: «// teplyj: знак не в сугробе и не во льду»
 лицензия: неизвестно
 статус: черновик | 2026-12-13 | Claude
-версия: 2026-12-13 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11767, 11768

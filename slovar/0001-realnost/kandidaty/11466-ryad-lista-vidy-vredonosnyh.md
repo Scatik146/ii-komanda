@@ -9,10 +9,10 @@ id: 11466-ryad-lista-vidy-vredonosnyh
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@efc440c 6-klass/iiib-15-vidy-vredonosnyh/dosye.js: «// ryadLista: строка таблицы id из текстов; klassy — классы ячеек по порядку»
+источник: [А] teacher-workpad@efc440c 6-klass/iiib-15-vidy-vredonosnyh/dosye.js: «// ryadLista: строка таблицы id из текстов; klassy — классы ячеек по порядку»
 лицензия: неизвестно
 статус: черновик | 2026-12-10 | Claude
-версия: 2026-12-10 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11465

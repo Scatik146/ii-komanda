@@ -9,10 +9,10 @@ id: 10668-progon-testov-prog-vsosh-trenirovka
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@44cf443 7-klass/prog-vsosh-trenirovka/prilozhenie.js: «// progonTestov: программа на всех тестах задачи — по строке на тест»
+источник: [А] teacher-workpad@44cf443 7-klass/prog-vsosh-trenirovka/prilozhenie.js: «// progonTestov: программа на всех тестах задачи — по строке на тест»
 лицензия: неизвестно
 статус: черновик | 2026-12-04 | Claude
-версия: 2026-12-04 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9169, 9170, 10642, 10667, 10669, 10699

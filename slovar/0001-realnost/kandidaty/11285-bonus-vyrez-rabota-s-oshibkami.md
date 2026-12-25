@@ -9,10 +9,10 @@ id: 11285-bonus-vyrez-rabota-s-oshibkami
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@b2339c1 2-klass/iiib-13-rabota-s-oshibkami/recept.js: «// bonusVyrez: ★ «Оладьи готовы» — Ctrl + X, Ctrl + V»
+источник: [А] teacher-workpad@b2339c1 2-klass/iiib-13-rabota-s-oshibkami/recept.js: «// bonusVyrez: ★ «Оладьи готовы» — Ctrl + X, Ctrl + V»
 лицензия: неизвестно
 статус: черновик | 2026-12-06 | Claude
-версия: 2026-12-06 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11211, 11217, 11229

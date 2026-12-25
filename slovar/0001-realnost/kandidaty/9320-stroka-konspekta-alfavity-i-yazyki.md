@@ -9,10 +9,10 @@ id: 9320-stroka-konspekta-alfavity-i-yazyki
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@0e9817e 7-klass/inf-11-alfavity-i-yazyki/vrata.js: «// strokaKonspekta: ученик дописывает строку ДРАКОН-ГРАФ и видит схему»
+источник: [А] teacher-workpad@0e9817e 7-klass/inf-11-alfavity-i-yazyki/vrata.js: «// strokaKonspekta: ученик дописывает строку ДРАКОН-ГРАФ и видит схему»
 лицензия: неизвестно
 статус: черновик | 2026-11-23 | Claude
-версия: 2026-11-23 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9170, 9283, 9285, 9297, 9321, 9322, 9323

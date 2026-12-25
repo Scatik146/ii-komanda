@@ -9,10 +9,10 @@ id: 10813-nomer-vershiny-grafy-seti
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@9b91f49 lib/grafy-seti/grafy-seti.js: «// nomerVershiny: номер вершины по имени»
+источник: [А] teacher-workpad@9b91f49 lib/grafy-seti/grafy-seti.js: «// nomerVershiny: номер вершины по имени»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10812

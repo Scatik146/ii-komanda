@@ -9,10 +9,10 @@ id: 11632-chisla-krugov-odinakovye-i-raznye-businy
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@319bb63 1-klass/iiib-14-odinakovye-i-raznye-businy/businy.js: «// chislaKrugov: в левом всего, в правом всего, в обоих, всего бусин — по слайду с кругами»
+источник: [А] teacher-workpad@319bb63 1-klass/iiib-14-odinakovye-i-raznye-businy/businy.js: «// chislaKrugov: в левом всего, в правом всего, в обоих, всего бусин — по слайду с кругами»
 лицензия: неизвестно
 статус: черновик | 2026-12-13 | Claude
-версия: 2026-12-13 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11622, 11624

@@ -9,10 +9,10 @@ id: 10645-vidimye-testy-prog-vsosh-trenirovka
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@44cf443 7-klass/prog-vsosh-trenirovka/prilozhenie.js: «// vidimyeTesty: открытые тесты задачи (у задачи 7 — все)»
+источник: [А] teacher-workpad@44cf443 7-klass/prog-vsosh-trenirovka/prilozhenie.js: «// vidimyeTesty: открытые тесты задачи (у задачи 7 — все)»
 лицензия: неизвестно
 статус: черновик | 2026-12-04 | Claude
-версия: 2026-12-04 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10644

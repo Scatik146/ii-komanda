@@ -9,10 +9,10 @@ id: 11455-rasshifrovat-shifry-koshka-myshka
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@49b4387 8-klass/iiib-11-shifry-koshka-myshka/shifry.js: «// rasshifrovat: снять слоты с конца (так читает адресат, у которого есть все ключи)»
+источник: [А] teacher-workpad@49b4387 8-klass/iiib-11-shifry-koshka-myshka/shifry.js: «// rasshifrovat: снять слоты с конца (так читает адресат, у которого есть все ключи)»
 лицензия: неизвестно
 статус: черновик | 2026-12-08 | Claude
-версия: 2026-12-08 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11454

@@ -9,10 +9,10 @@ id: 10395-kvadrat-chelovek
 изменяет: нет
 истинность: 0002 = 1
 проверено: нет
-источник: [Н] проект claude.ai «Коми-пермяцкий игровой календарь», claude/dusha.md § 0.1.1; копия komi-perm-game-calendar@16d79c4 (ветка mir-knigi) docs/mir/dusha.md
+источник: [А] проект claude.ai «Коми-пермяцкий игровой календарь», claude/dusha.md § 0.1.1; копия komi-perm-game-calendar@16d79c4 (ветка mir-knigi) docs/mir/dusha.md
 лицензия: CC BY 4.0
 статус: черновик | 2026-12-01 | Claude
-версия: 2026-12-01 | Claude
+версия: 2026-12-26 | Марьям
 автор: учитель
 критичный: 0
 состав: нет

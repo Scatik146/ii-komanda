@@ -9,10 +9,10 @@ id: 10336-privyazat-knopki-emulyator-chat-bota
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@8b5e665 9-klass/iiib-11-emulyator-chat-bota/igra.js: «// privyazatKnopki: начало смены, заново, переходы между экранами»
+источник: [А] teacher-workpad@8b5e665 9-klass/iiib-11-emulyator-chat-bota/igra.js: «// privyazatKnopki: начало смены, заново, переходы между экранами»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9169, 9171, 9523, 10330, 10333

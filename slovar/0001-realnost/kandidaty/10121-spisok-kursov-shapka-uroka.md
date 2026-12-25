@@ -9,10 +9,10 @@ id: 10121-spisok-kursov-shapka-uroka
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d instrumenty/shapka-uroka/shapka.js: «// spisokKursov: список курсов плана, выбран — fajl»
+источник: [А] teacher-workpad@1b23b2d instrumenty/shapka-uroka/shapka.js: «// spisokKursov: список курсов плана, выбран — fajl»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9169

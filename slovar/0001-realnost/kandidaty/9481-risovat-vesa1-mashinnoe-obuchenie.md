@@ -9,10 +9,10 @@ id: 9481-risovat-vesa1-mashinnoe-obuchenie
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@9460d5e 10-klass/iiib-11-mashinnoe-obuchenie/prilozhenie.js: «// risovatVesa1: веса и порог экрана 1 из состояния»
+источник: [А] teacher-workpad@9460d5e 10-klass/iiib-11-mashinnoe-obuchenie/prilozhenie.js: «// risovatVesa1: веса и порог экрана 1 из состояния»
 лицензия: неизвестно
 статус: черновик | 2026-11-23 | Claude
-версия: 2026-11-23 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9480

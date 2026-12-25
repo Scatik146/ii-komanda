@@ -9,10 +9,10 @@ id: 10229-nachat-soedinyaem-liniej
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@3242ef1 1-klass/iiib-12-soedinyaem-liniej/mosty.js: «// nachat: построить уровень мостов (экран mosty1 или mosty2)»
+источник: [А] teacher-workpad@3242ef1 1-klass/iiib-12-soedinyaem-liniej/mosty.js: «// nachat: построить уровень мостов (экран mosty1 или mosty2)»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10223, 10225, 10226, 10228

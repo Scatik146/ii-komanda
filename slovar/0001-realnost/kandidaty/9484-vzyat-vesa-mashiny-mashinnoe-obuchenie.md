@@ -9,10 +9,10 @@ id: 9484-vzyat-vesa-mashiny-mashinnoe-obuchenie
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@9460d5e 10-klass/iiib-11-mashinnoe-obuchenie/prilozhenie.js: «// vzyatVesaMashiny: веса, которые машина нашла на экране 2 (подсказка)»
+источник: [А] teacher-workpad@9460d5e 10-klass/iiib-11-mashinnoe-obuchenie/prilozhenie.js: «// vzyatVesaMashiny: веса, которые машина нашла на экране 2 (подсказка)»
 лицензия: неизвестно
 статус: черновик | 2026-11-23 | Claude
-версия: 2026-11-23 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9481

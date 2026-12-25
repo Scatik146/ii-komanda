@@ -9,10 +9,10 @@ id: 11501-postavit-sloj-vidy-vredonosnyh
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@efc440c 6-klass/iiib-15-vidy-vredonosnyh/slajdy.js: «// postavitSloj: выбранный слой — верный встаёт в щит, ложный объясняет ошибку»
+источник: [А] teacher-workpad@efc440c 6-klass/iiib-15-vidy-vredonosnyh/slajdy.js: «// postavitSloj: выбранный слой — верный встаёт в щит, ложный объясняет ошибку»
 лицензия: неизвестно
 статус: черновик | 2026-12-10 | Claude
-версия: 2026-12-10 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9522, 11499, 11503

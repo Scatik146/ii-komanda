@@ -9,10 +9,10 @@ id: 9464-nomer-abzaca-mashinnoe-obuchenie
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@a6ea32d 10-klass/iiib-11-mashinnoe-obuchenie/kanva.js: «// nomerAbzaca: номер абзаца листа 1, где стоит выдумка»
+источник: [А] teacher-workpad@a6ea32d 10-klass/iiib-11-mashinnoe-obuchenie/kanva.js: «// nomerAbzaca: номер абзаца листа 1, где стоит выдумка»
 лицензия: неизвестно
 статус: удалено из кода | 2026-11-29 | Claude
-версия: 2026-11-23 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: нет

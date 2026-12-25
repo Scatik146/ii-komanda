@@ -9,10 +9,10 @@ id: 9483-proverit-rekord-mashinnoe-obuchenie
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@9460d5e 10-klass/iiib-11-mashinnoe-obuchenie/prilozhenie.js: «// proveritRekord: веса ученика на всех 7 буквах — счёт и лучший результат»
+источник: [А] teacher-workpad@9460d5e 10-klass/iiib-11-mashinnoe-obuchenie/prilozhenie.js: «// proveritRekord: веса ученика на всех 7 буквах — счёт и лучший результат»
 лицензия: неизвестно
 статус: черновик | 2026-11-23 | Claude
-версия: 2026-11-23 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9471, 9474, 9480, 9482

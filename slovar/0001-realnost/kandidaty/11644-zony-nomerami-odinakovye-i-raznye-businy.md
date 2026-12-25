@@ -9,10 +9,10 @@ id: 11644-zony-nomerami-odinakovye-i-raznye-businy
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@319bb63 1-klass/iiib-14-odinakovye-i-raznye-businy/businy.js: «// zonyNomerami: «в пересечении: № 1, 5; в левом круге: № 3» — по верным зонам; imena — как назвать зоны»
+источник: [А] teacher-workpad@319bb63 1-klass/iiib-14-odinakovye-i-raznye-businy/businy.js: «// zonyNomerami: «в пересечении: № 1, 5; в левом круге: № 3» — по верным зонам; imena — как назвать зоны»
 лицензия: неизвестно
 статус: черновик | 2026-12-13 | Claude
-версия: 2026-12-13 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11624, 11639, 11645

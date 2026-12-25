@@ -9,10 +9,10 @@ id: 10131-znacheniya-iz-plana-shapka-uroka
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d instrumenty/shapka-uroka/shapka.js: «// znacheniyaIzPlana: поля урока очищены, затем заполнены из урока плана номер i»
+источник: [А] teacher-workpad@1b23b2d instrumenty/shapka-uroka/shapka.js: «// znacheniyaIzPlana: поля урока очищены, затем заполнены из урока плана номер i»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10119, 10125, 10127, 10128, 10129, 10130

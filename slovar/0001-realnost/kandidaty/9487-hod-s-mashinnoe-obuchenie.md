@@ -9,10 +9,10 @@ id: 9487-hod-s-mashinnoe-obuchenie
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@a6ea32d 10-klass/iiib-11-mashinnoe-obuchenie/prilozhenie.js: «// hodS: ученик вводит сумму S»
+источник: [А] teacher-workpad@a6ea32d 10-klass/iiib-11-mashinnoe-obuchenie/prilozhenie.js: «// hodS: ученик вводит сумму S»
 лицензия: неизвестно
 статус: заменено 10155 | 2026-11-29 | Claude
-версия: 2026-11-23 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9493

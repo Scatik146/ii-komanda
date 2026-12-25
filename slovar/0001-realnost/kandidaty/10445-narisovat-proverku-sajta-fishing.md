@@ -9,10 +9,10 @@ id: 10445-narisovat-proverku-sajta-fishing
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@684f1ae 6-klass/iiib-13-fishing/igra.js: «// narisovatProverkuSajta: замок ключа 2 или разбор адреса; итог выбора»
+источник: [А] teacher-workpad@684f1ae 6-klass/iiib-13-fishing/igra.js: «// narisovatProverkuSajta: замок ключа 2 или разбор адреса; итог выбора»
 лицензия: неизвестно
 статус: черновик | 2026-12-02 | Claude
-версия: 2026-12-02 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9169, 9170, 10394, 10422, 10431, 10436, 10444

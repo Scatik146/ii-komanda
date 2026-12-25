@@ -9,10 +9,10 @@ id: 10018-bil-neverna-restavraciya
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d 8-klass/iiib-09-restavraciya/prilozhenie.js: «// bilNeverna: клетка билинейной посчитана неверно»
+источник: [А] teacher-workpad@1b23b2d 8-klass/iiib-09-restavraciya/prilozhenie.js: «// bilNeverna: клетка билинейной посчитана неверно»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10001, 10012

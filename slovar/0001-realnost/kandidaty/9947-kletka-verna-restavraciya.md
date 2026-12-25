@@ -9,10 +9,10 @@ id: 9947-kletka-verna-restavraciya
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d 8-klass/iiib-09-restavraciya/index.html: «// kletkaVerna: в клетке (i, j) испытания стоит верное число»
+источник: [А] teacher-workpad@1b23b2d 8-klass/iiib-09-restavraciya/index.html: «// kletkaVerna: в клетке (i, j) испытания стоит верное число»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: нет

@@ -9,10 +9,10 @@ id: 11060-shchelchok-dereva-grafy-seti
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@438cf00 lib/grafy-seti/derevo-vyrazheniya.js: «// shchelchokDereva: щелчок по токену записи ('t') или узлу дерева ('p') — тренажёру или инструменту»
+источник: [А] teacher-workpad@438cf00 lib/grafy-seti/derevo-vyrazheniya.js: «// shchelchokDereva: щелчок по токену записи ('t') или узлу дерева ('p') — тренажёру или инструменту»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11071

@@ -9,10 +9,10 @@ id: 10595-narisovat-nebo-zadachi-ml
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@e7c7e22 7-klass/iiib-12-zadachi-ml/karta.js: «// narisovatNebo: карта неба со всеми отметками ночи»
+источник: [А] teacher-workpad@e7c7e22 7-klass/iiib-12-zadachi-ml/karta.js: «// narisovatNebo: карта неба со всеми отметками ночи»
 лицензия: неизвестно
 статус: черновик | 2026-12-02 | Claude
-версия: 2026-12-02 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10511, 10593, 10594

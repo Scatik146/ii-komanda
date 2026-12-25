@@ -9,10 +9,10 @@ id: 11477-postroit-konspekt-vidy-vredonosnyh
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@efc440c 6-klass/iiib-15-vidy-vredonosnyh/konspekt.js: «// postroitKonspekt: все ключи, слова истории, печать»
+источник: [А] teacher-workpad@efc440c 6-klass/iiib-15-vidy-vredonosnyh/konspekt.js: «// postroitKonspekt: все ключи, слова истории, печать»
 лицензия: неизвестно
 статус: черновик | 2026-12-10 | Claude
-версия: 2026-12-10 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11472, 11473, 11474, 11475, 11476

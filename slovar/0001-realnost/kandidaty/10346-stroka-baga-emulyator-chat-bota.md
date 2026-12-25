@@ -9,10 +9,10 @@ id: 10346-stroka-baga-emulyator-chat-bota
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@8b5e665 9-klass/iiib-11-emulyator-chat-bota/konspekt.js: «// strokaBaga: ветка, блок с багом, фраза и ответ, верный блок и ответ»
+источник: [А] teacher-workpad@8b5e665 9-klass/iiib-11-emulyator-chat-bota/konspekt.js: «// strokaBaga: ветка, блок с багом, фраза и ответ, верный блок и ответ»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10340, 10344, 10345

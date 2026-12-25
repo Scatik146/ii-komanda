@@ -9,10 +9,10 @@ id: 10679-knopki-prog-vsosh-trenirovka
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@44cf443 7-klass/prog-vsosh-trenirovka/prilozhenie.js: «// knopki: обработчики кнопок и полей»
+источник: [А] teacher-workpad@44cf443 7-klass/prog-vsosh-trenirovka/prilozhenie.js: «// knopki: обработчики кнопок и полей»
 лицензия: неизвестно
 статус: черновик | 2026-12-04 | Claude
-версия: 2026-12-04 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9169, 9523, 10664, 10666, 10668, 10671, 10675, 10676, 10677, 10678

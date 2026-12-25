@@ -9,10 +9,10 @@ id: 10064-blok-studii-restavraciya
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d 8-klass/iiib-09-restavraciya/prilozhenie.js: «// blokStudii: вход в «Студию» и своя картинка рядом»
+источник: [А] teacher-workpad@1b23b2d 8-klass/iiib-09-restavraciya/prilozhenie.js: «// blokStudii: вход в «Студию» и своя картинка рядом»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9170, 10004

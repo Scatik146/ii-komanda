@@ -9,10 +9,10 @@ id: 11669-dobavit-otvet-odinakovye-i-raznye-businy
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@319bb63 1-klass/iiib-14-odinakovye-i-raznye-businy/konspekt.js: «// dobavitOtvet: ответ строки-счёта или особой строки, если его ещё нет в списке; простой текст не берём»
+источник: [А] teacher-workpad@319bb63 1-klass/iiib-14-odinakovye-i-raznye-businy/konspekt.js: «// dobavitOtvet: ответ строки-счёта или особой строки, если его ещё нет в списке; простой текст не берём»
 лицензия: неизвестно
 статус: черновик | 2026-12-13 | Claude
-версия: 2026-12-13 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11640

@@ -9,10 +9,10 @@ id: 11327-zapustit-shifry-koshka-myshka
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@49b4387 8-klass/iiib-11-shifry-koshka-myshka/doska.js: «// zapustit: построить карту, кнопки, часы»
+источник: [А] teacher-workpad@49b4387 8-klass/iiib-11-shifry-koshka-myshka/doska.js: «// zapustit: построить карту, кнопки, часы»
 лицензия: неизвестно
 статус: черновик | 2026-12-08 | Claude
-версия: 2026-12-08 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9169, 11308, 11310, 11323, 11324, 11325, 11326

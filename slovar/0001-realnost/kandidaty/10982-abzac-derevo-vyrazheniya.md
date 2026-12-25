@@ -9,10 +9,10 @@ id: 10982-abzac-derevo-vyrazheniya
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@438cf00 9-klass/inf-13-derevo-vyrazheniya/urok.js: «// abzac: абзац текста в элемент»
+источник: [А] teacher-workpad@438cf00 9-klass/inf-13-derevo-vyrazheniya/urok.js: «// abzac: абзац текста в элемент»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9170

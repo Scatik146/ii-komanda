@@ -9,10 +9,10 @@ id: 11138-nastrojki-menu-businy
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@7d1b980 1-klass/iiib-13-businy/igra.js: «// nastrojkiMenu: меню Ctrl+Alt+M — экраны урока и «Новая смена»»
+источник: [А] teacher-workpad@7d1b980 1-klass/iiib-13-businy/igra.js: «// nastrojkiMenu: меню Ctrl+Alt+M — экраны урока и «Новая смена»»
 лицензия: неизвестно
 статус: черновик | 2026-12-06 | Claude
-версия: 2026-12-06 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11129, 11135, 11137

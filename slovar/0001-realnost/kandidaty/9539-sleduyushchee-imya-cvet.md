@@ -9,10 +9,10 @@ id: 9539-sleduyushchee-imya-cvet
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d 1-klass/iiib-11-cvet/trenazher.js: «// sleduyushcheeImya: перейти к следующему имени»
+источник: [А] teacher-workpad@1b23b2d 1-klass/iiib-11-cvet/trenazher.js: «// sleduyushcheeImya: перейти к следующему имени»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9171, 9540

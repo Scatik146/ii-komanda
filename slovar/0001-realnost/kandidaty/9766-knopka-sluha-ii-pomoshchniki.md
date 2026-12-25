@@ -9,10 +9,10 @@ id: 9766-knopka-sluha-ii-pomoshchniki
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d 5-klass/iiib-08-ii-pomoshchniki/index.html: «// knopkaSluha: блок слуха; верный следующий — засчитать, иначе — подсказка»
+источник: [А] teacher-workpad@1b23b2d 5-klass/iiib-08-ii-pomoshchniki/index.html: «// knopkaSluha: блок слуха; верный следующий — засчитать, иначе — подсказка»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9522, 9767

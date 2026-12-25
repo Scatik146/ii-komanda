@@ -9,10 +9,10 @@ id: 11878-pereklyuchit-cvet-i-razmer-shrifta
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@96864da 2-klass/iiib-14-cvet-i-razmer-shrifta/redaktor.js: «// pereklyuchit: Ж, К, Ч — все уже с признаком → снять, иначе поставить (как в Writer)»
+источник: [А] teacher-workpad@96864da 2-klass/iiib-14-cvet-i-razmer-shrifta/redaktor.js: «// pereklyuchit: Ж, К, Ч — все уже с признаком → снять, иначе поставить (как в Writer)»
 лицензия: неизвестно
 статус: черновик | 2026-12-13 | Claude
-версия: 2026-12-13 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11875, 11877

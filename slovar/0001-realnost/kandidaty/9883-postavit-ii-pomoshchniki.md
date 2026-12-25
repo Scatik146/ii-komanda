@@ -9,10 +9,10 @@ id: 9883-postavit-ii-pomoshchniki
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d 5-klass/iiib-08-ii-pomoshchniki/shema.js: «// postavit: узел в точку (x — центр, y — верх)»
+источник: [А] teacher-workpad@1b23b2d 5-klass/iiib-08-ii-pomoshchniki/shema.js: «// postavit: узел в точку (x — центр, y — верх)»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9446

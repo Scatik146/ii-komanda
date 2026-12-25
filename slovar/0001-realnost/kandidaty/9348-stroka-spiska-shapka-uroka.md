@@ -9,10 +9,10 @@ id: 9348-stroka-spiska-shapka-uroka
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@0e9817e instrumenty/shapka-uroka/shapka.js: «// strokaSpiska: одна строка нумерованного списка с кнопкой «убрать»»
+источник: [А] teacher-workpad@0e9817e instrumenty/shapka-uroka/shapka.js: «// strokaSpiska: одна строка нумерованного списка с кнопкой «убрать»»
 лицензия: неизвестно
 статус: черновик | 2026-11-23 | Claude
-версия: 2026-11-23 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9170

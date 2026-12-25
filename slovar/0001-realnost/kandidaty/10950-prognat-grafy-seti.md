@@ -9,10 +9,10 @@ id: 10950-prognat-grafy-seti
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@195cdd2b1eab5d6eb329aeab9b68fbff9db6c23d lib/grafy-seti/grafy-seti.js: «// prognat: весь счёт; zapis(d, текст) — после каждого шага»
+источник: [А] teacher-workpad@195cdd2b1eab5d6eb329aeab9b68fbff9db6c23d lib/grafy-seti/grafy-seti.js: «// prognat: весь счёт; zapis(d, текст) — после каждого шага»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10928, 10934, 10935, 10940, 10946, 10949

@@ -9,10 +9,10 @@ id: 10958-vvesti-vkletku-grafy-seti
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@195cdd2b1eab5d6eb329aeab9b68fbff9db6c23d lib/grafy-seti/grafy-seti.js: «// vvestiVKletku: поле ввода прямо в клетке; Enter — записать, Esc — отмена»
+источник: [А] teacher-workpad@195cdd2b1eab5d6eb329aeab9b68fbff9db6c23d lib/grafy-seti/grafy-seti.js: «// vvestiVKletku: поле ввода прямо в клетке; Enter — записать, Esc — отмена»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10880, 10957

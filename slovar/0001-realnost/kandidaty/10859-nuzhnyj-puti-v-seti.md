@@ -9,10 +9,10 @@ id: 10859-nuzhnyj-puti-v-seti
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@d6edf25 9-klass/inf-10-puti-v-seti/urok.js: «// nuzhnyj: верный ответ из dannye.js (из json черновика)»
+источник: [А] teacher-workpad@d6edf25 9-klass/inf-10-puti-v-seti/urok.js: «// nuzhnyj: верный ответ из dannye.js (из json черновика)»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: нет

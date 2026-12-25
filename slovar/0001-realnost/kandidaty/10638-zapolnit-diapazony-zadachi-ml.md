@@ -9,10 +9,10 @@ id: 10638-zapolnit-diapazony-zadachi-ml
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@e7c7e22 7-klass/iiib-12-zadachi-ml/razdatka.js: «// zapolnitDiapazony: таблица диапазонов, которую выучит модель»
+источник: [А] teacher-workpad@e7c7e22 7-klass/iiib-12-zadachi-ml/razdatka.js: «// zapolnitDiapazony: таблица диапазонов, которую выучит модель»
 лицензия: неизвестно
 статус: черновик | 2026-12-02 | Claude
-версия: 2026-12-02 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10542, 10597

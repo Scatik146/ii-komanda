@@ -9,10 +9,10 @@ id: 9131-voice-toggle
 изменяет: нет
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@6b7c339 5-klass/ekho-uzel/index.html: «$('sndBtn').textContent = !hasVoice() ? 'Голос: текстом' : (S.voiceOn ? '🔊 Светляк' : '🔈 Светляк');»
+источник: [А] teacher-workpad@6b7c339 5-klass/ekho-uzel/index.html: «$('sndBtn').textContent = !hasVoice() ? 'Голос: текстом' : (S.voiceOn ? '🔊 Светляк' : '🔈 Светляк');»
 лицензия: неизвестно
 статус: черновик | 2026-11-17 | Марьям
-версия: 2026-11-17 | Марьям
+версия: 2026-12-26 | Марьям
 автор: учитель
 критичный: -1
 состав: нет

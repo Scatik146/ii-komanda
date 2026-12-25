@@ -9,10 +9,10 @@ id: 10856-poschitat-grafy-seti
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@9b91f49 lib/grafy-seti/grafy-seti.js: «// poschitat: значение строки калькулятора»
+источник: [А] teacher-workpad@9b91f49 lib/grafy-seti/grafy-seti.js: «// poschitat: значение строки калькулятора»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10854

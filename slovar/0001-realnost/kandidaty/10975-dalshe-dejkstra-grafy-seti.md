@@ -9,10 +9,10 @@ id: 10975-dalshe-dejkstra-grafy-seti
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@195cdd2b1eab5d6eb329aeab9b68fbff9db6c23d lib/grafy-seti/grafy-seti.js: «// dalsheDejkstra: после обводки — через X новая строка от X, затем следующая строка счёта»
+источник: [А] teacher-workpad@195cdd2b1eab5d6eb329aeab9b68fbff9db6c23d lib/grafy-seti/grafy-seti.js: «// dalsheDejkstra: после обводки — через X новая строка от X, затем следующая строка счёта»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10929, 10941, 10945, 10963, 10965, 10966

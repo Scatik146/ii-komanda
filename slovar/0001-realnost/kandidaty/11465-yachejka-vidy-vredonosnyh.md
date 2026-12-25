@@ -9,10 +9,10 @@ id: 11465-yachejka-vidy-vredonosnyh
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@efc440c 6-klass/iiib-15-vidy-vredonosnyh/dosye.js: «// yachejka: ячейка с текстом и классом в строку таблицы»
+источник: [А] teacher-workpad@efc440c 6-klass/iiib-15-vidy-vredonosnyh/dosye.js: «// yachejka: ячейка с текстом и классом в строку таблицы»
 лицензия: неизвестно
 статус: черновик | 2026-12-10 | Claude
-версия: 2026-12-10 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: нет

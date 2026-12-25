@@ -9,10 +9,10 @@ id: 11226-sostoyanie-stroki-rabota-s-oshibkami
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@b2339c1 2-klass/iiib-13-rabota-s-oshibkami/recept.js: «// sostoyanieStroki: 'verno' — всё верно, 'mesto' — слова верны, место нет, 'net' — есть ошибка»
+источник: [А] teacher-workpad@b2339c1 2-klass/iiib-13-rabota-s-oshibkami/recept.js: «// sostoyanieStroki: 'verno' — всё верно, 'mesto' — слова верны, место нет, 'net' — есть ошибка»
 лицензия: неизвестно
 статус: черновик | 2026-12-06 | Claude
-версия: 2026-12-06 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11224, 11225

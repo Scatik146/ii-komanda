@@ -9,10 +9,10 @@ id: 11957-dopechatat-osint-podarok
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@c68664e 7-klass/iiib-14-osint-podarok/terminal.js: «// dopechatat: текст целиком, пауза перед вводом, потом posle»
+источник: [А] teacher-workpad@c68664e 7-klass/iiib-14-osint-podarok/terminal.js: «// dopechatat: текст целиком, пауза перед вводом, потом posle»
 лицензия: неизвестно
 статус: черновик | 2026-12-17 | Claude
-версия: 2026-12-17 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11956

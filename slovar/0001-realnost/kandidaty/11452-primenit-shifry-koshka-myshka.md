@@ -9,10 +9,10 @@ id: 11452-primenit-shifry-koshka-myshka
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@49b4387 8-klass/iiib-11-shifry-koshka-myshka/shifry.js: «// primenit: один инструмент к тексту (slovar — для Хаффмана)»
+источник: [А] teacher-workpad@49b4387 8-klass/iiib-11-shifry-koshka-myshka/shifry.js: «// primenit: один инструмент к тексту (slovar — для Хаффмана)»
 лицензия: неизвестно
 статус: черновик | 2026-12-08 | Claude
-версия: 2026-12-08 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11414, 11416, 11420, 11439, 11446

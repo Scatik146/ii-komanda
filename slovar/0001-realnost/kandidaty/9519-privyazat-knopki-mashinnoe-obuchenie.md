@@ -9,10 +9,10 @@ id: 9519-privyazat-knopki-mashinnoe-obuchenie
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@9460d5e 10-klass/iiib-11-mashinnoe-obuchenie/prilozhenie.js: «// privyazatKnopki: кнопки и поля всех экранов»
+источник: [А] teacher-workpad@9460d5e 10-klass/iiib-11-mashinnoe-obuchenie/prilozhenie.js: «// privyazatKnopki: кнопки и поля всех экранов»
 лицензия: неизвестно
 статус: черновик | 2026-11-23 | Claude
-версия: 2026-11-23 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9480, 9483, 9484, 9500, 9504, 9510, 9512, 9516, 9518, 9520

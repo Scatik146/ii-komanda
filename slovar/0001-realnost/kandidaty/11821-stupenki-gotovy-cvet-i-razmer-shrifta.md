@@ -9,10 +9,10 @@ id: 11821-stupenki-gotovy-cvet-i-razmer-shrifta
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@96864da 2-klass/iiib-14-cvet-i-razmer-shrifta/moroz.js: «// stupenkiGotovy: четыре слова — размеры 14, 20, 28, 40 по порядку»
+источник: [А] teacher-workpad@96864da 2-klass/iiib-14-cvet-i-razmer-shrifta/moroz.js: «// stupenkiGotovy: четыре слова — размеры 14, 20, 28, 40 по порядку»
 лицензия: неизвестно
 статус: черновик | 2026-12-13 | Claude
-версия: 2026-12-13 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11819, 11820

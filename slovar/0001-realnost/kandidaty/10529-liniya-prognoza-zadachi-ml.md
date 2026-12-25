@@ -9,10 +9,10 @@ id: 10529-liniya-prognoza-zadachi-ml
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@e7c7e22 7-klass/iiib-12-zadachi-ml/igra.js: «// liniyaPrognoza: прямая модели от 1-го до 4-го пролёта»
+источник: [А] teacher-workpad@e7c7e22 7-klass/iiib-12-zadachi-ml/igra.js: «// liniyaPrognoza: прямая модели от 1-го до 4-го пролёта»
 лицензия: неизвестно
 статус: черновик | 2026-12-02 | Claude
-версия: 2026-12-02 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10527

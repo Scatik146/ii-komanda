@@ -9,10 +9,10 @@ id: 11932-vybor-cifrovoj-etiket
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@ded40ee 5-klass/iiib-14-cifrovoj-etiket/list.js: «// vybor: варианты, которые ученик обводит»
+источник: [А] teacher-workpad@ded40ee 5-klass/iiib-14-cifrovoj-etiket/list.js: «// vybor: варианты, которые ученик обводит»
 лицензия: неизвестно
 статус: черновик | 2026-12-15 | Claude
-версия: 2026-12-15 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: нет

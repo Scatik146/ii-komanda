@@ -9,10 +9,10 @@ id: 11661-podpis-kruga-odinakovye-i-raznye-businy
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@319bb63 1-klass/iiib-14-odinakovye-i-raznye-businy/businy.js: «// podpisKruga: над кругом — слово множества или три значка признаков, если подписи спрятаны»
+источник: [А] teacher-workpad@319bb63 1-klass/iiib-14-odinakovye-i-raznye-businy/businy.js: «// podpisKruga: над кругом — слово множества или три значка признаков, если подписи спрятаны»
 лицензия: неизвестно
 статус: черновик | 2026-12-13 | Claude
-версия: 2026-12-13 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11655, 11656, 11696

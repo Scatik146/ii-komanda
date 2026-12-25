@@ -9,10 +9,10 @@ id: 10105-galochki-vokne-shapka-uroka
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d instrumenty/shapka-uroka/shapka.js: «// galochkiVOkne: свёрнутый список — сводка, кнопка «Выбрать…» и окно»
+источник: [А] teacher-workpad@1b23b2d instrumenty/shapka-uroka/shapka.js: «// galochkiVOkne: свёрнутый список — сводка, кнопка «Выбрать…» и окно»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9170, 10102, 10103, 10104

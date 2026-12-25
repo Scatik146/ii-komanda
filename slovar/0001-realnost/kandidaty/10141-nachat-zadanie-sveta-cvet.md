@@ -9,10 +9,10 @@ id: 10141-nachat-zadanie-sveta-cvet
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d 1-klass/iiib-11-cvet/trenazher.js: «// nachatZadanieSveta: дать задание, лампы горят как были (pristavka — слова перед заданием)»
+источник: [А] teacher-workpad@1b23b2d 1-klass/iiib-11-cvet/trenazher.js: «// nachatZadanieSveta: дать задание, лампы горят как были (pristavka — слова перед заданием)»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9208, 9210, 9219, 9220, 9530

@@ -9,10 +9,10 @@ id: 9359-prochitat-formu-shapka-uroka
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@0e9817e instrumenty/shapka-uroka/shapka.js: «// prochitatFormu: все значения из формы в состояние»
+источник: [А] teacher-workpad@0e9817e instrumenty/shapka-uroka/shapka.js: «// prochitatFormu: все значения из формы в состояние»
 лицензия: неизвестно
 статус: черновик | 2026-11-23 | Claude
-версия: 2026-11-23 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9339, 9358

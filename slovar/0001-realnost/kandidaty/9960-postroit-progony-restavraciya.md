@@ -9,10 +9,10 @@ id: 9960-postroit-progony-restavraciya
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d 8-klass/iiib-09-restavraciya/index.html: «// postroitProgony: строки протокола и кнопка «Вскрыть подлинник»»
+источник: [А] teacher-workpad@1b23b2d 8-klass/iiib-09-restavraciya/index.html: «// postroitProgony: строки протокола и кнопка «Вскрыть подлинник»»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9955, 9957, 9958, 9959

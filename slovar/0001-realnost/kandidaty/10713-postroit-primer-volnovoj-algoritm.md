@@ -9,10 +9,10 @@ id: 10713-postroit-primer-volnovoj-algoritm
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@d6edf25 9-klass/inf-11-volnovoj-algoritm/urok.js: «// postroitPrimer: граф 4×4 и лабиринт 6×6 с вкладками и шаговиком «Шаг / Назад / Сначала»»»
+источник: [А] teacher-workpad@d6edf25 9-klass/inf-11-volnovoj-algoritm/urok.js: «// postroitPrimer: граф 4×4 и лабиринт 6×6 с вкладками и шаговиком «Шаг / Назад / Сначала»»»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9169

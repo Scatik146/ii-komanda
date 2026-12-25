@@ -9,10 +9,10 @@ id: 10367-postavit-variant-emulyator-chat-bota
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@8b5e665 9-klass/iiib-11-emulyator-chat-bota/remont.js: «// postavitVariant: блок встаёт в ветку схемы; неверный — минус очко скрытого счётчика»
+источник: [А] teacher-workpad@8b5e665 9-klass/iiib-11-emulyator-chat-bota/remont.js: «// postavitVariant: блок встаёт в ветку схемы; неверный — минус очко скрытого счётчика»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10310, 10352, 10354, 10355, 10366, 10377

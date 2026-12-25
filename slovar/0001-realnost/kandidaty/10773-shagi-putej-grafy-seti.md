@@ -9,10 +9,10 @@ id: 10773-shagi-putej-grafy-seti
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@9b91f49 lib/grafy-seti/grafy-seti.js: «// shagiPutej: [{tekst, sost}] — весь алгоритм по шагам; первый — чистая сеть»
+источник: [А] teacher-workpad@9b91f49 lib/grafy-seti/grafy-seti.js: «// shagiPutej: [{tekst, sost}] — весь алгоритм по шагам; первый — чистая сеть»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10764, 10770, 10772

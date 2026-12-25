@@ -9,10 +9,10 @@ id: 10826-shirina-volny-grafy-seti
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@9b91f49 lib/grafy-seti/grafy-seti.js: «// shirinaVolny: сторона рисунка без полей подписей»
+источник: [А] teacher-workpad@9b91f49 lib/grafy-seti/grafy-seti.js: «// shirinaVolny: сторона рисунка без полей подписей»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: нет

@@ -9,10 +9,10 @@ id: 9524-id-ekranov-slova
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d lib/slova/slova.js: «// idEkranov: id экранов из списка экранов урока [{id, nazvanie}]»
+источник: [А] teacher-workpad@1b23b2d lib/slova/slova.js: «// idEkranov: id экранов из списка экранов урока [{id, nazvanie}]»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: —

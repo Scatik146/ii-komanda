@@ -9,10 +9,10 @@ id: 11874-izmenit-kusok-cvet-i-razmer-shrifta
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@96864da 2-klass/iiib-14-cvet-i-razmer-shrifta/redaktor.js: «// izmenitKusok: поменять вид знаков куска k и собрать его строку заново»
+источник: [А] teacher-workpad@96864da 2-klass/iiib-14-cvet-i-razmer-shrifta/redaktor.js: «// izmenitKusok: поменять вид знаков куска k и собрать его строку заново»
 лицензия: неизвестно
 статус: черновик | 2026-12-13 | Claude
-версия: 2026-12-13 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11857, 11859, 11861, 11873

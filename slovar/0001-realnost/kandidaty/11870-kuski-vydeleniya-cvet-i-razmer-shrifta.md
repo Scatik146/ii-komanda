@@ -9,10 +9,10 @@ id: 11870-kuski-vydeleniya-cvet-i-razmer-shrifta
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@96864da 2-klass/iiib-14-cvet-i-razmer-shrifta/redaktor.js: «// kuskiVydeleniya: по строкам — какие знаки выделены: [{l, s, e}]»
+источник: [А] teacher-workpad@96864da 2-klass/iiib-14-cvet-i-razmer-shrifta/redaktor.js: «// kuskiVydeleniya: по строкам — какие знаки выделены: [{l, s, e}]»
 лицензия: неизвестно
 статус: черновик | 2026-12-13 | Claude
-версия: 2026-12-13 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11860, 11871, 11896

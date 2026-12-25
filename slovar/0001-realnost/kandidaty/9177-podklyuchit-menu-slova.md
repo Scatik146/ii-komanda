@@ -9,10 +9,10 @@ id: 9177-podklyuchit-menu-slova
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1cc93a3 lib/slova/slova.js: «// podklyuchitMenu: скрытое меню Ctrl+Alt+M, если модуль меню загружен»
+источник: [А] teacher-workpad@1cc93a3 lib/slova/slova.js: «// podklyuchitMenu: скрытое меню Ctrl+Alt+M, если модуль меню загружен»
 лицензия: неизвестно
 статус: черновик | 2026-11-23 | Claude
-версия: 2026-11-23 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: нет

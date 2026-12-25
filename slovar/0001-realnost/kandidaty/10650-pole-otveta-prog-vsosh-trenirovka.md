@@ -9,10 +9,10 @@ id: 10650-pole-otveta-prog-vsosh-trenirovka
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@44cf443 7-klass/prog-vsosh-trenirovka/prilozhenie.js: «// poleOtveta: поле ответа на тест i; ввод сохраняется»
+источник: [А] teacher-workpad@44cf443 7-klass/prog-vsosh-trenirovka/prilozhenie.js: «// poleOtveta: поле ответа на тест i; ввод сохраняется»
 лицензия: неизвестно
 статус: черновик | 2026-12-04 | Claude
-версия: 2026-12-04 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10641

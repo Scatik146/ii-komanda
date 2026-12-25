@@ -9,10 +9,10 @@ id: 9894-kartochka-sleda-zashchita-akkauntov
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d 6-klass/iiib-13-zashchita-akkauntov/dosye.html: «// kartochkaSleda: один след из досье; ложный след — записка»
+источник: [А] teacher-workpad@1b23b2d 6-klass/iiib-13-zashchita-akkauntov/dosye.html: «// kartochkaSleda: один след из досье; ложный след — записка»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: нет

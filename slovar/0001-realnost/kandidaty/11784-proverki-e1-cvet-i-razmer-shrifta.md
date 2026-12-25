@@ -9,10 +9,10 @@ id: 11784-proverki-e1-cvet-i-razmer-shrifta
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@96864da 2-klass/iiib-14-cvet-i-razmer-shrifta/moroz.js: «// proverkiE1: экран 1 — сугробов нет, обращение крупное»
+источник: [А] teacher-workpad@96864da 2-klass/iiib-14-cvet-i-razmer-shrifta/moroz.js: «// proverkiE1: экран 1 — сугробов нет, обращение крупное»
 лицензия: неизвестно
 статус: черновик | 2026-12-13 | Claude
-версия: 2026-12-13 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11766, 11767, 11769, 11770, 11896

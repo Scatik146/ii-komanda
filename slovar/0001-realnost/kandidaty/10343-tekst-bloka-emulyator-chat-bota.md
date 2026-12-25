@@ -9,10 +9,10 @@ id: 10343-tekst-bloka-emulyator-chat-bota
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@8b5e665 9-klass/iiib-11-emulyator-chat-bota/konspekt.js: «// tekstBloka: один блок строкой (▭ действие, ▷ вывод, ◇ вопрос)»
+источник: [А] teacher-workpad@8b5e665 9-klass/iiib-11-emulyator-chat-bota/konspekt.js: «// tekstBloka: один блок строкой (▭ действие, ▷ вывод, ◇ вопрос)»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: нет

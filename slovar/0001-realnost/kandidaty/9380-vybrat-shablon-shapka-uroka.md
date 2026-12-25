@@ -9,10 +9,10 @@ id: 9380-vybrat-shablon-shapka-uroka
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@0e9817e instrumenty/shapka-uroka/shapka.js: «// vybratShablon: подставить выбранный шаблон, свои поля урока не трогать»
+источник: [А] teacher-workpad@0e9817e instrumenty/shapka-uroka/shapka.js: «// vybratShablon: подставить выбранный шаблон, свои поля урока не трогать»
 лицензия: неизвестно
 статус: черновик | 2026-11-23 | Claude
-версия: 2026-11-23 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9335, 9341, 9374, 9375

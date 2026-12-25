@@ -9,10 +9,10 @@ id: 9363-tekst-resursov-shapka-uroka
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@0e9817e instrumenty/shapka-uroka/shapka.js: «// tekstResursov: отмеченные ресурсы с адресами, каждый с новой строки»
+источник: [А] teacher-workpad@0e9817e instrumenty/shapka-uroka/shapka.js: «// tekstResursov: отмеченные ресурсы с адресами, каждый с новой строки»
 лицензия: неизвестно
 статус: заменено 10149 | 2026-11-29 | Claude
-версия: 2026-11-23 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: нет

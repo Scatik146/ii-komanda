@@ -9,10 +9,10 @@ id: 10854-vychislit-grafy-seti
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@9b91f49 lib/grafy-seti/grafy-seti.js: «// vychislit: «12+3×4» → 24; ошибка — null. Без eval.»
+источник: [А] teacher-workpad@9b91f49 lib/grafy-seti/grafy-seti.js: «// vychislit: «12+3×4» → 24; ошибка — null. Без eval.»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10850, 10851, 10852, 10853

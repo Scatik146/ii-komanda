@@ -9,10 +9,10 @@ id: 11927-knopki-cifrovoj-etiket
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@ded40ee 5-klass/iiib-14-cifrovoj-etiket/doska.js: «// knopki: кнопки, форма, клавиши»
+источник: [А] teacher-workpad@ded40ee 5-klass/iiib-14-cifrovoj-etiket/doska.js: «// knopki: кнопки, форма, клавиши»
 лицензия: неизвестно
 статус: черновик | 2026-12-15 | Claude
-версия: 2026-12-15 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11918, 11919, 11924, 11925

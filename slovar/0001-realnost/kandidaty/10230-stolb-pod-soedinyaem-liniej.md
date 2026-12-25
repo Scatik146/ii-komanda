@@ -9,10 +9,10 @@ id: 10230-stolb-pod-soedinyaem-liniej
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@3242ef1 1-klass/iiib-12-soedinyaem-liniej/mosty.js: «// stolbPod: номер столбика под t (radius — как далеко ловить); нет — -1»
+источник: [А] teacher-workpad@3242ef1 1-klass/iiib-12-soedinyaem-liniej/mosty.js: «// stolbPod: номер столбика под t (radius — как далеко ловить); нет — -1»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: нет

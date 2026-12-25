@@ -9,10 +9,10 @@ id: 10258-provod-vstal-soedinyaem-liniej
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@3242ef1 1-klass/iiib-12-soedinyaem-liniej/provoda.js: «// provodVstal: верный провод — клеммы связаны, провод своего цвета»
+источник: [А] teacher-workpad@3242ef1 1-klass/iiib-12-soedinyaem-liniej/provoda.js: «// provodVstal: верный провод — клеммы связаны, провод своего цвета»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10260

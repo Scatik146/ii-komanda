@@ -9,10 +9,10 @@ id: 11000-pokazat-ekran-derevo-vyrazheniya
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@438cf00 9-klass/inf-13-derevo-vyrazheniya/urok.js: «// pokazatEkran: открыть экран; ДРАКОН-схемы рисуются при первом показе»
+источник: [А] teacher-workpad@438cf00 9-klass/inf-13-derevo-vyrazheniya/urok.js: «// pokazatEkran: открыть экран; ДРАКОН-схемы рисуются при первом показе»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9169, 9171, 10997, 10998, 10999

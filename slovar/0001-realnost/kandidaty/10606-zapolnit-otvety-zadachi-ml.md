@@ -9,10 +9,10 @@ id: 10606-zapolnit-otvety-zadachi-ml
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@e7c7e22 7-klass/iiib-12-zadachi-ml/konspekt.js: «// zapolnitOtvety: коды, пролёты, диапазоны, центры, 32 отметки»
+источник: [А] teacher-workpad@e7c7e22 7-klass/iiib-12-zadachi-ml/konspekt.js: «// zapolnitOtvety: коды, пролёты, диапазоны, центры, 32 отметки»
 лицензия: неизвестно
 статус: черновик | 2026-12-02 | Claude
-версия: 2026-12-02 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10532, 10563, 10598, 10599, 10601, 10604

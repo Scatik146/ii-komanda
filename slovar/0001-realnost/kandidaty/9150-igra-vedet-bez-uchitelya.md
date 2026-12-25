@@ -9,10 +9,10 @@ id: 9150-igra-vedet-bez-uchitelya
 изменяет: нет
 истинность: —
 проверено: нет
-источник: [О] komanda/chernoviki/teacher-workpad/razbor-obrazcov: DA С-09 game-leads-methodology; решение учителя 17.11 (sravnenie.md § 4)
+источник: [А] komanda/chernoviki/teacher-workpad/razbor-obrazcov: DA С-09 game-leads-methodology; решение учителя 17.11 (sravnenie.md § 4)
 лицензия: неизвестно
 статус: черновик | 2026-11-17 | Марьям
-версия: 2026-11-17 | Марьям
+версия: 2026-12-26 | Марьям
 автор: учитель
 критичный: -1
 состав: 9118, 9081, 9087, 9088

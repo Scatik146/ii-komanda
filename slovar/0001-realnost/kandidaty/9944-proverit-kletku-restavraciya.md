@@ -9,10 +9,10 @@ id: 9944-proverit-kletku-restavraciya
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d 8-klass/iiib-09-restavraciya/index.html: «// proveritKletku: поле ввода → отметка верно/неверно, цвет, запись в состояние»
+источник: [А] teacher-workpad@1b23b2d 8-klass/iiib-09-restavraciya/index.html: «// proveritKletku: поле ввода → отметка верно/неверно, цвет, запись в состояние»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9943

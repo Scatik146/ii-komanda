@@ -9,10 +9,10 @@ id: 10439-vopros-masterskoj-fishing
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@684f1ae 6-klass/iiib-13-fishing/igra.js: «// voprosMasterskoj: что сделала мошенница; верно — вывод и в чат»
+источник: [А] teacher-workpad@684f1ae 6-klass/iiib-13-fishing/igra.js: «// voprosMasterskoj: что сделала мошенница; верно — вывод и в чат»
 лицензия: неизвестно
 статус: черновик | 2026-12-02 | Claude
-версия: 2026-12-02 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9170, 9171, 10420, 10436

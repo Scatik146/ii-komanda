@@ -9,10 +9,10 @@ id: 11035-razmestit-grafy-seti
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@438cf00 lib/grafy-seti/derevo-vyrazheniya.js: «// razmestit: x и y узлов; m.x — курсор слева направо, m.gl — глубина»
+источник: [А] teacher-workpad@438cf00 lib/grafy-seti/derevo-vyrazheniya.js: «// razmestit: x и y узлов; m.x — курсор слева направо, m.gl — глубина»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11034

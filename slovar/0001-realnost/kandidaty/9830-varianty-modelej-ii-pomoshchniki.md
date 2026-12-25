@@ -9,10 +9,10 @@ id: 9830-varianty-modelej-ii-pomoshchniki
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d 5-klass/iiib-08-ii-pomoshchniki/index.html: «// variantyModelej: своя модель из сборки (верно) и до двух моделей, которых этому не учили (неверно)»
+источник: [А] teacher-workpad@1b23b2d 5-klass/iiib-08-ii-pomoshchniki/index.html: «// variantyModelej: своя модель из сборки (верно) и до двух моделей, которых этому не учили (неверно)»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9744, 9831, 9833

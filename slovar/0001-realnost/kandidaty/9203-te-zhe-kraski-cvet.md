@@ -9,10 +9,10 @@ id: 9203-te-zhe-kraski-cvet
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@0e9817e 1-klass/iiib-11-cvet/trenazher.js: «// teZheKraski: на бумаге ровно нужные краски»
+источник: [А] teacher-workpad@0e9817e 1-klass/iiib-11-cvet/trenazher.js: «// teZheKraski: на бумаге ровно нужные краски»
 лицензия: неизвестно
 статус: черновик | 2026-11-23 | Claude
-версия: 2026-11-23 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9202

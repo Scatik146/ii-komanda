@@ -9,10 +9,10 @@ id: 10044-blok-zadachi-restavraciya
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d 8-klass/iiib-09-restavraciya/prilozhenie.js: «// blokZadachi: обратная задача и ★ для быстрых»
+источник: [А] teacher-workpad@1b23b2d 8-klass/iiib-09-restavraciya/prilozhenie.js: «// blokZadachi: обратная задача и ★ для быстрых»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9170, 9522, 10004, 10006, 10040, 10041, 10045

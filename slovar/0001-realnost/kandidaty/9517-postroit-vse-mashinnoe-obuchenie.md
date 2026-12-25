@@ -9,10 +9,10 @@ id: 9517-postroit-vse-mashinnoe-obuchenie
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@a6ea32d 10-klass/iiib-11-mashinnoe-obuchenie/prilozhenie.js: «// postroitVse: нарисовать все три экрана из состояния»
+источник: [А] teacher-workpad@a6ea32d 10-klass/iiib-11-mashinnoe-obuchenie/prilozhenie.js: «// postroitVse: нарисовать все три экрана из состояния»
 лицензия: неизвестно
 статус: заменено 10158 | 2026-11-29 | Claude
-версия: 2026-11-23 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9476, 9481, 9492, 9505, 9511

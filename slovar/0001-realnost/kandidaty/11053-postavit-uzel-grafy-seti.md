@@ -9,10 +9,10 @@ id: 11053-postavit-uzel-grafy-seti
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@438cf00 lib/grafy-seti/derevo-vyrazheniya.js: «// postavitUzel: в карту — узел-знак по пути p и его дети-числа»
+источник: [А] teacher-workpad@438cf00 lib/grafy-seti/derevo-vyrazheniya.js: «// postavitUzel: в карту — узел-знак по пути p и его дети-числа»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11015

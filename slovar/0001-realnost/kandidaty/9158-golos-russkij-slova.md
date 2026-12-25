@@ -9,10 +9,10 @@ id: 9158-golos-russkij-slova
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1cc93a3 lib/slova/govorun.js: «// golosRusskij: русский голос системы или null»
+источник: [А] teacher-workpad@1cc93a3 lib/slova/govorun.js: «// golosRusskij: русский голос системы или null»
 лицензия: неизвестно
 статус: черновик | 2026-11-23 | Claude
-версия: 2026-11-23 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: нет

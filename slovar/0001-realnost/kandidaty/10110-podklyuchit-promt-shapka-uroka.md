@@ -9,10 +9,10 @@ id: 10110-podklyuchit-promt-shapka-uroka
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d instrumenty/shapka-uroka/shapka.js: «// podklyuchitPromt: кнопка промта, если промт собран (promt-dannye.js)»
+источник: [А] teacher-workpad@1b23b2d instrumenty/shapka-uroka/shapka.js: «// podklyuchitPromt: кнопка промта, если промт собран (promt-dannye.js)»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10103, 10109

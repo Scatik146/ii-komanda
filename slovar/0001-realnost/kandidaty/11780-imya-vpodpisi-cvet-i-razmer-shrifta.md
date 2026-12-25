@@ -9,10 +9,10 @@ id: 11780-imya-vpodpisi-cvet-i-razmer-shrifta
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@96864da 2-klass/iiib-14-cvet-i-razmer-shrifta/moroz.js: «// imyaVPodpisi: после «Твой друг» дописано имя (не меньше 2 букв)»
+источник: [А] teacher-workpad@96864da 2-klass/iiib-14-cvet-i-razmer-shrifta/moroz.js: «// imyaVPodpisi: после «Твой друг» дописано имя (не меньше 2 букв)»
 лицензия: неизвестно
 статус: черновик | 2026-12-13 | Claude
-версия: 2026-12-13 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11762, 11781

@@ -9,10 +9,10 @@ id: 11292-zapolnit-do-rabota-s-oshibkami
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@b2339c1 2-klass/iiib-13-rabota-s-oshibkami/recept.js: «// zapolnitDo: меню Ctrl+Alt+M — письма до id считаются исправленными»
+источник: [А] teacher-workpad@b2339c1 2-klass/iiib-13-rabota-s-oshibkami/recept.js: «// zapolnitDo: меню Ctrl+Alt+M — письма до id считаются исправленными»
 лицензия: неизвестно
 статус: черновик | 2026-12-06 | Claude
-версия: 2026-12-06 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11217, 11219, 11291

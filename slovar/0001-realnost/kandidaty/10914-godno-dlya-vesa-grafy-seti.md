@@ -9,10 +9,10 @@ id: 10914-godno-dlya-vesa-grafy-seti
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@195cdd2b1eab5d6eb329aeab9b68fbff9db6c23d lib/grafy-seti/grafy-seti.js: «// godnoDlyaVesa: рамка не задевает чужих рёбер, своего наконечника, вершин и других цен»
+источник: [А] teacher-workpad@195cdd2b1eab5d6eb329aeab9b68fbff9db6c23d lib/grafy-seti/grafy-seti.js: «// godnoDlyaVesa: рамка не задевает чужих рёбер, своего наконечника, вершин и других цен»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10737, 10738

@@ -9,10 +9,10 @@ id: 11514-snyat-fokus-vidy-vredonosnyh
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@efc440c 6-klass/iiib-15-vidy-vredonosnyh/slajdy.js: «// snyatFokus: кнопка не держит фокус — пробел листает слайды, а не нажимает её снова»
+источник: [А] teacher-workpad@efc440c 6-klass/iiib-15-vidy-vredonosnyh/slajdy.js: «// snyatFokus: кнопка не держит фокус — пробел листает слайды, а не нажимает её снова»
 лицензия: неизвестно
 статус: черновик | 2026-12-10 | Claude
-версия: 2026-12-10 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: нет

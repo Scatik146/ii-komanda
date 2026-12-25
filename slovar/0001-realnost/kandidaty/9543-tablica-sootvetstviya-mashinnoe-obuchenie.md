@@ -9,10 +9,10 @@ id: 9543-tablica-sootvetstviya-mashinnoe-obuchenie
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d 10-klass/iiib-11-mashinnoe-obuchenie/kanva.js: «// tablicaSootvetstviya: ключ к таблице введения «живой → формальный»»
+источник: [А] teacher-workpad@1b23b2d 10-klass/iiib-11-mashinnoe-obuchenie/kanva.js: «// tablicaSootvetstviya: ключ к таблице введения «живой → формальный»»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9169, 9461

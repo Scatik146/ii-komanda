@@ -9,10 +9,10 @@ id: 9489-hod-vetka-mashinnoe-obuchenie
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@a6ea32d 10-klass/iiib-11-mashinnoe-obuchenie/prilozhenie.js: «// hodVetka: ученик выбирает поправку (порядок кнопок перемешан)»
+источник: [А] teacher-workpad@a6ea32d 10-klass/iiib-11-mashinnoe-obuchenie/prilozhenie.js: «// hodVetka: ученик выбирает поправку (порядок кнопок перемешан)»
 лицензия: неизвестно
 статус: заменено 10157 | 2026-11-29 | Claude
-версия: 2026-11-23 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9485, 9495, 9496

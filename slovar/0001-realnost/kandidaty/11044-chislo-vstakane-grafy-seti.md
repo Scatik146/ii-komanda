@@ -9,10 +9,10 @@ id: 11044-chislo-vstakane-grafy-seti
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@438cf00 lib/grafy-seti/derevo-vyrazheniya.js: «// chisloVStakane: число в стопке (верхнее — жёлтое)»
+источник: [А] teacher-workpad@438cf00 lib/grafy-seti/derevo-vyrazheniya.js: «// chisloVStakane: число в стопке (верхнее — жёлтое)»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: нет

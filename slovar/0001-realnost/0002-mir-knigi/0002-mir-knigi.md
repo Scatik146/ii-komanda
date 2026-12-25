@@ -9,10 +9,10 @@ id: 0002-mir-knigi
 изменяет: нет
 истинность: 0001 = -1
 проверено: нет
-источник: [Н] komi-perm-game-calendar/docs/istochniki.md; komi-perm-game-calendar/docs/ekspertiza-itog.md
+источник: [А] komi-perm-game-calendar/docs/istochniki.md; komi-perm-game-calendar/docs/ekspertiza-itog.md
 лицензия: CC BY 4.0
 статус: черновик | 2026-11-17 | Марьям
-версия: 2026-11-17 | Марьям
+версия: 2026-12-26 | Марьям
 автор: учитель
 критичный: -1
 состав: 0005

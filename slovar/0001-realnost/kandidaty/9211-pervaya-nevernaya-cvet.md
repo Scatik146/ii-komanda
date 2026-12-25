@@ -9,10 +9,10 @@ id: 9211-pervaya-nevernaya-cvet
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@0e9817e 1-klass/iiib-11-cvet/trenazher.js: «// pervayaNevernaya: первая лампа, которая горит не так, как надо»
+источник: [А] teacher-workpad@0e9817e 1-klass/iiib-11-cvet/trenazher.js: «// pervayaNevernaya: первая лампа, которая горит не так, как надо»
 лицензия: неизвестно
 статус: черновик | 2026-11-23 | Claude
-версия: 2026-11-23 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: нет

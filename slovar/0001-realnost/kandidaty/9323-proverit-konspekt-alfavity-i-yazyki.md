@@ -9,10 +9,10 @@ id: 9323-proverit-konspekt-alfavity-i-yazyki
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@0e9817e 7-klass/inf-11-alfavity-i-yazyki/vrata.js: «// proveritKonspekt: в ответе должно быть главное слово»
+источник: [А] teacher-workpad@0e9817e 7-klass/inf-11-alfavity-i-yazyki/vrata.js: «// proveritKonspekt: в ответе должно быть главное слово»
 лицензия: неизвестно
 статус: черновик | 2026-11-23 | Claude
-версия: 2026-11-23 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9284, 9286, 9297

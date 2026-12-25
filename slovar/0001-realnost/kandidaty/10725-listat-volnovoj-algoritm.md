@@ -9,10 +9,10 @@ id: 10725-listat-volnovoj-algoritm
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@9b91f49 9-klass/inf-11-volnovoj-algoritm/urok.js: «// listat: на экран вперёд (1) или назад (−1)»
+источник: [А] teacher-workpad@9b91f49 9-klass/inf-11-volnovoj-algoritm/urok.js: «// listat: на экран вперёд (1) или назад (−1)»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10723, 10724

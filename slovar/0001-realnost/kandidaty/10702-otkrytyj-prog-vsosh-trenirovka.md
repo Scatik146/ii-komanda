@@ -9,10 +9,10 @@ id: 10702-otkrytyj-prog-vsosh-trenirovka
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@44cf443 7-klass/prog-vsosh-trenirovka/razdatka.js: «// otkrytyj: тест открыт ученику»
+источник: [А] teacher-workpad@44cf443 7-klass/prog-vsosh-trenirovka/razdatka.js: «// otkrytyj: тест открыт ученику»
 лицензия: неизвестно
 статус: черновик | 2026-12-04 | Claude
-версия: 2026-12-04 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: нет

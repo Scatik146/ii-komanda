@@ -9,10 +9,10 @@ id: 11627-odinakovy-vmeshke-odinakovye-i-raznye-businy
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@319bb63 1-klass/iiib-14-odinakovye-i-raznye-businy/businy.js: «// odinakovyVMeshke: у всех бусин мешочка признак k один и тот же — его значение, иначе null»
+источник: [А] teacher-workpad@319bb63 1-klass/iiib-14-odinakovye-i-raznye-businy/businy.js: «// odinakovyVMeshke: у всех бусин мешочка признак k один и тот же — его значение, иначе null»
 лицензия: неизвестно
 статус: черновик | 2026-12-13 | Claude
-версия: 2026-12-13 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11617

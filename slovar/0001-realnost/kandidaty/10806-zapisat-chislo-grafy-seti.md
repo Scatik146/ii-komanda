@@ -9,10 +9,10 @@ id: 10806-zapisat-chislo-grafy-seti
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@9b91f49 lib/grafy-seti/grafy-seti.js: «// zapisatChislo: верное число — на сеть; сток — конец тренажёра»
+источник: [А] teacher-workpad@9b91f49 lib/grafy-seti/grafy-seti.js: «// zapisatChislo: верное число — на сеть; сток — конец тренажёра»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9165, 10799

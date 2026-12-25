@@ -9,10 +9,10 @@ id: 10876-postroit-vse-puti-v-seti
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@d6edf25 9-klass/inf-10-puti-v-seti/urok.js: «// postroitVse: все экраны урока»
+источник: [А] teacher-workpad@d6edf25 9-klass/inf-10-puti-v-seti/urok.js: «// postroitVse: все экраны урока»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9169, 10863, 10864, 10869

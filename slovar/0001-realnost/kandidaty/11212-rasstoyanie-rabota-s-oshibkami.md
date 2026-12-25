@@ -9,10 +9,10 @@ id: 11212-rasstoyanie-rabota-s-oshibkami
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@b2339c1 2-klass/iiib-13-rabota-s-oshibkami/recept.js: «// rasstoyanie: расстояние — сколько букв поменять, чтобы из a вышло b (Левенштейн)»
+источник: [А] teacher-workpad@b2339c1 2-klass/iiib-13-rabota-s-oshibkami/recept.js: «// rasstoyanie: расстояние — сколько букв поменять, чтобы из a вышло b (Левенштейн)»
 лицензия: неизвестно
 статус: черновик | 2026-12-06 | Claude
-версия: 2026-12-06 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11213, 11257

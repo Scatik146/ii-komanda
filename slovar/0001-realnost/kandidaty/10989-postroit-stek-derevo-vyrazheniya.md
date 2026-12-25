@@ -9,10 +9,10 @@ id: 10989-postroit-stek-derevo-vyrazheniya
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@438cf00 9-klass/inf-13-derevo-vyrazheniya/urok.js: «// postroitStek: рассказ о польской записи и стакан по шагам на примере»
+источник: [А] teacher-workpad@438cf00 9-klass/inf-13-derevo-vyrazheniya/urok.js: «// postroitStek: рассказ о польской записи и стакан по шагам на примере»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9169, 10983

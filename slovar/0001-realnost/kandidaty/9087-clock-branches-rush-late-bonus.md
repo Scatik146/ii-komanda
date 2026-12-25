@@ -9,10 +9,10 @@ id: 9087-clock-branches-rush-late-bonus
 изменяет: нет
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@6b7c339 5-klass/ekho-uzel/tekst.js: «clock: { rush:29, late:36, bonusUntil:35 },   /* минуты от «Принять смену» */»
+источник: [А] teacher-workpad@6b7c339 5-klass/ekho-uzel/tekst.js: «clock: { rush:29, late:36, bonusUntil:35 },   /* минуты от «Принять смену» */»
 лицензия: неизвестно
 статус: черновик | 2026-11-17 | Марьям
-версия: 2026-11-17 | Марьям
+версия: 2026-12-26 | Марьям
 автор: учитель
 критичный: -1
 состав: нет

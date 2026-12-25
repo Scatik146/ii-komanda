@@ -9,10 +9,10 @@ id: 11492-dva-slajda-vidy-vredonosnyh
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@efc440c 6-klass/iiib-15-vidy-vredonosnyh/slajdy.js: «// dvaSlajda: вводная строка, два случая и вывод по щелчку»
+источник: [А] teacher-workpad@efc440c 6-klass/iiib-15-vidy-vredonosnyh/slajdy.js: «// dvaSlajda: вводная строка, два случая и вывод по щелчку»
 лицензия: неизвестно
 статус: черновик | 2026-12-10 | Claude
-версия: 2026-12-10 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11478, 11479

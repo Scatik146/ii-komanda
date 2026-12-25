@@ -9,10 +9,10 @@ id: 12002-dokazatelstva-razny-osint-podarok
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@c68664e 7-klass/iiib-14-osint-podarok/terminal.js: «// dokazatelstvaRazny: выбраны два разных доказательства»
+источник: [А] teacher-workpad@c68664e 7-klass/iiib-14-osint-podarok/terminal.js: «// dokazatelstvaRazny: выбраны два разных доказательства»
 лицензия: неизвестно
 статус: черновик | 2026-12-17 | Claude
-версия: 2026-12-17 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: нет

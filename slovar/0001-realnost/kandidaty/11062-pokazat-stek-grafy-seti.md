@@ -9,10 +9,10 @@ id: 11062-pokazat-stek-grafy-seti
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@438cf00 lib/grafy-seti/derevo-vyrazheniya.js: «// pokazatStek: стакан и польская запись; ustanovit({i}) — показать шаг i (−1 — пустой стакан)»
+источник: [А] teacher-workpad@438cf00 lib/grafy-seti/derevo-vyrazheniya.js: «// pokazatStek: стакан и польская запись; ustanovit({i}) — показать шаг i (−1 — пустой стакан)»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9169, 11045, 11046, 11063

@@ -9,10 +9,10 @@ id: 11331-zapolnit-uzly-shifry-koshka-myshka
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@49b4387 8-klass/iiib-11-shifry-koshka-myshka/kanva.js: «// zapolnitUzly: таблица узлов»
+источник: [А] teacher-workpad@49b4387 8-klass/iiib-11-shifry-koshka-myshka/kanva.js: «// zapolnitUzly: таблица узлов»
 лицензия: неизвестно
 статус: черновик | 2026-12-08 | Claude
-версия: 2026-12-08 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9169, 11328, 11330

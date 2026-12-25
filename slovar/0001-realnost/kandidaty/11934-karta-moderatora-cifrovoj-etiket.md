@@ -9,10 +9,10 @@ id: 11934-karta-moderatora-cifrovoj-etiket
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@ded40ee 5-klass/iiib-14-cifrovoj-etiket/list.js: «// kartaModeratora: часть 1 — две реплики для ремонта»
+источник: [А] teacher-workpad@ded40ee 5-klass/iiib-14-cifrovoj-etiket/list.js: «// kartaModeratora: часть 1 — две реплики для ремонта»
 лицензия: неизвестно
 статус: черновик | 2026-12-15 | Claude
-версия: 2026-12-15 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11931, 11933

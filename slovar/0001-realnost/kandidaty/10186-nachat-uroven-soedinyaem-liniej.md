@@ -9,10 +9,10 @@ id: 10186-nachat-uroven-soedinyaem-liniej
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@3242ef1 1-klass/iiib-12-soedinyaem-liniej/igra.js: «// nachatUroven: поле чистое — экран строит свой уровень»
+источник: [А] teacher-workpad@3242ef1 1-klass/iiib-12-soedinyaem-liniej/igra.js: «// nachatUroven: поле чистое — экран строит свой уровень»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10176, 10179, 10184, 10187

@@ -9,10 +9,10 @@ id: 10240-najti-put-soedinyaem-liniej
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@3242ef1 1-klass/iiib-12-soedinyaem-liniej/mosty.js: «// najtiPut: путь узлов от старта до дома (поиск в ширину); пути нет — null»
+источник: [А] teacher-workpad@3242ef1 1-klass/iiib-12-soedinyaem-liniej/mosty.js: «// najtiPut: путь узлов от старта до дома (поиск в ширину); пути нет — null»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10239, 10241

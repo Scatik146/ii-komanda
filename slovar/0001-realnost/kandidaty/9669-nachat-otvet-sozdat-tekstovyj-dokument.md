@@ -9,10 +9,10 @@ id: 9669-nachat-otvet-sozdat-tekstovyj-dokument
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d 2-klass/iiib-11-sozdat-tekstovyj-dokument/ostrov.js: «// nachatOtvet: начать ответ — «ЛЕТИМ» новыми буквами, сразу или по букве»
+источник: [А] teacher-workpad@1b23b2d 2-klass/iiib-11-sozdat-tekstovyj-dokument/ostrov.js: «// nachatOtvet: начать ответ — «ЛЕТИМ» новыми буквами, сразу или по букве»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9169, 9609, 9614, 9616, 9625, 9628, 9658, 9670, 9671, 9673

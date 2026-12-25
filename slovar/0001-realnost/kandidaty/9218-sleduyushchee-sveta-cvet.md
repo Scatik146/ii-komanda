@@ -9,10 +9,10 @@ id: 9218-sleduyushchee-sveta-cvet
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@0e9817e 1-klass/iiib-11-cvet/trenazher.js: «// sleduyushcheeSveta: перейти к следующему заданию с лампами»
+источник: [А] teacher-workpad@0e9817e 1-klass/iiib-11-cvet/trenazher.js: «// sleduyushcheeSveta: перейти к следующему заданию с лампами»
 лицензия: неизвестно
 статус: черновик | 2026-11-23 | Claude
-версия: 2026-11-23 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9171, 9217, 9221

@@ -9,10 +9,10 @@ id: 11001-listat-derevo-vyrazheniya
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@438cf00 9-klass/inf-13-derevo-vyrazheniya/urok.js: «// listat: на экран вперёд (1) или назад (−1)»
+источник: [А] teacher-workpad@438cf00 9-klass/inf-13-derevo-vyrazheniya/urok.js: «// listat: на экран вперёд (1) или назад (−1)»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10998, 11000

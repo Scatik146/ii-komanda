@@ -9,10 +9,10 @@ id: 9378-ochistit-shapka-uroka
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@0e9817e instrumenty/shapka-uroka/shapka.js: «// ochistit: спросить и сбросить форму»
+источник: [А] teacher-workpad@0e9817e instrumenty/shapka-uroka/shapka.js: «// ochistit: спросить и сбросить форму»
 лицензия: неизвестно
 статус: черновик | 2026-11-23 | Claude
-версия: 2026-11-23 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9379

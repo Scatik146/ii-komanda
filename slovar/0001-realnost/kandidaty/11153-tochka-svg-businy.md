@@ -9,10 +9,10 @@ id: 11153-tochka-svg-businy
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@7d1b980 1-klass/iiib-13-businy/kakaya.js: «// tochkaSvg: где указатель на поле (координаты viewBox)»
+источник: [А] teacher-workpad@7d1b980 1-klass/iiib-13-businy/kakaya.js: «// tochkaSvg: где указатель на поле (координаты viewBox)»
 лицензия: неизвестно
 статус: черновик | 2026-12-06 | Claude
-версия: 2026-12-06 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: нет

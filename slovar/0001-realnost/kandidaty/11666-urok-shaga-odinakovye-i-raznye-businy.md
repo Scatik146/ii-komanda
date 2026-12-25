@@ -9,10 +9,10 @@ id: 11666-urok-shaga-odinakovye-i-raznye-businy
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@319bb63 1-klass/iiib-14-odinakovye-i-raznye-businy/businy.js: «// urokShaga: шаги 1–3 — урок 1 и лист 1, шаги 4–6 — урок 2 и лист 2»
+источник: [А] teacher-workpad@319bb63 1-klass/iiib-14-odinakovye-i-raznye-businy/businy.js: «// urokShaga: шаги 1–3 — урок 1 и лист 1, шаги 4–6 — урок 2 и лист 2»
 лицензия: неизвестно
 статус: черновик | 2026-12-13 | Claude
-версия: 2026-12-13 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: нет

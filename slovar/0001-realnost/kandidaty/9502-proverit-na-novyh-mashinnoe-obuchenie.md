@@ -9,10 +9,10 @@ id: 9502-proverit-na-novyh-mashinnoe-obuchenie
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@9460d5e 10-klass/iiib-11-mashinnoe-obuchenie/prilozhenie.js: «// proveritNaNovyh: обученный нейрон на тестовой выборке — буквах, которых он не видел»
+источник: [А] teacher-workpad@9460d5e 10-klass/iiib-11-mashinnoe-obuchenie/prilozhenie.js: «// proveritNaNovyh: обученный нейрон на тестовой выборке — буквах, которых он не видел»
 лицензия: неизвестно
 статус: черновик | 2026-11-23 | Claude
-версия: 2026-11-23 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9471, 9474, 9501

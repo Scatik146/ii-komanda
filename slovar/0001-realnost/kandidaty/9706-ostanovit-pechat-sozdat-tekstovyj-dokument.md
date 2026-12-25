@@ -9,10 +9,10 @@ id: 9706-ostanovit-pechat-sozdat-tekstovyj-dokument
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d 2-klass/iiib-11-sozdat-tekstovyj-dokument/uchitel.js: «// ostanovitPechat: остановить печать — старые таймеры больше ничего не печатают»
+источник: [А] teacher-workpad@1b23b2d 2-klass/iiib-11-sozdat-tekstovyj-dokument/uchitel.js: «// ostanovitPechat: остановить печать — старые таймеры больше ничего не печатают»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9169

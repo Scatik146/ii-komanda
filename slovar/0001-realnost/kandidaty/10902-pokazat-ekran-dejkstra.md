@@ -9,10 +9,10 @@ id: 10902-pokazat-ekran-dejkstra
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@195cdd2b1eab5d6eb329aeab9b68fbff9db6c23d 9-klass/inf-12-dejkstra/urok.js: «// pokazatEkran: открыть экран; ДРАКОН-схема рисуется при первом показе»
+источник: [А] teacher-workpad@195cdd2b1eab5d6eb329aeab9b68fbff9db6c23d 9-klass/inf-12-dejkstra/urok.js: «// pokazatEkran: открыть экран; ДРАКОН-схема рисуется при первом показе»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9169, 9171, 10900, 10901

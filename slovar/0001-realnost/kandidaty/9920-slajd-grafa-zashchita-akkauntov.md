@@ -9,10 +9,10 @@ id: 9920-slajd-grafa-zashchita-akkauntov
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d 6-klass/iiib-13-zashchita-akkauntov/slajdy.html: «// slajdGrafa: слайд одной схемы конспекта — рисунок и что за схема, из чего, зачем»
+источник: [А] teacher-workpad@1b23b2d 6-klass/iiib-13-zashchita-akkauntov/slajdy.html: «// slajdGrafa: слайд одной схемы конспекта — рисунок и что за схема, из чего, зачем»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9919

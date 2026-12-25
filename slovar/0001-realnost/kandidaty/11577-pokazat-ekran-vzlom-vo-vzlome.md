@@ -9,10 +9,10 @@ id: 11577-pokazat-ekran-vzlom-vo-vzlome
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@aa9aab7 7-klass/iiib-13-vzlom-vo-vzlome/igra.js: «// pokazatEkran: открыть экран урока и запомнить его»
+источник: [А] teacher-workpad@aa9aab7 7-klass/iiib-13-vzlom-vo-vzlome/igra.js: «// pokazatEkran: открыть экран урока и запомнить его»
 лицензия: неизвестно
 статус: черновик | 2026-12-11 | Claude
-версия: 2026-12-11 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9171, 11539, 11575, 11576

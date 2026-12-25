@@ -9,10 +9,10 @@ id: 10935-zakrepit-grafy-seti
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@195cdd2b1eab5d6eb329aeab9b68fbff9db6c23d lib/grafy-seti/grafy-seti.js: «// zakrepit: обвести число вершины v в текущей строке и v в шапке»
+источник: [А] teacher-workpad@195cdd2b1eab5d6eb329aeab9b68fbff9db6c23d lib/grafy-seti/grafy-seti.js: «// zakrepit: обвести число вершины v в текущей строке и v в шапке»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10775, 10923

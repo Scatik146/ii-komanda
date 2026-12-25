@@ -9,10 +9,10 @@ id: 9353-kartochka-polya-shapka-uroka
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@0e9817e instrumenty/shapka-uroka/shapka.js: «// kartochkaPolya: подпись и поле ввода»
+источник: [А] teacher-workpad@0e9817e instrumenty/shapka-uroka/shapka.js: «// kartochkaPolya: подпись и поле ввода»
 лицензия: неизвестно
 статус: заменено 10148 | 2026-11-29 | Claude
-версия: 2026-11-23 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9170

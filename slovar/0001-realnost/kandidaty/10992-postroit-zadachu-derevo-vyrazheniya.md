@@ -9,10 +9,10 @@ id: 10992-postroit-zadachu-derevo-vyrazheniya
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@438cf00 9-klass/inf-13-derevo-vyrazheniya/urok.js: «// postroitZadachu: экран задачи n — запись и дерево слева, ответы и калькулятор справа»
+источник: [А] teacher-workpad@438cf00 9-klass/inf-13-derevo-vyrazheniya/urok.js: «// postroitZadachu: экран задачи n — запись и дерево слева, ответы и калькулятор справа»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9169, 9170, 10990, 10991, 11005

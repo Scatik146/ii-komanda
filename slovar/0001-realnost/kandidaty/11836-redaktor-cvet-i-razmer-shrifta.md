@@ -9,10 +9,10 @@ id: 11836-redaktor-cvet-i-razmer-shrifta
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@96864da 2-klass/iiib-14-cvet-i-razmer-shrifta/moroz.js: «// redaktor: редактор на элементе id; izmenenie — после правки, dvizhenie — после сдвига выделения»
+источник: [А] teacher-workpad@96864da 2-klass/iiib-14-cvet-i-razmer-shrifta/moroz.js: «// redaktor: редактор на элементе id; izmenenie — после правки, dvizhenie — после сдвига выделения»
 лицензия: неизвестно
 статус: черновик | 2026-12-13 | Claude
-версия: 2026-12-13 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11802, 11833, 11834

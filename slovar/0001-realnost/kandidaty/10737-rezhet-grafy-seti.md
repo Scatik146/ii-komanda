@@ -9,10 +9,10 @@ id: 10737-rezhet-grafy-seti
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@9b91f49 lib/grafy-seti/grafy-seti.js: «// rezhet: отрезок задевает рамку (41 точка, как peresek() в nalozheniya.py, запас 2 px)»
+источник: [А] teacher-workpad@9b91f49 lib/grafy-seti/grafy-seti.js: «// rezhet: отрезок задевает рамку (41 точка, как peresek() в nalozheniya.py, запас 2 px)»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10736, 10775

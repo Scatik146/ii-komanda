@@ -9,10 +9,10 @@ id: 11373-vypolnit-shifry-koshka-myshka
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@49b4387 8-klass/iiib-11-shifry-koshka-myshka/prilozhenie.js: «// vypolnit: разобрать и выполнить команду»
+источник: [А] teacher-workpad@49b4387 8-klass/iiib-11-shifry-koshka-myshka/prilozhenie.js: «// vypolnit: разобрать и выполнить команду»
 лицензия: неизвестно
 статус: черновик | 2026-12-08 | Claude
-версия: 2026-12-08 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11328, 11339, 11368, 11371, 11372, 11381

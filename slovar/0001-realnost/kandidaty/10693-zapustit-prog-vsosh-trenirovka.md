@@ -9,10 +9,10 @@ id: 10693-zapustit-prog-vsosh-trenirovka
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@44cf443 7-klass/prog-vsosh-trenirovka/python-progon.js: «// zapustit: выполнить код с вводом → Promise результата»
+источник: [А] teacher-workpad@44cf443 7-klass/prog-vsosh-trenirovka/python-progon.js: «// zapustit: выполнить код с вводом → Promise результата»
 лицензия: неизвестно
 статус: черновик | 2026-12-04 | Claude
-версия: 2026-12-04 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10689, 10690, 10691, 10692

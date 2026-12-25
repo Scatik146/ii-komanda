@@ -9,10 +9,10 @@ id: 10101-varianty-galochek-shapka-uroka
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d instrumenty/shapka-uroka/shapka.js: «// variantyGalochek: варианты галочек; у приёмов — ещё свои приёмы учителя»
+источник: [А] teacher-workpad@1b23b2d instrumenty/shapka-uroka/shapka.js: «// variantyGalochek: варианты галочек; у приёмов — ещё свои приёмы учителя»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10095

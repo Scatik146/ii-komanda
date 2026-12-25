@@ -9,10 +9,10 @@ id: 10705-postroit-prog-vsosh-trenirovka
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@44cf443 7-klass/prog-vsosh-trenirovka/razdatka.js: «// postroit: условия и разборы всех задач»
+источник: [А] teacher-workpad@44cf443 7-klass/prog-vsosh-trenirovka/razdatka.js: «// postroit: условия и разборы всех задач»
 лицензия: неизвестно
 статус: черновик | 2026-12-04 | Claude
-версия: 2026-12-04 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9169, 10703, 10704

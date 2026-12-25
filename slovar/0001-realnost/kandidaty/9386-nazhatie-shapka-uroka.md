@@ -9,10 +9,10 @@ id: 9386-nazhatie-shapka-uroka
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@0e9817e instrumenty/shapka-uroka/shapka.js: «// nazhatie: кнопки внутри формы («+ механика», «×»)»
+источник: [А] teacher-workpad@0e9817e instrumenty/shapka-uroka/shapka.js: «// nazhatie: кнопки внутри формы («+ механика», «×»)»
 лицензия: неизвестно
 статус: заменено 10152 | 2026-11-29 | Claude
-версия: 2026-11-23 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9384, 9385

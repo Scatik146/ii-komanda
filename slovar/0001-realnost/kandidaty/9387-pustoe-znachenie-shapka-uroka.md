@@ -9,10 +9,10 @@ id: 9387-pustoe-znachenie-shapka-uroka
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@0e9817e instrumenty/shapka-uroka/shapka.js: «// pustoeZnachenie: поле ещё не заполнено (для меню Ctrl+Alt+M)»
+источник: [А] teacher-workpad@0e9817e instrumenty/shapka-uroka/shapka.js: «// pustoeZnachenie: поле ещё не заполнено (для меню Ctrl+Alt+M)»
 лицензия: неизвестно
 статус: черновик | 2026-11-23 | Claude
-версия: 2026-11-23 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9340

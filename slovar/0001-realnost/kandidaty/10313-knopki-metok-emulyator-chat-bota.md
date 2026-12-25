@@ -9,10 +9,10 @@ id: 10313-knopki-metok-emulyator-chat-bota
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@8b5e665 9-klass/iiib-11-emulyator-chat-bota/ekran-uchenie.js: «// knopkiMetok: выбор ярлыка для фразы i (порядок перемешан один раз)»
+источник: [А] teacher-workpad@8b5e665 9-klass/iiib-11-emulyator-chat-bota/ekran-uchenie.js: «// knopkiMetok: выбор ярлыка для фразы i (порядок перемешан один раз)»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9170, 9522, 10323

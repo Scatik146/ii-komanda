@@ -9,10 +9,10 @@ id: 10415-sleduyushchaya-fishing
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@684f1ae 6-klass/iiib-13-fishing/igra.js: «// sleduyushchaya: показать реплику r и доставить остальные»
+источник: [А] teacher-workpad@684f1ae 6-klass/iiib-13-fishing/igra.js: «// sleduyushchaya: показать реплику r и доставить остальные»
 лицензия: неизвестно
 статус: черновик | 2026-12-02 | Claude
-версия: 2026-12-02 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9171, 10411, 10414

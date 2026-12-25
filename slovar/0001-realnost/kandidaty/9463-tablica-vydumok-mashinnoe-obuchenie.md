@@ -9,10 +9,10 @@ id: 9463-tablica-vydumok-mashinnoe-obuchenie
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@a6ea32d 10-klass/iiib-11-mashinnoe-obuchenie/kanva.js: «// tablicaVydumok: ключ — где выдумка, как на самом деле, чем проверить»
+источник: [А] teacher-workpad@a6ea32d 10-klass/iiib-11-mashinnoe-obuchenie/kanva.js: «// tablicaVydumok: ключ — где выдумка, как на самом деле, чем проверить»
 лицензия: неизвестно
 статус: заменено 10154 | 2026-11-29 | Claude
-версия: 2026-11-23 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9461, 9464

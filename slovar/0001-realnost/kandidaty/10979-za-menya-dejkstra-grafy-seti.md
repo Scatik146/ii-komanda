@@ -9,10 +9,10 @@ id: 10979-za-menya-dejkstra-grafy-seti
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@195cdd2b1eab5d6eb329aeab9b68fbff9db6c23d lib/grafy-seti/grafy-seti.js: «// zaMenyaDejkstra: кнопка «Шаг» — зачеркнуть столбец, вписать клетку или обвести минимум за ученика»
+источник: [А] teacher-workpad@195cdd2b1eab5d6eb329aeab9b68fbff9db6c23d lib/grafy-seti/grafy-seti.js: «// zaMenyaDejkstra: кнопка «Шаг» — зачеркнуть столбец, вписать клетку или обвести минимум за ученика»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10939, 10942, 10968, 10973, 10976

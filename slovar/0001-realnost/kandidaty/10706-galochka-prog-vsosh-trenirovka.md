@@ -9,10 +9,10 @@ id: 10706-galochka-prog-vsosh-trenirovka
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@44cf443 7-klass/prog-vsosh-trenirovka/razdatka.js: «// galochka: флажок прячет или показывает свой раздел»
+источник: [А] teacher-workpad@44cf443 7-klass/prog-vsosh-trenirovka/razdatka.js: «// galochka: флажок прячет или показывает свой раздел»
 лицензия: неизвестно
 статус: черновик | 2026-12-04 | Claude
-версия: 2026-12-04 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9169

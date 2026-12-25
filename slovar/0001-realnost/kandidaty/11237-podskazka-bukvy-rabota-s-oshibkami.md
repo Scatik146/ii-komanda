@@ -9,10 +9,10 @@ id: 11237-podskazka-bukvy-rabota-s-oshibkami
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@b2339c1 2-klass/iiib-13-rabota-s-oshibkami/recept.js: «// podskazkaBukvy: Печкин подсказывает букву мемословом и мерцанием»
+источник: [А] teacher-workpad@b2339c1 2-klass/iiib-13-rabota-s-oshibkami/recept.js: «// podskazkaBukvy: Печкин подсказывает букву мемословом и мерцанием»
 лицензия: неизвестно
 статус: черновик | 2026-12-06 | Claude
-версия: 2026-12-06 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11214, 11229, 11235, 11236

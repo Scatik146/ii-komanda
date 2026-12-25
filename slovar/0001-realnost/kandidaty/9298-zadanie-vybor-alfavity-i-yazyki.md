@@ -9,10 +9,10 @@ id: 9298-zadanie-vybor-alfavity-i-yazyki
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@0e9817e 7-klass/inf-11-alfavity-i-yazyki/vrata.js: «// zadanieVybor: вопрос с вариантами; verno === undefined — подходит любой ответ»
+источник: [А] teacher-workpad@0e9817e 7-klass/inf-11-alfavity-i-yazyki/vrata.js: «// zadanieVybor: вопрос с вариантами; verno === undefined — подходит любой ответ»
 лицензия: неизвестно
 статус: черновик | 2026-11-23 | Claude
-версия: 2026-11-23 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9170, 9283, 9285, 9293, 9297, 9299

@@ -9,10 +9,10 @@ id: 10057-blok-gipotezy-restavraciya
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d 8-klass/iiib-09-restavraciya/prilozhenie.js: «// blokGipotezy: гипотеза бюро до проверки»
+источник: [А] teacher-workpad@1b23b2d 8-klass/iiib-09-restavraciya/prilozhenie.js: «// blokGipotezy: гипотеза бюро до проверки»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9170, 10004, 10006, 10038

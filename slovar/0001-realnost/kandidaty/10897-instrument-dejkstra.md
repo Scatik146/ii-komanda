@@ -9,10 +9,10 @@ id: 10897-instrument-dejkstra
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@195cdd2b1eab5d6eb329aeab9b68fbff9db6c23d 9-klass/inf-12-dejkstra/urok.js: «// instrument: задачи 2–4 — только инструменты, у каждого вопроса своя таблица»
+источник: [А] teacher-workpad@195cdd2b1eab5d6eb329aeab9b68fbff9db6c23d 9-klass/inf-12-dejkstra/urok.js: «// instrument: задачи 2–4 — только инструменты, у каждого вопроса своя таблица»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: нет

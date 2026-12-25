@@ -9,10 +9,10 @@ id: 10273-vperemeshku-soedinyaem-liniej
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@3242ef1 1-klass/iiib-12-soedinyaem-liniej/puchok.js: «// vperemeshku: к какой лампе идёт каждый провод — не все прямо (при n > 1)»
+источник: [А] teacher-workpad@3242ef1 1-klass/iiib-12-soedinyaem-liniej/puchok.js: «// vperemeshku: к какой лампе идёт каждый провод — не все прямо (при n > 1)»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: нет

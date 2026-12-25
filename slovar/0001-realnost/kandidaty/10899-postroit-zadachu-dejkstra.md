@@ -9,10 +9,10 @@ id: 10899-postroit-zadachu-dejkstra
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@195cdd2b1eab5d6eb329aeab9b68fbff9db6c23d 9-klass/inf-12-dejkstra/urok.js: «// postroitZadachu: экран задачи n — граф и таблица слева, ответы и калькулятор справа»
+источник: [А] teacher-workpad@195cdd2b1eab5d6eb329aeab9b68fbff9db6c23d 9-klass/inf-12-dejkstra/urok.js: «// postroitZadachu: экран задачи n — граф и таблица слева, ответы и калькулятор справа»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9169, 9170, 10891, 10895, 10896, 10897, 10898, 10907

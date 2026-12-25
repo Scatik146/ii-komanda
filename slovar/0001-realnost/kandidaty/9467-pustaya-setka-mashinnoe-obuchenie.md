@@ -9,10 +9,10 @@ id: 9467-pustaya-setka-mashinnoe-obuchenie
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@a6ea32d 10-klass/iiib-11-mashinnoe-obuchenie/list.js: «// pustayaSetka: таблица 3×3 из пустых клеток»
+источник: [А] teacher-workpad@a6ea32d 10-klass/iiib-11-mashinnoe-obuchenie/list.js: «// pustayaSetka: таблица 3×3 из пустых клеток»
 лицензия: неизвестно
 статус: удалено из кода | 2026-11-29 | Claude
-версия: 2026-11-23 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: нет

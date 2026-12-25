@@ -9,10 +9,10 @@ id: 9197-novoe-sostoyanie-cvet
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@0e9817e 1-klass/iiib-11-cvet/trenazher.js: «// novoeSostoyanie: состояние урока с нуля»
+источник: [А] teacher-workpad@0e9817e 1-klass/iiib-11-cvet/trenazher.js: «// novoeSostoyanie: состояние урока с нуля»
 лицензия: неизвестно
 статус: заменено 10135 | 2026-11-29 | Claude
-версия: 2026-11-23 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: нет

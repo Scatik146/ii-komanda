@@ -9,10 +9,10 @@ id: 11196-otmetit-tekushchuyu-businy
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@7d1b980 1-klass/iiib-13-businy/ryad.js: «// otmetitTekushchuyu: подсветить букву записи, которую набирать дальше»
+источник: [А] teacher-workpad@7d1b980 1-klass/iiib-13-businy/ryad.js: «// otmetitTekushchuyu: подсветить букву записи, которую набирать дальше»
 лицензия: неизвестно
 статус: черновик | 2026-12-06 | Claude
-версия: 2026-12-06 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11166

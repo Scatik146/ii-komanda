@@ -9,10 +9,10 @@ id: 9933-proverit-porog-restavraciya
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d 8-klass/iiib-09-restavraciya/index.html: «// proveritPorog: прошло porogSerediny минут, «Середины» не сданы — они становятся ★ (решение автора 5)»
+источник: [А] teacher-workpad@1b23b2d 8-klass/iiib-09-restavraciya/index.html: «// proveritPorog: прошло porogSerediny минут, «Середины» не сданы — они становятся ★ (решение автора 5)»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9930, 9952

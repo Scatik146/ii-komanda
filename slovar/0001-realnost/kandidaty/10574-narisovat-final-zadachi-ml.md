@@ -9,10 +9,10 @@ id: 10574-narisovat-final-zadachi-ml
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@e7c7e22 7-klass/iiib-12-zadachi-ml/igra.js: «// narisovatFinal: весь экран донесения»
+источник: [А] teacher-workpad@e7c7e22 7-klass/iiib-12-zadachi-ml/igra.js: «// narisovatFinal: весь экран донесения»
 лицензия: неизвестно
 статус: черновик | 2026-12-02 | Claude
-версия: 2026-12-02 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9169, 10517, 10570, 10572

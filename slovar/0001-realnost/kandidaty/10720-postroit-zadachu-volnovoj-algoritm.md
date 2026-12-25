@@ -9,10 +9,10 @@ id: 10720-postroit-zadachu-volnovoj-algoritm
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@d6edf25 9-klass/inf-11-volnovoj-algoritm/urok.js: «// postroitZadachu: экран задачи n — лабиринт слева, ответы и калькулятор справа»
+источник: [А] teacher-workpad@d6edf25 9-klass/inf-11-volnovoj-algoritm/urok.js: «// postroitZadachu: экран задачи n — лабиринт слева, ответы и калькулятор справа»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9169, 9170, 10718, 10719, 10729

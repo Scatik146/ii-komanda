@@ -10,11 +10,11 @@ id: 9573-vpisat-po-vysote-python-pervaya-programma
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d 10-klass/rpz-13-python-pervaya-programma/slajdy.js: «// vpisatPoVysote: схема выше maxH — уменьшить целиком (виджет ужимает только по ширине);
+источник: [А] teacher-workpad@1b23b2d 10-klass/rpz-13-python-pervaya-programma/slajdy.js: «// vpisatPoVysote: схема выше maxH — уменьшить целиком (виджет ужимает только по ширине);
 // ждёт, пока высота рамки перестанет меняться (виджет дорисовывает после шрифтов)»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9169

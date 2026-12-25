@@ -9,10 +9,10 @@ id: 10722-postroit-itog-volnovoj-algoritm
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@d6edf25 9-klass/inf-11-volnovoj-algoritm/urok.js: «// postroitItog: таблица ответов и число верных — слово модуля»
+источник: [А] teacher-workpad@d6edf25 9-klass/inf-11-volnovoj-algoritm/urok.js: «// postroitItog: таблица ответов и число верных — слово модуля»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9169

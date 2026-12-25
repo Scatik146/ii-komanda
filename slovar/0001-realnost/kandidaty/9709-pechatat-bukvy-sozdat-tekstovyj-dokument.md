@@ -9,10 +9,10 @@ id: 9709-pechatat-bukvy-sozdat-tekstovyj-dokument
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d 2-klass/iiib-11-sozdat-tekstovyj-dokument/uchitel.js: «// pechatatBukvy: печатать буквы — строка по букве со стуком»
+источник: [А] teacher-workpad@1b23b2d 2-klass/iiib-11-sozdat-tekstovyj-dokument/uchitel.js: «// pechatatBukvy: печатать буквы — строка по букве со стуком»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9702, 9703

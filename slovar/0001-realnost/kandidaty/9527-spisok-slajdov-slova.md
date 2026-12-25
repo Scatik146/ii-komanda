@@ -9,10 +9,10 @@ id: 9527-spisok-slajdov-slova
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d lib/slova/slova.js: «// spisokSlajdov: слайды [{zagolovok}] → пункты меню [{id: номер строкой, nazvanie: «N. заголовок»}]»
+источник: [А] teacher-workpad@1b23b2d lib/slova/slova.js: «// spisokSlajdov: слайды [{zagolovok}] → пункты меню [{id: номер строкой, nazvanie: «N. заголовок»}]»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: —

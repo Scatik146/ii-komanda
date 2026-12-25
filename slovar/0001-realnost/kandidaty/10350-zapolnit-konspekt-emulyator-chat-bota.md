@@ -9,10 +9,10 @@ id: 10350-zapolnit-konspekt-emulyator-chat-bota
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@8b5e665 9-klass/iiib-11-emulyator-chat-bota/konspekt.js: «// zapolnitKonspekt: все таблицы и списки конспекта»
+источник: [А] teacher-workpad@8b5e665 9-klass/iiib-11-emulyator-chat-bota/konspekt.js: «// zapolnitKonspekt: все таблицы и списки конспекта»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10340, 10342, 10346, 10347, 10348, 10349

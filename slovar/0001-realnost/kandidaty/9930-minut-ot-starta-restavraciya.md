@@ -9,10 +9,10 @@ id: 9930-minut-ot-starta-restavraciya
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d 8-klass/iiib-09-restavraciya/index.html: «// minutOtStarta: целых минут от начала испытания 1 (до старта — 0)»
+источник: [А] teacher-workpad@1b23b2d 8-klass/iiib-09-restavraciya/index.html: «// minutOtStarta: целых минут от начала испытания 1 (до старта — 0)»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: нет

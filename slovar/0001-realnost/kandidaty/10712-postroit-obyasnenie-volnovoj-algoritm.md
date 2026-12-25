@@ -9,10 +9,10 @@ id: 10712-postroit-obyasnenie-volnovoj-algoritm
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@9b91f49 9-klass/inf-11-volnovoj-algoritm/urok.js: «// postroitObyasnenie: тексты razbory.md, рисунки графа 4×4 и лабиринта 6×6»
+источник: [А] teacher-workpad@9b91f49 9-klass/inf-11-volnovoj-algoritm/urok.js: «// postroitObyasnenie: тексты razbory.md, рисунки графа 4×4 и лабиринта 6×6»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9169, 9170, 10707

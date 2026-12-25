@@ -9,10 +9,10 @@ id: 10736-tochka-na-otrezke-grafy-seti
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@9b91f49 lib/grafy-seti/grafy-seti.js: «// tochkaNaOtrezke: точка отрезка при t от 0 до 1»
+источник: [А] teacher-workpad@9b91f49 lib/grafy-seti/grafy-seti.js: «// tochkaNaOtrezke: точка отрезка при t от 0 до 1»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: нет

@@ -9,10 +9,10 @@ id: 9162-proiznesti-slova
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1cc93a3 lib/slova/govorun.js: «// proiznesti: сказать текст голосом, если голос есть; конец речи — zakonchit(nomer)»
+источник: [А] teacher-workpad@1cc93a3 lib/slova/govorun.js: «// proiznesti: сказать текст голосом, если голос есть; конец речи — zakonchit(nomer)»
 лицензия: неизвестно
 статус: черновик | 2026-11-23 | Claude
-версия: 2026-11-23 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9161

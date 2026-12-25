@@ -9,10 +9,10 @@ id: 10108-kopirovat-tekst-zapasnoj-shapka-uroka
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d instrumenty/shapka-uroka/shapka.js: «// kopirovatTekstZapasnoj: копировать текст через временное поле (file://, старые браузеры)»
+источник: [А] teacher-workpad@1b23b2d instrumenty/shapka-uroka/shapka.js: «// kopirovatTekstZapasnoj: копировать текст через временное поле (file://, старые браузеры)»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: нет

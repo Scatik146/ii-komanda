@@ -9,10 +9,10 @@ id: 10608-okruglit-zadachi-ml
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@e7c7e22 7-klass/iiib-12-zadachi-ml/model.js: «// okruglit: число до десятых»
+источник: [А] teacher-workpad@e7c7e22 7-klass/iiib-12-zadachi-ml/model.js: «// okruglit: число до десятых»
 лицензия: неизвестно
 статус: черновик | 2026-12-02 | Claude
-версия: 2026-12-02 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: нет

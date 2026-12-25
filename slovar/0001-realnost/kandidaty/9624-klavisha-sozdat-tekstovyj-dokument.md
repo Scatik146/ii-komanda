@@ -9,10 +9,10 @@ id: 9624-klavisha-sozdat-tekstovyj-dokument
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d 2-klass/iiib-11-sozdat-tekstovyj-dokument/ostrov.js: «// klavisha: клавиша — кнопка-картинка с русской буквой и древним знаком»
+источник: [А] teacher-workpad@1b23b2d 2-klass/iiib-11-sozdat-tekstovyj-dokument/ostrov.js: «// klavisha: клавиша — кнопка-картинка с русской буквой и древним знаком»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9585, 9612

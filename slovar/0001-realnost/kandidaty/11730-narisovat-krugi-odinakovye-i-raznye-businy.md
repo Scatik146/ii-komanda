@@ -9,10 +9,10 @@ id: 11730-narisovat-krugi-odinakovye-i-raznye-businy
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@319bb63 1-klass/iiib-14-odinakovye-i-raznye-businy/slajdy.js: «// narisovatKrugi: круги по GDE; щелчок — обвести (otmechat) или передвинуть; лист — без щелчков»
+источник: [А] teacher-workpad@319bb63 1-klass/iiib-14-odinakovye-i-raznye-businy/slajdy.js: «// narisovatKrugi: круги по GDE; щелчок — обвести (otmechat) или передвинуть; лист — без щелчков»
 лицензия: неизвестно
 статус: черновик | 2026-12-13 | Claude
-версия: 2026-12-13 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11662, 11703, 11729

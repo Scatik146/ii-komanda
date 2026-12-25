@@ -9,10 +9,10 @@ id: 10846-zapisat-volnu-grafy-seti
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@9b91f49 lib/grafy-seti/grafy-seti.js: «// zapisatVolnu: верное число — на рисунок и дальше»
+источник: [А] teacher-workpad@9b91f49 lib/grafy-seti/grafy-seti.js: «// zapisatVolnu: верное число — на рисунок и дальше»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10785, 10817, 10845

@@ -9,10 +9,10 @@ id: 10654-stroka-testa-prog-vsosh-trenirovka
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@44cf443 7-klass/prog-vsosh-trenirovka/prilozhenie.js: «// strokaTesta: тест задачи 1–6 — №, ввод, ответ, «в ввод», итог»
+источник: [А] teacher-workpad@44cf443 7-klass/prog-vsosh-trenirovka/prilozhenie.js: «// strokaTesta: тест задачи 1–6 — №, ввод, ответ, «в ввод», итог»
 лицензия: неизвестно
 статус: черновик | 2026-12-04 | Claude
-версия: 2026-12-04 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10649, 10650, 10651, 10652, 10653

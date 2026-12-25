@@ -9,10 +9,10 @@ id: 11061-pokazat-derevo-grafy-seti
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@438cf00 lib/grafy-seti/derevo-vyrazheniya.js: «// pokazatDerevo: запись «как на доске», дерево и строки записей; nastr.instrumenty — отметки ученика, nastr.klyuch — память»
+источник: [А] teacher-workpad@438cf00 lib/grafy-seti/derevo-vyrazheniya.js: «// pokazatDerevo: запись «как на доске», дерево и строки записей; nastr.instrumenty — отметки ученика, nastr.klyuch — память»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9169, 10765, 11047, 11059, 11060, 11064

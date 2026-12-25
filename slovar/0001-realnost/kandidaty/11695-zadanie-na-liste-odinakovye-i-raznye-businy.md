@@ -9,10 +9,10 @@ id: 11695-zadanie-na-liste-odinakovye-i-raznye-businy
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@319bb63 1-klass/iiib-14-odinakovye-i-raznye-businy/listy.js: «// zadanieNaListe: номер в кружке, задание, рисунок, окна»
+источник: [А] teacher-workpad@319bb63 1-klass/iiib-14-odinakovye-i-raznye-businy/listy.js: «// zadanieNaListe: номер в кружке, задание, рисунок, окна»
 лицензия: неизвестно
 статус: черновик | 2026-12-13 | Claude
-версия: 2026-12-13 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11665, 11667, 11684

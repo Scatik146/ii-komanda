@@ -9,10 +9,10 @@ id: 10127-data-iz-plana-shapka-uroka
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d instrumenty/shapka-uroka/shapka.js: «// dataIzPlana: «01.02» из плана → «2027-02-01» по учебному году (не дата — пусто)»
+источник: [А] teacher-workpad@1b23b2d instrumenty/shapka-uroka/shapka.js: «// dataIzPlana: «01.02» из плана → «2027-02-01» по учебному году (не дата — пусто)»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: нет

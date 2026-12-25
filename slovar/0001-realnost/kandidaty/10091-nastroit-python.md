@@ -9,10 +9,10 @@ id: 10091-nastroit-python
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d instrumenty/python/python.js: «// nastroit: Skulpt — вывод, модули, ввод, Python 3»
+источник: [А] teacher-workpad@1b23b2d instrumenty/python/python.js: «// nastroit: Skulpt — вывод, модули, ввод, Python 3»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10088, 10089, 10090

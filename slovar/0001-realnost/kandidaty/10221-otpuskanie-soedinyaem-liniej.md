@@ -9,10 +9,10 @@ id: 10221-otpuskanie-soedinyaem-liniej
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@3242ef1 1-klass/iiib-12-soedinyaem-liniej/linii.js: «// otpuskanie: кнопку отпустили — линия, если вели; тычок, если не вели»
+источник: [А] teacher-workpad@3242ef1 1-klass/iiib-12-soedinyaem-liniej/linii.js: «// otpuskanie: кнопку отпустили — линия, если вели; тычок, если не вели»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10218

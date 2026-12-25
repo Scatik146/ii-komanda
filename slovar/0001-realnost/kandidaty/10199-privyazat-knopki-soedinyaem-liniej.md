@@ -9,10 +9,10 @@ id: 10199-privyazat-knopki-soedinyaem-liniej
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@3242ef1 1-klass/iiib-12-soedinyaem-liniej/igra.js: «// privyazatKnopki: кнопки заставки, перехода и звёздочек»
+источник: [А] teacher-workpad@3242ef1 1-klass/iiib-12-soedinyaem-liniej/igra.js: «// privyazatKnopki: кнопки заставки, перехода и звёздочек»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10192, 10196, 10197, 10198

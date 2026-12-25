@@ -9,10 +9,10 @@ id: 9242-otkryt-laboratoriyu-cvet
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@0e9817e 1-klass/iiib-11-cvet/trenazher.js: «// otkrytLaboratoriyu: лаборатория света»
+источник: [А] teacher-workpad@0e9817e 1-klass/iiib-11-cvet/trenazher.js: «// otkrytLaboratoriyu: лаборатория света»
 лицензия: неизвестно
 статус: черновик | 2026-11-23 | Claude
-версия: 2026-11-23 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9169, 9206, 9221, 9241

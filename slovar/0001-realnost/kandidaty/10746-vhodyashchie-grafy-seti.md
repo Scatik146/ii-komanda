@@ -9,10 +9,10 @@ id: 10746-vhodyashchie-grafy-seti
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@9b91f49 lib/grafy-seti/grafy-seti.js: «// vhodyashchie: города, из которых стрелки входят в u»
+источник: [А] teacher-workpad@9b91f49 lib/grafy-seti/grafy-seti.js: «// vhodyashchie: города, из которых стрелки входят в u»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: нет

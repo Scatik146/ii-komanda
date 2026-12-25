@@ -9,10 +9,10 @@ id: 10111-dobavit-predmet-shapka-uroka
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d instrumenty/shapka-uroka/shapka.js: «// dobavitPredmet: спросить новый предмет, добавить в свои и выбрать»
+источник: [А] teacher-workpad@1b23b2d instrumenty/shapka-uroka/shapka.js: «// dobavitPredmet: спросить новый предмет, добавить в свои и выбрать»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9359, 9374, 9375, 10097, 10098

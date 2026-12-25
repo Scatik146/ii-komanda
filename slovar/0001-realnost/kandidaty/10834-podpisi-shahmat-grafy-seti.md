@@ -9,10 +9,10 @@ id: 10834-podpisi-shahmat-grafy-seti
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@9b91f49 lib/grafy-seti/grafy-seti.js: «// podpisiShahmat: столбцы А… сверху и ряды 1… слева (как volna.py)»
+источник: [А] teacher-workpad@9b91f49 lib/grafy-seti/grafy-seti.js: «// podpisiShahmat: столбцы А… сверху и ряды 1… слева (как volna.py)»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10832

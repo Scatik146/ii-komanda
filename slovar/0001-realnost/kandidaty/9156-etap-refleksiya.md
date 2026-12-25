@@ -9,10 +9,10 @@ id: 9156-etap-refleksiya
 изменяет: нет
 истинность: —
 проверено: нет
-источник: [О] komanda/chernoviki/teacher-workpad/razbor-obrazcov: DP этап-рефлексия (sloi.md); user-rule-slide → 9099, 9115 по решению учителя
+источник: [А] komanda/chernoviki/teacher-workpad/razbor-obrazcov: DP этап-рефлексия (sloi.md); user-rule-slide → 9099, 9115 по решению учителя
 лицензия: неизвестно
 статус: черновик | 2026-11-17 | Марьям
-версия: 2026-11-17 | Марьям
+версия: 2026-12-26 | Марьям
 автор: учитель
 критичный: -1
 состав: 9104, 9099, 9115

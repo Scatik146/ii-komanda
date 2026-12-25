@@ -9,10 +9,10 @@ id: 11951-zapolneno-osint-podarok
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@c68664e 7-klass/iiib-14-osint-podarok/terminal.js: «// zapolneno: в строке есть хотя бы 3 знака, кроме пробелов»
+источник: [А] teacher-workpad@c68664e 7-klass/iiib-14-osint-podarok/terminal.js: «// zapolneno: в строке есть хотя бы 3 знака, кроме пробелов»
 лицензия: неизвестно
 статус: черновик | 2026-12-17 | Claude
-версия: 2026-12-17 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11954

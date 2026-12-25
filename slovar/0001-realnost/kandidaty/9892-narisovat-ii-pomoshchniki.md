@@ -9,10 +9,10 @@ id: 9892-narisovat-ii-pomoshchniki
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d 5-klass/iiib-08-ii-pomoshchniki/shema.js: «// narisovat: схема в элемент el (содержимое заменяется)»
+источник: [А] teacher-workpad@1b23b2d 5-klass/iiib-08-ii-pomoshchniki/shema.js: «// narisovat: схема в элемент el (содержимое заменяется)»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9169, 9873, 9880, 9889, 9890, 9891

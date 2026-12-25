@@ -9,10 +9,10 @@ id: 11930-menu-cifrovoj-etiket
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@ded40ee 5-klass/iiib-14-cifrovoj-etiket/doska.js: «// menu: меню Ctrl+Alt+M — один экран и «начать чат заново»»
+источник: [А] teacher-workpad@ded40ee 5-klass/iiib-14-cifrovoj-etiket/doska.js: «// menu: меню Ctrl+Alt+M — один экран и «начать чат заново»»
 лицензия: неизвестно
 статус: черновик | 2026-12-15 | Claude
-версия: 2026-12-15 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11923, 11928, 11929

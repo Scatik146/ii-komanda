@@ -9,10 +9,10 @@ id: 10820-slovo-shag-grafy-seti
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@9b91f49 lib/grafy-seti/grafy-seti.js: «// slovoShag: 1 шаг, 2 шага, 8 шагов»
+источник: [А] teacher-workpad@9b91f49 lib/grafy-seti/grafy-seti.js: «// slovoShag: 1 шаг, 2 шага, 8 шагов»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: нет

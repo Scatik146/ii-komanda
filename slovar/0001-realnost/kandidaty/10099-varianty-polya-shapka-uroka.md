@@ -9,10 +9,10 @@ id: 10099-varianty-polya-shapka-uroka
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d instrumenty/shapka-uroka/shapka.js: «// variantyPolya: варианты списка; у предмета — ещё свои предметы и сохранённое значение»
+источник: [А] teacher-workpad@1b23b2d instrumenty/shapka-uroka/shapka.js: «// variantyPolya: варианты списка; у предмета — ещё свои предметы и сохранённое значение»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9340, 10097

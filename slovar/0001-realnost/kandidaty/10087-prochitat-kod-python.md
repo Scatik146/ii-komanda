@@ -9,10 +9,10 @@ id: 10087-prochitat-kod-python
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d instrumenty/python/python.js: «// prochitatKod: сохранённый код или начальный»
+источник: [А] teacher-workpad@1b23b2d instrumenty/python/python.js: «// prochitatKod: сохранённый код или начальный»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: нет

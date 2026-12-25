@@ -9,10 +9,10 @@ id: 11853-simvoly-cvet-i-razmer-shrifta
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@96864da 2-klass/iiib-14-cvet-i-razmer-shrifta/redaktor.js: «// simvoly: знаки строки с видом; узел без span.z берёт вид предыдущего знака»
+источник: [А] teacher-workpad@96864da 2-klass/iiib-14-cvet-i-razmer-shrifta/redaktor.js: «// simvoly: знаки строки с видом; узел без span.z берёт вид предыдущего знака»
 лицензия: неизвестно
 статус: черновик | 2026-12-13 | Claude
-версия: 2026-12-13 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11828, 11846, 11848, 11851, 11852, 11896

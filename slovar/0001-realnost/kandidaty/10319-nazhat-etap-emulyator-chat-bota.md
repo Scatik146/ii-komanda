@@ -9,10 +9,10 @@ id: 10319-nazhat-etap-emulyator-chat-bota
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@8b5e665 9-klass/iiib-11-emulyator-chat-bota/ekran-uchenie.js: «// nazhatEtap: карточка этапа — верная следующая встаёт в ряд»
+источник: [А] teacher-workpad@8b5e665 9-klass/iiib-11-emulyator-chat-bota/ekran-uchenie.js: «// nazhatEtap: карточка этапа — верная следующая встаёт в ряд»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10310, 10323

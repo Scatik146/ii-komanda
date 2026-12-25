@@ -9,10 +9,10 @@ id: 9333-nastrojki-menu-alfavity-i-yazyki
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@0e9817e 7-klass/inf-11-alfavity-i-yazyki/vrata.js: «// nastrojkiMenu: экраны и заполнение пропущенных для меню учителя»
+источник: [А] teacher-workpad@0e9817e 7-klass/inf-11-alfavity-i-yazyki/vrata.js: «// nastrojkiMenu: экраны и заполнение пропущенных для меню учителя»
 лицензия: неизвестно
 статус: черновик | 2026-11-23 | Claude
-версия: 2026-11-23 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9174, 9290, 9328, 9330, 9331, 9332

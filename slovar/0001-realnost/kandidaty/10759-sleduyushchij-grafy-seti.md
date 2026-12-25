@@ -9,10 +9,10 @@ id: 10759-sleduyushchij-grafy-seti
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@9b91f49 lib/grafy-seti/grafy-seti.js: «// sleduyushchij: первый по буквам город, который можно считать; нет — undefined»
+источник: [А] teacher-workpad@9b91f49 lib/grafy-seti/grafy-seti.js: «// sleduyushchij: первый по буквам город, который можно считать; нет — undefined»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10757

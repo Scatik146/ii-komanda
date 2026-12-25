@@ -9,10 +9,10 @@ id: 10864-postroit-primer-puti-v-seti
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@d6edf25 9-klass/inf-10-puti-v-seti/urok.js: «// postroitPrimer: пример set1 с вкладками и шаговиком «Шаг / Назад / Сначала»»
+источник: [А] teacher-workpad@d6edf25 9-klass/inf-10-puti-v-seti/urok.js: «// postroitPrimer: пример set1 с вкладками и шаговиком «Шаг / Назад / Сначала»»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9169, 10858, 10861

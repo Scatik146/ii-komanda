@@ -9,10 +9,10 @@ id: 9906-postroit-shpargalku-zashchita-akkauntov
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d 6-klass/iiib-13-zashchita-akkauntov/shpargalka.html: «// postroitShpargalku: ключи и сверка из общих текстов урока»
+источник: [А] teacher-workpad@1b23b2d 6-klass/iiib-13-zashchita-akkauntov/shpargalka.html: «// postroitShpargalku: ключи и сверка из общих текстов урока»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9905

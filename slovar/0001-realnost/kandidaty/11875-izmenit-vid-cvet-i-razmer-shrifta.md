@@ -9,10 +9,10 @@ id: 11875-izmenit-vid-cvet-i-razmer-shrifta
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@96864da 2-klass/iiib-14-cvet-i-razmer-shrifta/redaktor.js: «// izmenitVid: каждому выделенному знаку — izmenit(d) меняет копию его вида; выделение остаётся»
+источник: [А] teacher-workpad@96864da 2-klass/iiib-14-cvet-i-razmer-shrifta/redaktor.js: «// izmenitVid: каждому выделенному знаку — izmenit(d) меняет копию его вида; выделение остаётся»
 лицензия: неизвестно
 статус: черновик | 2026-12-13 | Claude
-версия: 2026-12-13 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11868, 11869, 11870, 11874, 11881

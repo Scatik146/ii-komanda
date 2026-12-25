@@ -9,10 +9,10 @@ id: 9391-podklyuchit-shablony-shapka-uroka
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@0e9817e instrumenty/shapka-uroka/shapka.js: «// podklyuchitShablony: список шаблонов и его кнопки»
+источник: [А] teacher-workpad@0e9817e instrumenty/shapka-uroka/shapka.js: «// podklyuchitShablony: список шаблонов и его кнопки»
 лицензия: неизвестно
 статус: черновик | 2026-11-23 | Claude
-версия: 2026-11-23 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9371, 9380, 9381, 9383

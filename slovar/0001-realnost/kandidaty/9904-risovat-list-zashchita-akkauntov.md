@@ -9,10 +9,10 @@ id: 9904-risovat-list-zashchita-akkauntov
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d 6-klass/iiib-13-zashchita-akkauntov/drakon-list.html: «// risovatList: всё на листе и кнопки печати»
+источник: [А] teacher-workpad@1b23b2d 6-klass/iiib-13-zashchita-akkauntov/drakon-list.html: «// risovatList: всё на листе и кнопки печати»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9897, 9899, 9900, 9901, 9902, 9903

@@ -9,10 +9,10 @@ id: 10978-obvesti-kletku-grafy-seti
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@195cdd2b1eab5d6eb329aeab9b68fbff9db6c23d lib/grafy-seti/grafy-seti.js: «// obvestiKletku: щелчок на обводке — минимум (клетка или буква в шапке) или объяснить»
+источник: [А] teacher-workpad@195cdd2b1eab5d6eb329aeab9b68fbff9db6c23d lib/grafy-seti/grafy-seti.js: «// obvestiKletku: щелчок на обводке — минимум (клетка или буква в шапке) или объяснить»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9165, 10939, 10976, 10977

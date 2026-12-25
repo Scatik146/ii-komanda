@@ -9,10 +9,10 @@ id: 10525-proverit-povtor-zadachi-ml
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@e7c7e22 7-klass/iiib-12-zadachi-ml/igra.js: «// proveritPovtor: все три выбора верны — открыть задачи»
+источник: [А] teacher-workpad@e7c7e22 7-klass/iiib-12-zadachi-ml/igra.js: «// proveritPovtor: все три выбора верны — открыть задачи»
 лицензия: неизвестно
 статус: черновик | 2026-12-02 | Claude
-версия: 2026-12-02 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9171, 10510, 10511, 10524, 10526

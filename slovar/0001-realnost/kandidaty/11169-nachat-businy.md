@@ -9,10 +9,10 @@ id: 11169-nachat-businy
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@7d1b980 1-klass/iiib-13-businy/kakaya.js: «// nachat: задание nomer экрана ekran»
+источник: [А] teacher-workpad@7d1b980 1-klass/iiib-13-businy/kakaya.js: «// nachat: задание nomer экрана ekran»
 лицензия: неизвестно
 статус: черновик | 2026-12-06 | Claude
-версия: 2026-12-06 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11142, 11148, 11150, 11152, 11160

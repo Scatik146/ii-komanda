@@ -9,10 +9,10 @@ id: 11324-pokazat-avariyu-shifry-koshka-myshka
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@49b4387 8-klass/iiib-11-shifry-koshka-myshka/doska.js: «// pokazatAvariyu: аварийный вход на случай, если часы ноутбука сильно расходятся с доской»
+источник: [А] teacher-workpad@49b4387 8-klass/iiib-11-shifry-koshka-myshka/doska.js: «// pokazatAvariyu: аварийный вход на случай, если часы ноутбука сильно расходятся с доской»
 лицензия: неизвестно
 статус: черновик | 2026-12-08 | Claude
-версия: 2026-12-08 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9169, 11306

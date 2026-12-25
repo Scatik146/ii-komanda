@@ -9,10 +9,10 @@ id: 9995-isporchennaya-restavraciya
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d 8-klass/iiib-09-restavraciya/kartinka.js: «// isporchennaya: холст со старой испорченной картинкой (вид сцены, зерно)»
+источник: [А] teacher-workpad@1b23b2d 8-klass/iiib-09-restavraciya/kartinka.js: «// isporchennaya: холст со старой испорченной картинкой (вид сцены, зерно)»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9981, 9990, 9991, 9992, 9993, 9994

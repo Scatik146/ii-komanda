@@ -9,10 +9,10 @@ id: 11313-zablokirovat-shifry-koshka-myshka
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@49b4387 8-klass/iiib-11-shifry-koshka-myshka/doska.js: «// zablokirovat: код спрятан; терминал закрыт до новой минуты (новый пароль)»
+источник: [А] teacher-workpad@49b4387 8-klass/iiib-11-shifry-koshka-myshka/doska.js: «// zablokirovat: код спрятан; терминал закрыт до новой минуты (новый пароль)»
 лицензия: неизвестно
 статус: черновик | 2026-12-08 | Claude
-версия: 2026-12-08 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: нет

@@ -9,10 +9,10 @@ id: 10898-shapka-zadachi-dejkstra
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@195cdd2b1eab5d6eb329aeab9b68fbff9db6c23d 9-klass/inf-12-dejkstra/urok.js: «// shapkaZadachi: заголовок, условие и подсказка задачи»
+источник: [А] teacher-workpad@195cdd2b1eab5d6eb329aeab9b68fbff9db6c23d 9-klass/inf-12-dejkstra/urok.js: «// shapkaZadachi: заголовок, условие и подсказка задачи»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9170, 10888

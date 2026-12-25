@@ -9,10 +9,10 @@ id: 10689-nastroit-prog-vsosh-trenirovka
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@44cf443 7-klass/prog-vsosh-trenirovka/python-progon.js: «// nastroit: Skulpt — вывод в список, ввод из теста, предел времени»
+источник: [А] teacher-workpad@44cf443 7-klass/prog-vsosh-trenirovka/python-progon.js: «// nastroit: Skulpt — вывод в список, ввод из теста, предел времени»
 лицензия: неизвестно
 статус: черновик | 2026-12-04 | Claude
-версия: 2026-12-04 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10685, 10687, 10688

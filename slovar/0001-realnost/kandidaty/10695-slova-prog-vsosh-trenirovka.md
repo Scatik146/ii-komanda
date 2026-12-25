@@ -9,10 +9,10 @@ id: 10695-slova-prog-vsosh-trenirovka
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@44cf443 7-klass/prog-vsosh-trenirovka/python-progon.js: «// slova: текст → слова через пробелы и переводы строк»
+источник: [А] teacher-workpad@44cf443 7-klass/prog-vsosh-trenirovka/python-progon.js: «// slova: текст → слова через пробелы и переводы строк»
 лицензия: неизвестно
 статус: черновик | 2026-12-04 | Claude
-версия: 2026-12-04 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10694

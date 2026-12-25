@@ -9,10 +9,10 @@ id: 10851-razobrat-grafy-seti
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@9b91f49 lib/grafy-seti/grafy-seti.js: «// razobrat: токены → {chisla, znaki}; порядок «число знак число …» нарушен — null»
+источник: [А] teacher-workpad@9b91f49 lib/grafy-seti/grafy-seti.js: «// razobrat: токены → {chisla, znaki}; порядок «число знак число …» нарушен — null»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: нет

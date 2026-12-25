@@ -9,10 +9,10 @@ id: 10426-vybrat-vzavyazke-fishing
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@684f1ae 6-klass/iiib-13-fishing/igra.js: «// vybratVZavyazke: чек-поинт 1 — тайна от взрослых»
+источник: [А] teacher-workpad@684f1ae 6-klass/iiib-13-fishing/igra.js: «// vybratVZavyazke: чек-поинт 1 — тайна от взрослых»
 лицензия: неизвестно
 статус: черновик | 2026-12-02 | Claude
-версия: 2026-12-02 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10417, 10421, 10456

@@ -9,10 +9,10 @@ id: 10837-pole-sproverkoj-grafy-seti
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@9b91f49 lib/grafy-seti/grafy-seti.js: «// poleSProverkoj: строка «вопрос [ ] Проверить»; Enter и кнопка — proverit»
+источник: [А] teacher-workpad@9b91f49 lib/grafy-seti/grafy-seti.js: «// poleSProverkoj: строка «вопрос [ ] Проверить»; Enter и кнопка — proverit»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9522

@@ -9,10 +9,10 @@ id: 10501-postroit-vse-zadachi-ml
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@e7c7e22 7-klass/iiib-12-zadachi-ml/doska.js: «// postroitVse: название станции и список походов»
+источник: [А] teacher-workpad@e7c7e22 7-klass/iiib-12-zadachi-ml/doska.js: «// postroitVse: название станции и список походов»
 лицензия: неизвестно
 статус: черновик | 2026-12-02 | Claude
-версия: 2026-12-02 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9169, 9170

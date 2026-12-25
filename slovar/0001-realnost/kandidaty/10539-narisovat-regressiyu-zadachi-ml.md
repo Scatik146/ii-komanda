@@ -9,10 +9,10 @@ id: 10539-narisovat-regressiyu-zadachi-ml
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@e7c7e22 7-klass/iiib-12-zadachi-ml/igra.js: «// narisovatRegressiyu: весь экран задачи 1»
+источник: [А] teacher-workpad@e7c7e22 7-klass/iiib-12-zadachi-ml/igra.js: «// narisovatRegressiyu: весь экран задачи 1»
 лицензия: неизвестно
 статус: черновик | 2026-12-02 | Claude
-версия: 2026-12-02 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9169, 10511, 10517, 10531, 10533, 10534, 10536, 10537

@@ -9,10 +9,10 @@ id: 9118-helper-panel
 изменяет: нет
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@6b7c339 5-klass/ekho-uzel/index.html: «<div class="hhead"><div class="ava"></div><div><div class="hname">Светляк</div><div class="hsub">помощник на пейджере</div></div></div>»
+источник: [А] teacher-workpad@6b7c339 5-klass/ekho-uzel/index.html: «<div class="hhead"><div class="ava"></div><div><div class="hname">Светляк</div><div class="hsub">помощник на пейджере</div></div></div>»
 лицензия: неизвестно
 статус: черновик | 2026-11-17 | Марьям
-версия: 2026-11-17 | Марьям
+версия: 2026-12-26 | Марьям
 автор: учитель
 критичный: -1
 состав: нет

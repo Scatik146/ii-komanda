@@ -9,10 +9,10 @@ id: 9308-tablica-alfavita-alfavity-i-yazyki
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@0e9817e 7-klass/inf-11-alfavity-i-yazyki/vrata.js: «// tablicaAlfavita: знак, имя и русская буква; опорная буква подсвечена»
+источник: [А] teacher-workpad@0e9817e 7-klass/inf-11-alfavity-i-yazyki/vrata.js: «// tablicaAlfavita: знак, имя и русская буква; опорная буква подсвечена»
 лицензия: неизвестно
 статус: черновик | 2026-11-23 | Claude
-версия: 2026-11-23 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9170, 9259, 9306, 9307

@@ -9,10 +9,10 @@ id: 9456-narisovat-setku-nejron
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@9460d5e lib/nejron/nejron.js: «// narisovatSetku: сетка 3×3 в таблице; priNazhatii(i, j) — щелчок по клетке (можно не давать)»
+источник: [А] teacher-workpad@9460d5e lib/nejron/nejron.js: «// narisovatSetku: сетка 3×3 в таблице; priNazhatii(i, j) — щелчок по клетке (можно не давать)»
 лицензия: неизвестно
 статус: черновик | 2026-11-23 | Claude
-версия: 2026-11-23 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9455, 9457

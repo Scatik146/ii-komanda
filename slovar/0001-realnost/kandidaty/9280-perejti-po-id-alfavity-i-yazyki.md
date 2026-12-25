@@ -9,10 +9,10 @@ id: 9280-perejti-po-id-alfavity-i-yazyki
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@0e9817e 7-klass/inf-11-alfavity-i-yazyki/slajdy.js: «// perejtiPoId: переход из меню (id — номер слайда строкой)»
+источник: [А] teacher-workpad@0e9817e 7-klass/inf-11-alfavity-i-yazyki/slajdy.js: «// perejtiPoId: переход из меню (id — номер слайда строкой)»
 лицензия: неизвестно
 статус: черновик | 2026-11-23 | Claude
-версия: 2026-11-23 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9277

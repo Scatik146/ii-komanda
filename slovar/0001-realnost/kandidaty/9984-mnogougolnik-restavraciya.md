@@ -9,10 +9,10 @@ id: 9984-mnogougolnik-restavraciya
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d 8-klass/iiib-09-restavraciya/kartinka.js: «// mnogougolnik: залитый многоугольник по точкам [[x, y], …]»
+источник: [А] teacher-workpad@1b23b2d 8-klass/iiib-09-restavraciya/kartinka.js: «// mnogougolnik: залитый многоугольник по точкам [[x, y], …]»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9943

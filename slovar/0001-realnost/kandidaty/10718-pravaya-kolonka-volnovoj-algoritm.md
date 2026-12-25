@@ -9,10 +9,10 @@ id: 10718-pravaya-kolonka-volnovoj-algoritm
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@d6edf25 9-klass/inf-11-volnovoj-algoritm/urok.js: «// pravayaKolonka: два ответа (верный — из json) и калькулятор на 4 действия — слова модуля»
+источник: [А] teacher-workpad@d6edf25 9-klass/inf-11-volnovoj-algoritm/urok.js: «// pravayaKolonka: два ответа (верный — из json) и калькулятор на 4 действия — слова модуля»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9171, 10711

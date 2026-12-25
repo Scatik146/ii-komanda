@@ -9,10 +9,10 @@ id: 9657-vojti-redaktor-sozdat-tekstovyj-dokument
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d 2-klass/iiib-11-sozdat-tekstovyj-dokument/ostrov.js: «// vojtiRedaktor: войти в редактор — окно на нужном шаге»
+источник: [А] teacher-workpad@1b23b2d 2-klass/iiib-11-sozdat-tekstovyj-dokument/ostrov.js: «// vojtiRedaktor: войти в редактор — окно на нужном шаге»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9169, 9613, 9617, 9625, 9649, 9651, 9653, 9654, 9656

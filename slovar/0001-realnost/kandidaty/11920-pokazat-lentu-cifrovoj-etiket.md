@@ -9,10 +9,10 @@ id: 11920-pokazat-lentu-cifrovoj-etiket
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@ded40ee 5-klass/iiib-14-cifrovoj-etiket/doska.js: «// pokazatLentu: сообщения 0..pokazano-1 с отметками; лента прокручена вниз»
+источник: [А] teacher-workpad@ded40ee 5-klass/iiib-14-cifrovoj-etiket/doska.js: «// pokazatLentu: сообщения 0..pokazano-1 с отметками; лента прокручена вниз»
 лицензия: неизвестно
 статус: черновик | 2026-12-15 | Claude
-версия: 2026-12-15 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11905, 11906, 11909, 11913

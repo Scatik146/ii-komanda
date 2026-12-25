@@ -9,10 +9,10 @@ id: 11842-privyazat-knopki-cvet-i-razmer-shrifta
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@96864da 2-klass/iiib-14-cvet-i-razmer-shrifta/moroz.js: «// privyazatKnopki: кнопки заставки, рамки, сохранения, финала»
+источник: [А] teacher-workpad@96864da 2-klass/iiib-14-cvet-i-razmer-shrifta/moroz.js: «// privyazatKnopki: кнопки заставки, рамки, сохранения, финала»
 лицензия: неизвестно
 статус: черновик | 2026-12-13 | Claude
-версия: 2026-12-13 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9523, 11814, 11815, 11831, 11840, 11841

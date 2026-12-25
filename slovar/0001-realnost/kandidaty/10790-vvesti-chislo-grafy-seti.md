@@ -9,10 +9,10 @@ id: 10790-vvesti-chislo-grafy-seti
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@9b91f49 lib/grafy-seti/grafy-seti.js: «// vvestiChislo: поле ввода числа у города u; Enter — записать, Esc — отмена»
+источник: [А] teacher-workpad@9b91f49 lib/grafy-seti/grafy-seti.js: «// vvestiChislo: поле ввода числа у города u; Enter — записать, Esc — отмена»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10789, 10791

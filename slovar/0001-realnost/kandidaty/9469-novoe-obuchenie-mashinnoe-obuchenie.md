@@ -9,10 +9,10 @@ id: 9469-novoe-obuchenie-mashinnoe-obuchenie
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@9460d5e 10-klass/iiib-11-mashinnoe-obuchenie/prilozhenie.js: «// novoeObuchenie: обучение экрана 2 с нуля — веса 0, порог 0, круг 1, ждём S»
+источник: [А] teacher-workpad@9460d5e 10-klass/iiib-11-mashinnoe-obuchenie/prilozhenie.js: «// novoeObuchenie: обучение экрана 2 с нуля — веса 0, порог 0, круг 1, ждём S»
 лицензия: неизвестно
 статус: черновик | 2026-11-23 | Claude
-версия: 2026-11-23 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: нет

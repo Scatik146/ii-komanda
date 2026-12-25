@@ -9,10 +9,10 @@ id: 10552-narisovat-klassifikaciyu-zadachi-ml
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@e7c7e22 7-klass/iiib-12-zadachi-ml/igra.js: «// narisovatKlassifikaciyu: весь экран задачи 2»
+источник: [А] teacher-workpad@e7c7e22 7-klass/iiib-12-zadachi-ml/igra.js: «// narisovatKlassifikaciyu: весь экран задачи 2»
 лицензия: неизвестно
 статус: черновик | 2026-12-02 | Claude
-версия: 2026-12-02 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9169, 10511, 10517, 10541, 10543, 10544, 10545, 10547

@@ -9,10 +9,10 @@ id: 11579-otmetit-uliku-vzlom-vo-vzlome
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@aa9aab7 7-klass/iiib-13-vzlom-vo-vzlome/igra.js: «// otmetitUliku: отметить первые подходящие реплики, пока улика не собрана»
+источник: [А] teacher-workpad@aa9aab7 7-klass/iiib-13-vzlom-vo-vzlome/igra.js: «// otmetitUliku: отметить первые подходящие реплики, пока улика не собрана»
 лицензия: неизвестно
 статус: черновик | 2026-12-11 | Claude
-версия: 2026-12-11 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11525, 11526

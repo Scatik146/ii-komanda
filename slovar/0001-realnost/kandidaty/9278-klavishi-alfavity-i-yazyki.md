@@ -9,10 +9,10 @@ id: 9278-klavishi-alfavity-i-yazyki
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@0e9817e 7-klass/inf-11-alfavity-i-yazyki/slajdy.js: «// klavishi: стрелки, пробел и PageUp/PageDown (пульт)»
+источник: [А] teacher-workpad@0e9817e 7-klass/inf-11-alfavity-i-yazyki/slajdy.js: «// klavishi: стрелки, пробел и PageUp/PageDown (пульт)»
 лицензия: неизвестно
 статус: черновик | 2026-11-23 | Claude
-версия: 2026-11-23 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9277

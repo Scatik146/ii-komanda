@@ -9,10 +9,10 @@ id: 9453-prisoedinit-pohozhih-nejron
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@9460d5e lib/nejron/nejron.js: «// prisoedinitPohozhih: букву номер a слить со всеми следующими, похожими не дальше porog клеток»
+источник: [А] teacher-workpad@9460d5e lib/nejron/nejron.js: «// prisoedinitPohozhih: букву номер a слить со всеми следующими, похожими не дальше porog клеток»
 лицензия: неизвестно
 статус: черновик | 2026-11-23 | Claude
-версия: 2026-11-23 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9450, 9451

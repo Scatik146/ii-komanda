@@ -9,10 +9,10 @@ id: 9194-podpisi-uchitelyu-cvet
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@0e9817e 1-klass/iiib-11-cvet/slajdy.js: «// podpisiUchitelyu: мелкие подсказки учителю на каждом слайде»
+источник: [А] teacher-workpad@0e9817e 1-klass/iiib-11-cvet/slajdy.js: «// podpisiUchitelyu: мелкие подсказки учителю на каждом слайде»
 лицензия: неизвестно
 статус: черновик | 2026-11-23 | Claude
-версия: 2026-11-23 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9169

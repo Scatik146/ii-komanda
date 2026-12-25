@@ -9,10 +9,10 @@ id: 9697-knopki-sozdat-tekstovyj-dokument
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d 2-klass/iiib-11-sozdat-tekstovyj-dokument/ostrov.js: «// knopki: кнопки — связывает кнопки страницы с действиями»
+источник: [А] teacher-workpad@1b23b2d 2-klass/iiib-11-sozdat-tekstovyj-dokument/ostrov.js: «// knopki: кнопки — связывает кнопки страницы с действиями»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9169, 9609, 9636, 9638, 9645, 9650, 9658, 9674, 9693

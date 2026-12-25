@@ -9,10 +9,10 @@ id: 11369-razobrat-ssh-shifry-koshka-myshka
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@49b4387 8-klass/iiib-11-shifry-koshka-myshka/prilozhenie.js: «// razobratSsh: 'lis4@10.13.0.7' → { login, n } (n = 0 — адрес неверный)»
+источник: [А] teacher-workpad@49b4387 8-klass/iiib-11-shifry-koshka-myshka/prilozhenie.js: «// razobratSsh: 'lis4@10.13.0.7' → { login, n } (n = 0 — адрес неверный)»
 лицензия: неизвестно
 статус: черновик | 2026-12-08 | Claude
-версия: 2026-12-08 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11341

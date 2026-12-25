@@ -9,10 +9,10 @@ id: 10389-stroka-proverki-emulyator-chat-bota
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@8b5e665 9-klass/iiib-11-emulyator-chat-bota/uchenie.js: «// strokaProverki: одна проверочная фраза — что сказал бот и верно ли»
+источник: [А] teacher-workpad@8b5e665 9-klass/iiib-11-emulyator-chat-bota/uchenie.js: «// strokaProverki: одна проверочная фраза — что сказал бот и верно ли»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10312, 10388

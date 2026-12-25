@@ -9,10 +9,10 @@ id: 11694-zadacha-list-odinakovye-i-raznye-businy
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@319bb63 1-klass/iiib-14-odinakovye-i-raznye-businy/listy.js: «// zadachaList: текст задачи и пустые круги «красные» и «круглые» — рисовать точками»
+источник: [А] teacher-workpad@319bb63 1-klass/iiib-14-odinakovye-i-raznye-businy/listy.js: «// zadachaList: текст задачи и пустые круги «красные» и «круглые» — рисовать точками»
 лицензия: неизвестно
 статус: черновик | 2026-12-13 | Claude
-версия: 2026-12-13 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11662, 11667

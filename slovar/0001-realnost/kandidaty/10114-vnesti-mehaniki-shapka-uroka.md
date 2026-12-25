@@ -9,10 +9,10 @@ id: 10114-vnesti-mehaniki-shapka-uroka
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d instrumenty/shapka-uroka/shapka.js: «// vnestiMehaniki: механики учителя → свои приёмы (отмечены в шапке, ждут обобщения Claude)»
+источник: [А] teacher-workpad@1b23b2d instrumenty/shapka-uroka/shapka.js: «// vnestiMehaniki: механики учителя → свои приёмы (отмечены в шапке, ждут обобщения Claude)»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9359, 9374, 9375, 10095, 10096, 10113

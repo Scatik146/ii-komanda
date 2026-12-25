@@ -9,10 +9,10 @@ id: 10396-peremeshat-fishing
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@684f1ae 6-klass/iiib-13-fishing/igra.js: «// peremeshat: номера 0..n-1 в случайном порядке»
+источник: [А] teacher-workpad@684f1ae 6-klass/iiib-13-fishing/igra.js: «// peremeshat: номера 0..n-1 в случайном порядке»
 лицензия: неизвестно
 статус: черновик | 2026-12-02 | Claude
-версия: 2026-12-02 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: нет

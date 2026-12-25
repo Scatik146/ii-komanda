@@ -9,10 +9,10 @@ id: 11014-dejstviya-po-poryadku-grafy-seti
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@438cf00 lib/grafy-seti/derevo-vyrazheniya.js: «// dejstviyaPoPoryadku: номера токенов-знаков в порядке выполнения (номер в кружке 1, 2, …)»
+источник: [А] teacher-workpad@438cf00 lib/grafy-seti/derevo-vyrazheniya.js: «// dejstviyaPoPoryadku: номера токенов-знаков в порядке выполнения (номер в кружке 1, 2, …)»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: нет

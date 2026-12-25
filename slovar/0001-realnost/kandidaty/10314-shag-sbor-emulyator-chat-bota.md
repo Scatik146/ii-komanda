@@ -9,10 +9,10 @@ id: 10314-shag-sbor-emulyator-chat-bota
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@8b5e665 9-klass/iiib-11-emulyator-chat-bota/ekran-uchenie.js: «// shagSbor: этап 1 — фразы клиентов»
+источник: [А] teacher-workpad@8b5e665 9-klass/iiib-11-emulyator-chat-bota/ekran-uchenie.js: «// shagSbor: этап 1 — фразы клиентов»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9522, 10308, 10311, 10323

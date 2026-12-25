@@ -9,10 +9,10 @@ id: 11241-tut-ne-shoditsya-rabota-s-oshibkami
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@b2339c1 2-klass/iiib-13-rabota-s-oshibkami/recept.js: «// tutNeShoditsya: Печкин показывает первую неверную строку и мигает ею»
+источник: [А] teacher-workpad@b2339c1 2-klass/iiib-13-rabota-s-oshibkami/recept.js: «// tutNeShoditsya: Печкин показывает первую неверную строку и мигает ею»
 лицензия: неизвестно
 статус: черновик | 2026-12-06 | Claude
-версия: 2026-12-06 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11214, 11226, 11228, 11229, 11242

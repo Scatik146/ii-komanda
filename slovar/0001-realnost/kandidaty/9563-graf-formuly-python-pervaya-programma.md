@@ -9,10 +9,10 @@ id: 9563-graf-formuly-python-pervaya-programma
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d 10-klass/rpz-13-python-pervaya-programma/list.js: «// grafFormuly: место под ДРАКОН-ГРАФ формулы (в образце — рисунок)»
+источник: [А] teacher-workpad@1b23b2d 10-klass/rpz-13-python-pervaya-programma/list.js: «// grafFormuly: место под ДРАКОН-ГРАФ формулы (в образце — рисунок)»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9169, 9170, 9560, 9561, 9562

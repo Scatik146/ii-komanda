@@ -9,10 +9,10 @@ id: 11045-svg-stakana-grafy-seti
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@438cf00 lib/grafy-seti/derevo-vyrazheniya.js: «// svgStakana: стакан со стопкой st; vmest — сколько чисел помещается»
+источник: [А] teacher-workpad@438cf00 lib/grafy-seti/derevo-vyrazheniya.js: «// svgStakana: стакан со стопкой st; vmest — сколько чисел помещается»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10782, 11043, 11044

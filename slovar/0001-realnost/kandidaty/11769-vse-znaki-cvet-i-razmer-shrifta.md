@@ -9,10 +9,10 @@ id: 11769-vse-znaki-cvet-i-razmer-shrifta
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@96864da 2-klass/iiib-14-cvet-i-razmer-shrifta/moroz.js: «// vseZnaki: все видимые знаки строки n подходят под uslovie(d) (пустая строка — нет)»
+источник: [А] teacher-workpad@96864da 2-klass/iiib-14-cvet-i-razmer-shrifta/moroz.js: «// vseZnaki: все видимые знаки строки n подходят под uslovie(d) (пустая строка — нет)»
 лицензия: неизвестно
 статус: черновик | 2026-12-13 | Claude
-версия: 2026-12-13 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 11764

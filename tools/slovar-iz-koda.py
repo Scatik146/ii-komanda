@@ -32,7 +32,7 @@ from datetime import date
 from pathlib import Path
 
 SLOVO = re.compile(r"^// ?([\w$]+): ?(.+)\n((?://[^\n]*\n)*)function\s+\1\s*\(([^)]*)\)\s*\{\n(.*?)\n\}", re.M | re.S)
-ISTOCHNIK = re.compile(r"^источник: \[О\] teacher-workpad@(\w+) (\S+): «// ([\w$]+):", re.M)
+ISTOCHNIK = re.compile(r"^источник: \[А\] teacher-workpad@(\w+) (\S+): «// ([\w$]+):", re.M)
 SKRIPT = re.compile(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", re.S)
 NOMER = re.compile(r"^(\d+)-")
 DANNYE = ("tekst.js", "dannye.js", "test.cjs")
@@ -248,7 +248,7 @@ def atom_tekstom(a, kommit, kopii):
               "описание: " + a["chto"], "назначение: —",
               "вход: " + (a["param"] or "нет"), "выход: " + vyhod, "изменяет: —",
               "истинность: —", "проверено: нет",
-              "источник: [О] teacher-workpad@%s %s: «// %s: %s»" % (kommit, fajl_istochnika(a["fajl"]), a["imya"], a["chto"]),
+              "источник: [А] teacher-workpad@%s %s: «// %s: %s»" % (kommit, fajl_istochnika(a["fajl"]), a["imya"], a["chto"]),
               "лицензия: неизвестно", "статус: черновик | %s | Claude" % DATA, "версия: %s | Claude" % DATA,
               "автор: Claude по заданию учителя", "критичный: -1",
               "состав: " + (", ".join(str(n) for n in a["sostav"]) or "нет"), "история:",

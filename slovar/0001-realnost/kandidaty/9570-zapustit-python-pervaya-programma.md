@@ -9,10 +9,10 @@ id: 9570-zapustit-python-pervaya-programma
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d 10-klass/rpz-13-python-pervaya-programma/list.js: «// zapustit: обе стороны листа, кнопка печати»
+источник: [А] teacher-workpad@1b23b2d 10-klass/rpz-13-python-pervaya-programma/list.js: «// zapustit: обе стороны листа, кнопка печати»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9568, 9569

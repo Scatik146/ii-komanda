@@ -9,10 +9,10 @@ id: 10062-blok-sravneniya-restavraciya
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d 8-klass/iiib-09-restavraciya/prilozhenie.js: «// blokSravneniya: три картинки рядом и вопросы жетонов (этап 3 — затруднение)»
+источник: [А] teacher-workpad@1b23b2d 8-klass/iiib-09-restavraciya/prilozhenie.js: «// blokSravneniya: три картинки рядом и вопросы жетонов (этап 3 — затруднение)»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9170, 9999, 10000, 10001, 10006, 10010, 10011, 10025, 10027

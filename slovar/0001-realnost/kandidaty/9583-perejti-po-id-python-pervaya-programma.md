@@ -9,10 +9,10 @@ id: 9583-perejti-po-id-python-pervaya-programma
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d 10-klass/rpz-13-python-pervaya-programma/slajdy.js: «// perejtiPoId: переход из меню (id — номер слайда строкой)»
+источник: [А] teacher-workpad@1b23b2d 10-klass/rpz-13-python-pervaya-programma/slajdy.js: «// perejtiPoId: переход из меню (id — номер слайда строкой)»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9580

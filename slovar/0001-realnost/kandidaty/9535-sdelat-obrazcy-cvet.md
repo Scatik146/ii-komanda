@@ -9,10 +9,10 @@ id: 9535-sdelat-obrazcy-cvet
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@1b23b2d 1-klass/iiib-11-cvet/trenazher.js: «// sdelatObrazcy: три кнопки-образца текущего имени»
+источник: [А] teacher-workpad@1b23b2d 1-klass/iiib-11-cvet/trenazher.js: «// sdelatObrazcy: три кнопки-образца текущего имени»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
-версия: 2026-11-29 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9169, 9538

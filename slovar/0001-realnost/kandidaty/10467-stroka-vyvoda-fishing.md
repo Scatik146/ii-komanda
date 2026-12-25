@@ -9,10 +9,10 @@ id: 10467-stroka-vyvoda-fishing
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@684f1ae 6-klass/iiib-13-fishing/konspekt.js: «// strokaVyvoda: вопрос в тетрадь (без «Вывод N.») и ожидаемый ответ»
+источник: [А] teacher-workpad@684f1ae 6-klass/iiib-13-fishing/konspekt.js: «// strokaVyvoda: вопрос в тетрадь (без «Вывод N.») и ожидаемый ответ»
 лицензия: неизвестно
 статус: черновик | 2026-12-02 | Claude
-версия: 2026-12-02 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: нет

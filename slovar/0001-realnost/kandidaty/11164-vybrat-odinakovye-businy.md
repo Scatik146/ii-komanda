@@ -9,10 +9,10 @@ id: 11164-vybrat-odinakovye-businy
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@7d1b980 1-klass/iiib-13-businy/kakaya.js: «// vybratOdinakovye: para, troe — годится любая из одинаковых»
+источник: [А] teacher-workpad@7d1b980 1-klass/iiib-13-businy/kakaya.js: «// vybratOdinakovye: para, troe — годится любая из одинаковых»
 лицензия: неизвестно
 статус: черновик | 2026-12-06 | Claude
-версия: 2026-12-06 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 9165, 11110

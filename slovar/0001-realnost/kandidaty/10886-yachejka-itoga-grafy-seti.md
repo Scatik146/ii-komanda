@@ -9,10 +9,10 @@ id: 10886-yachejka-itoga-grafy-seti
 изменяет: —
 истинность: —
 проверено: нет
-источник: [О] teacher-workpad@d6edf25 lib/grafy-seti/grafy-seti.js: «// yachejkaItoga: ✓, ✗ или — по ответу ученика»
+источник: [А] teacher-workpad@d6edf25 lib/grafy-seti/grafy-seti.js: «// yachejkaItoga: ✓, ✗ или — по ответу ученика»
 лицензия: неизвестно
 статус: черновик | 2026-12-05 | Claude
-версия: 2026-12-05 | Claude
+версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
 критичный: -1
 состав: 10880
