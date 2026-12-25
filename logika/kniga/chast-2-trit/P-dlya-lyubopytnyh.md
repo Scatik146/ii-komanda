@@ -312,7 +312,8 @@
 *Источники (по выдаче поиска 23–24.11.2026, подлинники не прочитаны - сверить перед публикацией):*
 Фаулер - Wikipedia «Thomas Fowler (inventor)», mortati.com/glusker/fowler. Колсон, Коши - Wikipedia «Signed-digit
 representation» (по Cajori 1928). Avizienis A. Signed-digit number representations for fast parallel arithmetic // IRE
-Trans. Electronic Computers. - 1961. - EC-10. - P. 389-400. SRT и Pentium - Edelman A. The mathematics of the Pentium
+Trans. Electronic Computers. - 1961. - EC-10. - P. 389-400. Основание от трёх у Авижениса -
+arXiv 1801.01062; Чоу и Робертсон, основание два - Springer, doi 10.1007/BFb0024700. SRT и Pentium - Edelman A. The mathematics of the Pentium
 division bug (cs.indiana.edu, Edelman-96.pdf); Wikipedia «Pentium FDIV bug». Takagi N., Yasuura H., Yajima S. High-speed VLSI
 multiplication algorithm with a redundant binary addition tree // IEEE Trans. Computers. - 1985. - C-34(9). - P. 789-796.
 Makino H. et al. An 8.8-ns 54×54-bit multiplier with high speed redundant binary architecture // IEEE JSSC. - 1996. -
