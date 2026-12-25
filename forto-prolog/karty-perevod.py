@@ -1,6 +1,6 @@
 """Карточки slovar/ - в запись по pravila/FORTO-PROLOG-YAZYK.md (Р36-Р38, Р44, Р79, Р90, Р91, Р93).
 Проба, ничего не пишет:  python3 -I forto-prolog/karty-perevod.py
-С типом для «сборки»:    ... --sborka данные --tip-forma код
+Типы 81 «сборки» - в karty-sborka.txt (Р97). Тип карточки 9004: ... --tip-forma правило
 Записать (после «да»):   ... --zapisat"""
 import argparse
 import importlib.util
@@ -10,6 +10,7 @@ from pathlib import Path
 
 SLOVAR = Path('slovar')
 SEGODNYA, KTO = '2026-12-26', 'Марьям'
+SBORKA = Path('forto-prolog/karty-sborka.txt')   # номер | тип | вид | сомнение (Р97)
 BLOK = re.compile(r'(?s)```атом\n(.*?)\n```')
 ZAMENENO = re.compile(r'\| заменено (\d+)')
 GRAFA = re.compile(r"(?m)^графа\((\d+),.*, (-?1|0), (?:'[^']*'|\w+)\)\.")
@@ -77,11 +78,14 @@ def bez_provereno(pary, _):
 # tip: графа, сборка, тип атома → типы закрытого списка (Р37, Р38, Р47)
 def tip(pary, sreda):
     staryj = znach(pary, 'тип')
-    novyj = sreda['типы'].get(staryj)
+    novyj, vid = sreda['сборка'].get(nomer(pary), (None, '')) if staryj == 'сборка' else (sreda['типы'].get(staryj), 'графа')
     if novyj:
         postavit(pary, 'тип', novyj)
-    if staryj == 'графа':
-        vstavit(pary, 'тип', 'вид', 'графа')
+    if novyj == 'элемент формы':
+        vstavit(pary, 'тип', 'вид', vid)
+    if novyj == 'правило':  # приём - гипотеза, пока не показал урок (Р97)
+        postavit(pary, 'истинность', '0001 = 0')
+        postavit(pary, 'критичный', '0')
     return f'тип «{staryj}» → «{novyj}»' if novyj else ''
 
 
@@ -203,6 +207,12 @@ def perevesti(ishodnik, sreda):
     return ishodnik[:m.start(1)] + tekst(pary) + ishodnik[m.end(1):], smysl + zapis
 
 
+# prochest_sborku: номер → (тип, вид)
+def prochest_sborku():
+    stroki = [s.split('|') for s in SBORKA.read_text(encoding='utf8').splitlines() if s and s[0] != '#']
+    return {s[0].strip(): (s[1].strip(), s[2].strip()) for s in stroki}
+
+
 # prochest: все файлы с блоком «атом»
 def prochest():
     fajly = {f: f.read_text(encoding='utf8') for f in sorted(SLOVAR.rglob('*.md'))}
@@ -277,7 +287,7 @@ def otchet(bylo, stalo, pravki):
 # argumenty: ключи запуска
 def argumenty():
     r = argparse.ArgumentParser()
-    r.add_argument('--sborka'); r.add_argument('--tip-forma')
+     r.add_argument('--tip-forma')
     r.add_argument('--zapisat', action='store_true')
     return r.parse_args()
 
@@ -286,8 +296,8 @@ def argumenty():
 def glavnoe():
     a = argumenty()
     bylo = prochest()
-    tipy = {'графа': 'элемент формы', 'сборка': a.sborka, 'тип атома': a.tip_forma}
-    sreda = {'замены': zameny(bylo), 'типы': tipy}
+    tipy = {'графа': 'элемент формы', 'тип атома': a.tip_forma}
+    sreda = {'замены': zameny(bylo), 'сборка': prochest_sborku(), 'типы': tipy}
     itog = {f: perevesti(t, sreda) for f, t in bylo.items()}
     stalo = {f: t for f, (t, _) in itog.items()}
     print(f'карточек {len(bylo)}, изменится {sum(bylo[f] != stalo[f] for f in bylo)}, '
