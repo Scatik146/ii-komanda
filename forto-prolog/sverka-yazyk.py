@@ -177,4 +177,5 @@ def glavnoe():
     obrazcy()
 
 
-glavnoe()
+if __name__ == '__main__':  # проверки берёт и karty-perevod.py
+    glavnoe()
