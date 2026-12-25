@@ -1,6 +1,6 @@
 """Карточки slovar/ - в запись по pravila/FORTO-PROLOG-YAZYK.md (Р36-Р38, Р44, Р79, Р90, Р91, Р93).
 Проба, ничего не пишет:  python3 -I forto-prolog/karty-perevod.py
-Типы 81 «сборки» - в karty-sborka.txt (Р97). Тип карточки 9004: ... --tip-forma правило
+Типы 81 «сборки» - в karty-sborka.txt (Р97).
 Записать (после «да»):   ... --zapisat"""
 import argparse
 import importlib.util
@@ -89,6 +89,17 @@ def tip(pary, sreda):
     return f'тип «{staryj}» → «{novyj}»' if novyj else ''
 
 
+# tip_forma: карточка 9004 о самом типе «форма» - правило (учитель 26.12 02:55; Р27, Р38)
+def tip_forma(pary, _):
+    ona = znach(pary, 'тип') == 'тип атома'
+    if ona:
+        postavit(pary, 'тип', 'правило')
+        postavit(pary, 'истинность', '0001 = 1')
+        postavit(pary, 'критичный', '1')
+        postavit(pary, 'описание', 'форма — то, где размещаются элементы формы или формы меньшего порядка; проверяется правилом 9002')
+    return 'тип «тип атома» → «правило», описание по Р38' if ona else ''
+
+
 # obyazatelno: у графы - из факта графа(…) в теле карточки (Р59)
 def obyazatelno(pary, sreda):
     najdeno = [t for n, t in GRAFA.findall(sreda['тело']) if n == nomer(pary)]
@@ -120,6 +131,25 @@ def odna_stroka(z):
     est_kod = any(s.startswith('function') for s in stroki)
     itog = stroki[0] if est_kod else ' '.join([stroki[0]] + [s.lstrip('/ ') for s in stroki[1:]])
     return itog + '»' if itog.count('«') > itog.count('»') else itog
+
+
+# novyj_nomer: слову «Фишинга» с занятым номером - новый (О03; номера кандидатов: наибольший + 1)
+def novyj_nomer(pary, sreda):
+    staryj = nomer(pary)
+    menyat = znach(pary, 'id').endswith('-fishing') and staryj in sreda['номера']
+    if menyat:
+        postavit(pary, 'id', znach(pary, 'id').replace(staryj, sreda['номера'][staryj], 1))
+    return f"номер {staryj} → {sreda['номера'][staryj]}: был занят дважды" if menyat else ''
+
+
+# sostav_fishinga: ссылки слов «Фишинга» - на новые номера
+def sostav_fishinga(pary, sreda):
+    staroe = znach(pary, 'состав')
+    novoe = [sreda['номера'].get(n, n) for n in re.findall(r'\d+', staroe)]
+    menyat = znach(pary, 'id').endswith('-fishing') and any(n in staroe for n in sreda['номера'])
+    if menyat:
+        postavit(pary, 'состав', ', '.join(novoe))
+    return 'в «составе» новые номера слов «Фишинга»' if menyat else ''
 
 
 # stroki_polej: описание и источник - одна строка (§ 1)
@@ -182,7 +212,7 @@ def status_iz_istorii(pary, _):
     return 'дата статуса ← последняя запись истории' if menyat else ''
 
 
-SMYSL = [tip, stroki_polej, shov, sostav]                   # меняют содержание - нужна запись в историю
+SMYSL = [tip, tip_forma, stroki_polej, shov, sostav, sostav_fishinga, novyj_nomer]                   # меняют содержание - нужна запись в историю
 ZAPIS = [bez_provereno, pustoj_sostav, imya, obyazatelno, ekspertiza]            # меняют только запись
 
 
@@ -226,6 +256,14 @@ def zameny(teksty):
     return {n: m[1] for n, m in najdeno if m}
 
 
+# novye_nomera: занятые дважды → с наибольшего + 1
+def novye_nomera(teksty):
+    vse = Counter(re.match(r'\d+', f.stem)[0] for f in teksty)
+    dvojnye = sorted(n for n, skolko in vse.items() if skolko > 1)
+    pervyj = max(map(int, vse)) + 1
+    return {n: str(pervyj + i) for i, n in enumerate(dvojnye)}
+
+
 # krug: есть ли путь от номера к нему самому
 def krug(start, svyazi):
     ochered, videli = list(svyazi[start]), set()
@@ -252,12 +290,17 @@ def ves_slovar(karty):
 
 
 # proverit_vse: замечания всех карточек - вид беды и файл
-def proverit_vse(teksty, novye_imena=False):
+def proverit_vse(teksty):
     bedy = []
     for f, t in teksty.items():
-        for b in sverka.proverit(BLOK.search(t)[1], f.stem.lower() if novye_imena else f.stem):
+        for b in sverka.proverit(BLOK.search(t)[1], f.stem):
             bedy.append((re.sub(r' = 2\d{3}.*', '', b)[:60], f.stem))
     return bedy + ves_slovar({f: karta(BLOK.search(t)[1]) for f, t in teksty.items()})
+
+
+# novoe_imya: имя файла - по id карточки (О02)
+def novoe_imya(f, tekst):
+    return f.with_name(znach(karta(BLOK.search(tekst)[1]), 'id') + '.md')
 
 
 # telo_celo: ниже блока и выше него ничего не изменилось
@@ -270,7 +313,7 @@ def telo_celo(bylo, stalo):
 def svodka(pary):
     gruppy = defaultdict(list)
     for vid, imya in pary:
-        gruppy[vid].append(imya)
+        gruppy[re.sub(r'номер \d+ → \d+', 'номер → новый', vid)].append(imya)
     return [f'| {v} | {len(i)} | {i[0]} |' for v, i in sorted(gruppy.items(), key=lambda x: -len(x[1]))]
 
 
@@ -280,14 +323,13 @@ def otchet(bylo, stalo, pravki):
     shapka = ['| что | карточек | пример |', '|---|---|---|']
     chasti = ['## Что меняет программа', *shapka, *svodka(para),
               '', '## Беды до перевода', *shapka, *svodka(proverit_vse(bylo)),
-              '', '## Беды после перевода', *shapka, *svodka(proverit_vse(stalo, True))]
+              '', '## Беды после перевода', *shapka, *svodka(proverit_vse({novoe_imya(f, t): t for f, t in stalo.items()}))]
     return '\n'.join(chasti)
 
 
 # argumenty: ключи запуска
 def argumenty():
     r = argparse.ArgumentParser()
-    r.add_argument('--tip-forma')
     r.add_argument('--zapisat', action='store_true')
     return r.parse_args()
 
@@ -296,8 +338,8 @@ def argumenty():
 def glavnoe():
     a = argumenty()
     bylo = prochest()
-    tipy = {'графа': 'элемент формы', 'тип атома': a.tip_forma}
-    sreda = {'замены': zameny(bylo), 'сборка': prochest_sborku(), 'типы': tipy}
+    tipy = {'графа': 'элемент формы'}
+    sreda = {'номера': novye_nomera(bylo), 'замены': zameny(bylo), 'сборка': prochest_sborku(), 'типы': tipy}
     itog = {f: perevesti(t, sreda) for f, t in bylo.items()}
     stalo = {f: t for f, (t, _) in itog.items()}
     print(f'карточек {len(bylo)}, изменится {sum(bylo[f] != stalo[f] for f in bylo)}, '
@@ -305,9 +347,8 @@ def glavnoe():
     print(otchet(bylo, stalo, {f: p for f, (_, p) in itog.items()}))
     if a.zapisat:
         for f, t in stalo.items():
-            f.with_name(f.name.lower()).write_text(t, encoding='utf8')
-            if f.name != f.name.lower():
-                f.unlink()
+            f.unlink()
+            novoe_imya(f, t).write_text(t, encoding='utf8')
     return stalo
 
 
