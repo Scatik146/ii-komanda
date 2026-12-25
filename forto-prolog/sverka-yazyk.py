@@ -34,13 +34,13 @@ PROBY = [('факт без умолчаний типа', FAKT, ''), ('срок �
              ('срок неизвестен', FAKT + 'срок: неизвестен\n', ''), ('срок словом', FAKT + 'срок: к пятнице\n', 'О05'),
              ('годен до', FAKT + 'годен до: 2027-05-31\n', ''), ('тип с опечаткой', FAKT.replace('факт\nоп', 'фокт\nоп'), 'О05'),
              ('номер из пяти цифр', FAKT.replace('0007', '10157'), ''),
-             ('экспертиза -1', FAKT + 'экспертиза: -1\n', 'О05'), ('повтор ключа', FAKT + 'тема: ещё\n', 'запись'),
-             ('старое поле', FAKT + 'критичный: 1\n', 'запись'), ('источник не известен', FAKT.replace('[Н] 0123, с. 45', '[0]'), 'О16'),
+             ('экспертиза -1', FAKT + 'экспертиза: -1\n', 'О05'), ('повтор ключа', FAKT + 'тема: ещё\n', 'О04'),
+             ('старое поле', FAKT + 'критичный: 1\n', 'О04'), ('источник не известен', FAKT.replace('[Н] 0123, с. 45', '[0]'), 'О16'),
              ('своё о Реальности', FAKT.replace('[Н] 0123, с. 45', '[А] урок'), 'О16'),
              ('своё о мире книги', FAKT.replace('[Н] 0123, с. 45', '[А] календарь').replace('0001 = 1', '0002 = 1'), ''),
              ('источник словом нет', FAKT.replace('[Н] 0123, с. 45', 'нет').replace('0001 = 1', '0001 = 0'), 'О05'),
              ('старая пометка О', FAKT.replace('[Н] 0123, с. 45', '[О] урок').replace('0001 = 1', '0001 = 0'), 'О05'),
-             ('ссылка из постановки', SSYLKA_POST, ''), ('ссылка, адрес из двух частей', SSYLKA_POST.replace(' | — | ', ' | '), 'О05')]
+             ('ссылка из постановки', SSYLKA_POST, ''), ('ссылка с лишним полем', SSYLKA_POST + 'лицензия: неизвестно\n', 'О04'), ('ссылка, адрес из двух частей', SSYLKA_POST.replace(' | — | ', ' | '), 'О05')]
 
 
 # razdel: текст между двумя метками
@@ -69,9 +69,9 @@ def prochitat(blok):
         if stroka.startswith('- '):
             karta.setdefault('история', []).append(stroka)
         elif not dvoetochie or klyuch not in [*ZNACH, *TEKST, 'история']:
-            bedy.append(f'запись: ключа «{klyuch}» нет')
+            bedy.append(f'О04: лишнее поле {klyuch}')
         elif klyuch != 'история':
-            bedy += [f'запись: повтор «{klyuch}»'] if klyuch in karta else []
+            bedy += [f'О04: поле {klyuch} повторено'] if klyuch in karta else []
             karta[klyuch] = znach.strip()
     return karta, bedy
 
@@ -88,6 +88,7 @@ def podstavit(karta):
 def polya(k):
     nuzhno = SSYLKA if 'архив' in k else VSEGDA + (['пример', 'контрпример'] if k.get('тип') in ('правило', 'описание мира') else [])
     bedy = [('О13' if x.endswith('пример') else 'О04') + f': нет поля {x}' for x in nuzhno if not k.get(x)]
+    bedy += [f'О04: лишнее поле {x}' for x in k if 'архив' in k and x not in SSYLKA]
     for x, obrazec in ZNACH.items():
         if x in k and not re.fullmatch(obrazec, k[x]):
             bedy.append(f"{ {'id': 'О02', 'статус': 'О11'}.get(x, 'О05') }: {x} = {k[x]}")
