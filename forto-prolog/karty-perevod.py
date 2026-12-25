@@ -287,7 +287,7 @@ def otchet(bylo, stalo, pravki):
 # argumenty: ключи запуска
 def argumenty():
     r = argparse.ArgumentParser()
-     r.add_argument('--tip-forma')
+    r.add_argument('--tip-forma')
     r.add_argument('--zapisat', action='store_true')
     return r.parse_args()
 
