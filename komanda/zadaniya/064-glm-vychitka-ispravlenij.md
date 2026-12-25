@@ -7,9 +7,10 @@
 **Запуск на сервере:**
 
 ```
-cd ~/ii-komanda && git pull --ff-only && python3 -I komanda/zadaniya/proverki/064/sobrat_paket.py ~/zcode-kniga-E && bash tools/server-glm-ochered.sh ~/zcode-kniga-E E1
+cd ~/ii-komanda && git pull --ff-only && python3 -I komanda/zadaniya/proverki/064/sobrat_paket.py ~/zcode-kniga-E-064 && bash tools/server-glm-ochered.sh ~/zcode-kniga-E-064 E1
 ```
 
-**Ход:** `bash ~/ii-komanda/tools/server-glm-ochered.sh --hod ~/zcode-kniga-E`
+**Ход:** `bash ~/ii-komanda/tools/server-glm-ochered.sh --hod ~/zcode-kniga-E-064`
 **Выход:** `otvet-E1.md`, `proverka-E1.py`, `zhurnal.txt` - прислать все три.
 **Граница:** папку `logika/` меняет только решение учителя.
+**25.12 07:46:** первый запуск остановлен замком: папка `~/zcode-kniga-E` на сервере уже есть. Очередь не пошла, старая папка не тронута; имя сменено на `~/zcode-kniga-E-064`.
