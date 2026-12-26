@@ -1,0 +1,13 @@
+[
+{"n":1,"polka":"команда","vopros":"Какой браузер стоит на сервере?","mesta":[["ii-komanda","komanda/SERVER.md","Google Chrome|Яндекс Браузер"]]},
+{"n":2,"polka":"уроки","vopros":"Откуда брать шрифты для приложения урока?","mesta":[["teacher-workpad","PRAVILA-PRILOZHENIJ.md","Шрифты"]]},
+{"n":3,"polka":"уроки","vopros":"Когда у седьмого класса кибернетика?","mesta":[["teacher-workpad","plan/","Кибернетика"]]},
+{"n":4,"polka":"мир_книги","vopros":"Куда перенесли столицу после чумы?","mesta":[["komi-perm-game-calendar","docs/mir/gosudarstvo.md","Чердынь"]]},
+{"n":5,"polka":"мир_книги","vopros":"Есть ли у джинна выбор?","mesta":[["komi-perm-game-calendar","docs/mir/dusha.md","Выбор есть"]]},
+{"n":6,"polka":"календарь","vopros":"Как считать дни на пальцах?","mesta":[["komi-perm-game-calendar","docs/kalendar.md","левой руке"]]},
+{"n":7,"polka":"календарь","vopros":"Почему белая октава стоит последней?","mesta":[["komi-perm-game-calendar","docs/cveta.md","белая октава"]]},
+{"n":8,"polka":"дракон_граф","vopros":"Почему ДРАКОН-ГРАФ, а не просто GRAF?","mesta":[["drakon-graf","docs/research/07_","GrAF"]]},
+{"n":9,"polka":"живой_конспект","vopros":"Что можно взять у StepInDev для живого конспекта?","mesta":[["zhivoj-konspekt","docs/research/11_StepInDev.md",""]]},
+{"n":10,"polka":"личное","vopros":"Что я рассказывал про школьное оборудование?","mesta":[["memory_maryam_ai","pamyat/proekt-razrabotka-urokov/topics/shkola-oborudovanie.md",""]]},
+{"n":"контроль","polka":"везде","vopros":"Почему трава зелёная?","mesta":[]}
+]
