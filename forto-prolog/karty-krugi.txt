@@ -1,0 +1,94 @@
+# Ссылки «на потом» в кругах состава (О10), проба 26.12.2026: откуда | куда | как | строка кода
+# потом - вызов внутри обработчика (кнопка, таймер); передано - имя отдано другому слову или совпало с переменной
+# Номера - после перевода (карточки «Фишинга» - 12014-12023)
+10023 | 10060 | потом | reshenieUchitelya → postroitE2: r.appendChild(knopka('Учитель: даём', function () { S.bilReshenie = 'dat'; sohranit(); postroitE2(); }));
+10024 | 10021 | потом | zadanieBil → proveritBil: d.appendChild(knopka('Проверить три клетки', function () { proveritBil(otv); }, 'glav'));
+10026 | 10060 | потом | knopkaZhetona → postroitE2: postroitE2();
+10035 | 10036 | потом | shagSlova → zapisatSlovo: d.appendChild(knopka('Записать', function () { zapisatSlovo(p); }, 'glav'));
+10038 | 10065 | потом | ryadVyborov → perestroitTekushchij: r.appendChild(knopka(tekst, function () { zapisat(i); sohranit(); perestroitTekushchij(); }, i === vybrano ? 'vybran' : ''));
+10044 | 10041 | потом | blokZadachi → proveritZadachu: d.appendChild(knopka('Проверить', function () { proveritZadachu(otv); }, 'glav'));
+10048 | 10063 | потом | blokAvtorstva → postroitE3: r.appendChild(knopka('Скопировать подпись', function () { S.podpis = true; sohranit(); postroitE3(); skopirovat(tekstPodpisi()); }));
+10050 | 10051 | передано | blokVyvoda → sdatProtokol: d.appendChild(knopka('Сдать протокол', sdatProtokol, 'glav'));
+10056 | 10055 | потом | blokKoda → postroitE1: r.appendChild(knopka(k, function () { S.kod = k; S.t0 = S.t0 ¦¦ Date.now(); sohranit(); postroitE1(); }, S.kod === k ? 'vybran' : ''));
+10059 | 10055 | потом | blokKartinki → postroitE1: d.appendChild(knopka('Скачать картинку', function () { Kartinka.skachat(holst, 'ekspertiza-' + S.kod + '.png'); S.skachano = true; sohranit(
+10061 | 10016 | потом | blokSoseda → proveritStroku: if (S.stroka < M) { d.appendChild(knopka('Проверить строку ' + S.stroka, function () { proveritStroku(otv); }, 'glav')); }
+10065 | 10055 | передано | perestroitTekushchij → postroitE1: var stroiteli = { e1: postroitE1, e2: postroitE2, e3: postroitE3 };
+10065 | 10063 | передано | perestroitTekushchij → postroitE3: var stroiteli = { e1: postroitE1, e2: postroitE2, e3: postroitE3 };
+10155 | 9493 | потом | hodS → proveritS: b.addEventListener('click', function () { proveritS(parseInt(pole.value, 10)); });
+10156 | 9494 | потом | hodVyhod → proveritVyhod: b.addEventListener('click', function () { proveritVyhod(y); });
+10157 | 9495 | потом | hodVetka → proveritVetku: b.addEventListener('click', function () { proveritVetku(id); });
+10212 | 10209 | передано | pokrasit → liniya: l.setAttribute('class', 'liniya liniya--' + sostoyanie);
+10313 | 10323 | потом | knopkiMetok → pokazat: var b = knopka(m, function () { S.uch.metki[i] = m; pokazat(); }, 'knopka' + (S.uch.metki[i] === m ? ' vybrana' : ''));
+10314 | 10323 | потом | shagSbor → pokazat: return [knopka(U.etapy[1] + ' →', function () { S.uch.etap = 1; pokazat(); }, 'knopka knopka--glav')];
+10315 | 10323 | потом | shagRazmetka → pokazat: var b = knopka(U.knopkaObuchit, function () { S.uch.model = global.Uchenie.obuchit(razmechennyj()); S.uch.etap = 2; pokazat(); }, 'knopka kn
+10316 | 10323 | потом | shagObuchenie → pokazat: return [knopka(U.etapy[3] + ' →', function () { S.uch.itog = global.Uchenie.proverit(S.uch.model); S.uch.etap = 3; pokazat(); }, 'knopka kno
+10318 | 10323 | потом | shagProverka → pokazat: if (!S.uch.zvezda) { kn.push(knopka(U.zvezda, function () { S.uch.zvezda = true; S.uch.etap = 0; pokazat(); }, 'knopka')); }
+10320 | 10319 | потом | shagEtapy → nazhatEtap: var b = knopka(e, function () { nazhatEtap(e); }, 'knopka');
+10323 | 10314 | передано | pokazat → shagSbor: var shagi = [shagSbor, shagRazmetka, shagObuchenie, shagProverka, shagEtapy];
+10323 | 10315 | передано | pokazat → shagRazmetka: var shagi = [shagSbor, shagRazmetka, shagObuchenie, shagProverka, shagEtapy];
+10323 | 10316 | передано | pokazat → shagObuchenie: var shagi = [shagSbor, shagRazmetka, shagObuchenie, shagProverka, shagEtapy];
+10323 | 10318 | передано | pokazat → shagProverka: var shagi = [shagSbor, shagRazmetka, shagObuchenie, shagProverka, shagEtapy];
+10323 | 10320 | передано | pokazat → shagEtapy: var shagi = [shagSbor, shagRazmetka, shagObuchenie, shagProverka, shagEtapy];
+10414 | 10415 | потом | dostavitPoOdnoj → sleduyushchaya: if (idet) { setTimeout(function () { sleduyushchaya(r, repliki.slice(1), posle, kazhdaya); }, pauza(r)); }
+10437 | 10438 | передано | narisovatMasterskuyu → shagMasterskoj: if (S.master.shag < m.dialog.length) { dej.appendChild(Slova.knopkaDalshe('Дальше', true, shagMasterskoj)); }
+10459 | 10457 | потом | narisovatSovu → sprositSovu: T.sova.gotovye.forEach(function (v) { g.appendChild(Slova.knopka(v, function () { sprositSovu(v); })); });
+10489 | 10496 | передано | narisovatKartu → vybratOtmetku: var svg = K.narisovatNebo(el('doska-nebo'), T.noch, { podpisi: true, klass: klassOtmetki, nazhatie: vybratOtmetku });
+10490 | 10499 | потом | knopkaPosta → obnovit: d.appendChild(Slova.knopka('Пост ' + n, function () { B.post = n; B.vybor = ''; B.kod = ''; B.soobshchenie = null; obnovit(); }, 'vtor post'
+10492 | 10499 | потом | narisovatShag → obnovit: if (B.kod) { d.appendChild(sozdat('div', 'kod-bolshoj', B.kod)); d.appendChild(Slova.knopka('Готово — спрятать код', function () { B.kod = '
+10493 | 10498 | потом | blokShaga → podtverdit: var k = Slova.knopka(shag === 4 ? 'ОТМЕТИТЬ КАК КАНДИДАТ' : 'Подтвердить улику', function () { podtverdit(shag); }, 'glav');
+10522 | 10525 | потом | knopkaVida → proveritPovtor: var b = Slova.knopka(v, function () { S.povtor[i] = v; proveritPovtor(); }, 'vtor' + (S.povtor[i] === v ? ' vybran' : ''));
+10534 | 10539 | потом | knopkiRegressii → narisovatRegressiyu: var b1 = Slova.knopka(R.knopkaObuchit, function () { S.reg.obuchena = true; sohranit(); narisovatRegressiyu(); }, 'glav');
+10535 | 10539 | потом | knopkaOtmetkiReg → narisovatRegressiyu: var b = Slova.knopka(id, function () { S.reg.vybor = id; S.reg.ok = id === verno; sohranit(); narisovatRegressiyu(); }, 'vtor' + (S.reg.vybo
+10537 | 10539 | потом | ruchnayaRegressii → narisovatRegressiyu: narisovatRegressiyu();
+10544 | 10552 | потом | knopkiKlassifikacii → narisovatKlassifikaciyu: var b1 = Slova.knopka(Kl.knopkaObuchit, function () { S.kl.obuchena = true; sohranit(); narisovatKlassifikaciyu(); }, 'glav');
+10550 | 10551 | потом | vyborTipa → proveritRuchnuyuKl: r.appendChild(Slova.knopka(v[1], function () { S.kl.ruchnaya[tip] = v[0]; proveritRuchnuyuKl(); }, 'vtor' + (S.kl.ruchnaya[tip] === v[0] ? '
+10561 | 10569 | потом | knopkiKlasterizacii → narisovatKlasterizaciyu: var b1 = Slova.knopka(Kn.knopkaShag, function () { S.kn.shag++; sohranit(); narisovatKlasterizaciyu(); }, 'glav');
+10567 | 10566 | передано | ruchnayaKlasterizacii → proveritChislaKn: d.appendChild(poliaChisel(nadpisiCentrov(), S.kn.ruchnaya, proveritChislaKn));
+10568 | 10569 | потом | voprosOdinochki → narisovatKlasterizaciyu: r.appendChild(Slova.knopka(v, function () { S.kn.vybor = v; S.kn.ruchnayaOk = i === 0; sohranit(); narisovatKlasterizaciyu(); }, 'vtor' + (S
+10647 | 10675 | потом | knopkaShkaly → perejti: var b = Slova.knopka(tekst, function () { perejti(ekran); }, klass);
+10781 | 10782 | передано | shapkaSvg → svg: return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + VYSOTA + '" font-family="sans-serif">';
+11095 | 11166 | передано | birka → bukva: svg('text', { 'class': 'birka-bukva', x: x, y: y + 29 }, g).textContent = bukva.toUpperCase();
+11145 | 11166 | передано | nomerPoBukve → bukva: K.busy.forEach((x, i) => { if (n < 0 && !x.vzyata && x.b.bukva === bukva) { n = i; } });
+11173 | 11174 | потом | dalshe → pustit: tajmery.dalshe = setTimeout(() => { if (nomer === L.nomer) { pustit(); } }, ms);
+11174 | 11175 | передано | pustit → kadr: if (b) { L.tek = { b: b, x: B.sluchajnoe(KOLONKI), start: Date.now() }; L.tek.g = B.narisovat(window.Igra.sloi().pole, b, L.tek.x, VERH, R, 
+11212 | 11257 | передано | rasstoyanie → stroka: var stroka = [];
+11256 | 11255 | потом | strelki → sdvinut: b.append(Slova.knopka('▲', function () { sdvinut(id, i, -1); }, 'strelka'),
+11257 | 11254 | потом | stroka → vvod: pole.addEventListener('input', function (e) { vvod(id, i, pole, uzel, e); });
+11281 | 11282 | потом | knopkiVariantov → otvetNablyudeniya: v.append(Slova.knopka(t, function () { otvetNablyudeniya(t === q.varianty[0]); }, 'variant'));
+11282 | 11280 | передано | otvetNablyudeniya → voprosNablyudeniya: if (verno) { S.nabl++; sohranit(); setTimeout(voprosNablyudeniya, 700); }
+11317 | 11311 | потом | risovatTerminal → vzlomat: gr.addEventListener('pointerdown', function () { vzlomat(t); });
+11365 | 11394 | потом | pokazatMasterskuyu → pokazatUzel: b.appendChild(poleOtveta(Shifry.otvetZadaniya(z), function () { S.nauchen[id] = true; S.oshibok = 0; sohranit(); pokazatUzel(); }));
+11393 | 11402 | потом | pokazatVhod → perejti: k.appendChild(Slova.knopka('Войти в бункер', function () { perejti('u1'); }, 'glav'));
+11394 | 11395 | передано | pokazatUzel → sleduyushchij: if (S.projden[S.uzel]) { d.appendChild(Slova.knopka(S.uzel === 5 ? 'К финалу' : 'Дальше: узел ' + (S.uzel + 1), sleduyushchij, 'glav')); }
+11398 | 11400 | потом | pokazatZapiski → zapiskaReshena: b.appendChild(poleOtveta(z.vhod, function () { zapiskaReshena(i); }));
+11533 | 11544 | потом | uzelRepliki → vybratRepliku: u.addEventListener('click', function () { vybratRepliku(i); });
+11542 | 11543 | потом | sleduyushchaya → poslePauzy: setTimeout(function () { poslePauzy(nomer); }, pauza(r));
+11549 | 11540 | передано | deloChtenie → doslat: d.appendChild(Slova.knopka('Показать весь чат сразу', doslat, 'melkaya'));
+11551 | 11547 | передано | deloVybor → prilozhitKDelu: d.appendChild(Slova.knopka('Приложить к делу', prilozhitKDelu, 'glav'));
+11552 | 11546 | потом | deloPodskazki → poprositPodskazku: if (n < vsego) { d.appendChild(Slova.knopka('Подсказка (' + (n + 1) + ' из ' + vsego + ')', function () { poprositPodskazku(u); }, 'melkaya'
+11556 | 11534 | потом | dostavitOstalnoe → narisovatLentu: dostavitPoOdnoj(ostalos, function () { narisovatLentu(); narisovatDelo(); });
+11559 | 11560 | потом | variantyPary → otvetitPare: var b = Slova.knopka(pary[i][podpis], function () { otvetitPare(imya, i, otvet); }, 'vtor');
+11562 | 11570 | потом | knopkaChisla → narisovatSverku: var b = Slova.knopka(String(n), function () { S.schet = n; sohranit(); narisovatSverku(); }, 'vtor');
+11574 | 11577 | потом | knopkaShkaly → pokazatEkran: var b = Slova.knopka(e.nazvanie.split('. ')[0], function () { pokazatEkran(e.id); }, e.id === S.ekran ? 'tek' : '');
+11727 | 11723 | потом | polozhitVMeshok → sleduyushchijMeshok: uzel.addEventListener("click", function () { sleduyushchijMeshok(i); });
+11730 | 11729 | передано | narisovatKrugi → sleduyushchayaZona: var pri = sleduyushchayaZona;
+11798 | 11831 | потом | dalshe → pokazatEkran: mesto.appendChild(Slova.knopkaDalshe('Дальше', !!S.gotovo[id], function () { pokazatEkran(sleduyushchij); }));
+11911 | 11917 | потом | knopkaDejstviya → vybrat: var k = Slova.knopka(TEKST.DEJSTVIYA[klyuch], function () { vybrat(n, klyuch); }, 'dejstvie ' + klyuch);
+11912 | 11914 | потом | pult → pokazatPriznak: p.append(Slova.knopka(D.priznak, function () { pokazatPriznak(n); }, 'vtor'));
+9224 | 9235 | потом | sdelatBanki → kapnut: b.addEventListener('click', function () { kapnut(k.id); });
+9232 | 10144 | передано | uspehPechati → sleduyushcheePechati: Govorun.skazat(z.uspeh, sleduyushcheePechati);
+9313 | 9309 | потом | blokiVrat → postroitVrata: v.zadaniya.forEach(function (z, i) { bloki.push(sozdatZadanie(klyuchi[i], z, function () { postroitVrata(v, indeks); })); });
+9476 | 9477 | передано | risovatVhod → perevernutKletku: var t = N.narisovatSetku(el('n-vhod'), S.vhod, perevernutKletku);
+9507 | 9511 | потом | knopkaKuchki → risovat3: b.addEventListener('click', function () { S.kuchkiUchenika[nomer] = kuchka; zapomnit(); risovat3(); });
+9535 | 9538 | потом | sdelatObrazcy → vybratObrazec: b.addEventListener('click', function () { vybratObrazec(i); });
+9538 | 9539 | передано | vybratObrazec → sleduyushcheeImya: Govorun.skazat(z.poyasnenie, sleduyushcheeImya);
+9642 | 9641 | передано | nachatSlovo → slovoGotovo: if (!vse) { POLE = novoePole(slova[S.slovo], S.alfavit, 'pole-rasshifrovki', { gotovo: slovoGotovo }); }
+9710 | 9711 | потом | sleduyushchaya → pechatatStroku: setTimeout(function () { pechatatStroku(spisok, n + 1, pokolenie); }, SKOROST.pauzaStroki);
+9711 | 9710 | потом | pechatatStroku → sleduyushchaya: pechatatBukvy(novayaStroka(spisok[n].klass), spisok[n].tekst, 0, pokolenie, function () { sleduyushchaya(spisok, n, pokolenie); });
+9728 | 9727 | потом | plitkaBrigady → zapisat: var p = knopka('', function () { B.vybrana = i + 1; zapisat(); }, 'brigada' + (B.vybrana === i + 1 ? ' vybrana' : ''));
+9731 | 9727 | потом | knopkiBrigady → zapisat: r.appendChild(knopka(D.sobran, function () { br.sobran = true; zapisat(); }, br.sobran ? '' : 'glav'));
+9732 | 9727 | потом | knopkaBloka → zapisat: var b = knopka('Блок ' + k + (est ? ' ✔' : ''), function () { if (!est) { br.bloki.push(k); } zapisat(); }, est ? '' : 'glav');
+9935 | 9937 | потом | postroitKody → postroitStart: b.addEventListener('click', function () { S.kod = k; sohranit(); postroitStart(); });
+9936 | 9937 | потом | postroitGipotezy → postroitStart: b.addEventListener('click', function () { S.gip = i; sohranit(); postroitStart(); });
+9956 | 9960 | потом | knopkaVerdikta → postroitProgony: b.addEventListener('click', function () { S.progony[id] = S.progony[id] ¦¦ {}; S.progony[id].verdikt = v; sohranit(); postroitProgony(); });
+9959 | 9960 | потом | poleSlova → postroitProgony: vvod.addEventListener('change', function () { S.progony[id] = S.progony[id] ¦¦ {}; S.progony[id].slovo = vvod.value; sohranit(); postroitPro

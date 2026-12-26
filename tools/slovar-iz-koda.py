@@ -115,10 +115,22 @@ def fajly_atomov(papka):
     return sorted(f for f in Path(papka).glob("[0-9]*-*.md") if nomer_fajla(f) is not None)
 
 
-# pervyj_svobodnyj: наибольший номер в папке плюс 1 (пустая папка — 9000)
+# koren_slovarya: папка slovar/, в которой лежит папка выхода; нет такой — сама папка выхода
+def koren_slovarya(papka):
+    put = Path(papka).resolve()
+    vyshe = [p for p in [put, *put.parents] if p.name == "slovar"]
+    return vyshe[0] if vyshe else put
+
+
+# nomera_slovarya: номера всех миров — счётчик один на вселенную (учитель 26.12: 10391–10400 вышли дважды)
+def nomera_slovarya(papka):
+    nomera = {nomer_fajla(f) for f in koren_slovarya(papka).rglob("[0-9]*-*.md")}
+    return nomera - {None}
+
+
+# pervyj_svobodnyj: наибольший номер словаря плюс 1, но не меньше 9000 (кандидаты — с 9000)
 def pervyj_svobodnyj(papka):
-    nomera = [nomer_fajla(f) for f in fajly_atomov(papka)]
-    return max(nomera) + 1 if nomera else 9000
+    return max(nomera_slovarya(papka) | {8999}) + 1
 
 
 # istochnik_atoma: номер, коммит, файл и имя слова из строки «источник» атома (не код — None)
@@ -283,10 +295,9 @@ def zapisat(atomy, kopii, arg):
     return len(novye(atomy))
 
 
-# zanyato: номера, уже занятые в папке выхода (защита от повторной выдачи)
+# zanyato: номера, уже занятые в любом мире словаря (защита от повторной выдачи)
 def zanyato(papka, atomy):
-    est = {nomer_fajla(f) for f in fajly_atomov(papka)}
-    return sorted(est & {a["nomer"] for a in atomy})
+    return sorted(nomera_slovarya(papka) & {a["nomer"] for a in atomy})
 
 
 # razbor: аргументы командной строки

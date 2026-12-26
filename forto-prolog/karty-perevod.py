@@ -11,6 +11,7 @@ from pathlib import Path
 SLOVAR = Path('slovar')
 SEGODNYA, KTO = '2026-12-26', 'Марьям'
 SBORKA = Path('forto-prolog/karty-sborka.txt')   # номер | тип | вид | сомнение (Р97)
+KRUGI = Path('forto-prolog/karty-krugi.txt')     # откуда | куда | как | строка кода (О10)
 BLOK = re.compile(r'(?s)```атом\n(.*?)\n```')
 ZAMENENO = re.compile(r'\| заменено (\d+)')
 GRAFA = re.compile(r"(?m)^графа\((\d+),.*, (-?1|0), (?:'[^']*'|\w+)\)\.")
@@ -190,6 +191,16 @@ def pustoj_sostav(pary, _):
     return '«состав: —» → «нет»' if procherk else ''
 
 
+# bez_krugov: убрать из «состава» то, что слово отдаёт на потом и чем замыкает круг (О10)
+def bez_krugov(pary, sreda):
+    ubrat_nomera = sreda['круги'].get(nomer(pary), set())
+    staroe = re.findall(r'\d+', znach(pary, 'состав'))
+    lishnie = [n for n in staroe if n in ubrat_nomera]
+    if lishnie:
+        postavit(pary, 'состав', ', '.join(n for n in staroe if n not in lishnie) or 'нет')
+    return f"из «состава» убрано {', '.join(lishnie)}: отдаётся на потом, не часть" if lishnie else ''
+
+
 # imya: заглавные буквы в id → строчные; файл переименует zapisat (Р42: имя живое, номер прежний)
 def imya(pary, _):
     staroe = znach(pary, 'id')
@@ -212,7 +223,7 @@ def status_iz_istorii(pary, _):
     return 'дата статуса ← последняя запись истории' if menyat else ''
 
 
-SMYSL = [tip, tip_forma, stroki_polej, shov, sostav, sostav_fishinga, novyj_nomer]                   # меняют содержание - нужна запись в историю
+SMYSL = [tip, tip_forma, stroki_polej, shov, sostav, sostav_fishinga, novyj_nomer, bez_krugov]                   # меняют содержание - нужна запись в историю
 ZAPIS = [bez_provereno, pustoj_sostav, imya, obyazatelno, ekspertiza]            # меняют только запись
 
 
@@ -241,6 +252,16 @@ def perevesti(ishodnik, sreda):
 def prochest_sborku():
     stroki = [s.split('|') for s in SBORKA.read_text(encoding='utf8').splitlines() if s and s[0] != '#']
     return {s[0].strip(): (s[1].strip(), s[2].strip()) for s in stroki}
+
+
+# prochest_krugi: номер → каких номеров в составе быть не должно
+def prochest_krugi():
+    krugi = defaultdict(set)
+    for s in KRUGI.read_text(encoding='utf8').splitlines():
+        if s and s[0] != '#':
+            otkuda, kuda = s.split(' | ')[:2]
+            krugi[otkuda].add(kuda)
+    return krugi
 
 
 # prochest: все файлы с блоком «атом»
@@ -313,7 +334,7 @@ def telo_celo(bylo, stalo):
 def svodka(pary):
     gruppy = defaultdict(list)
     for vid, imya in pary:
-        gruppy[re.sub(r'номер \d+ → \d+', 'номер → новый', vid)].append(imya)
+        gruppy[re.sub(r'(номер|убрано) [\d, →]+', r'\1 … ', vid)].append(imya)
     return [f'| {v} | {len(i)} | {i[0]} |' for v, i in sorted(gruppy.items(), key=lambda x: -len(x[1]))]
 
 
@@ -339,7 +360,7 @@ def glavnoe():
     a = argumenty()
     bylo = prochest()
     tipy = {'графа': 'элемент формы'}
-    sreda = {'номера': novye_nomera(bylo), 'замены': zameny(bylo), 'сборка': prochest_sborku(), 'типы': tipy}
+    sreda = {'номера': novye_nomera(bylo), 'замены': zameny(bylo), 'сборка': prochest_sborku(), 'круги': prochest_krugi(), 'типы': tipy}
     itog = {f: perevesti(t, sreda) for f, t in bylo.items()}
     stalo = {f: t for f, (t, _) in itog.items()}
     print(f'карточек {len(bylo)}, изменится {sum(bylo[f] != stalo[f] for f in bylo)}, '

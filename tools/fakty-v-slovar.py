@@ -81,11 +81,18 @@ def razbor():
     return r.parse_args()
 
 
+# zanyatye: какие из номеров уже есть в любом мире словаря (счётчик один на вселенную)
+def zanyatye(vyhod, nomera):
+    put = Path(vyhod).resolve()
+    koren = next((p for p in [put, *put.parents] if p.name == "slovar"), put)
+    return [n for n in nomera if any(koren.rglob("%d-*.md" % n))]
+
+
 # glavnoe: прочитать блоки, проверить номера, записать атомы
 def glavnoe():
     arg = razbor()
     spisok = bloki(Path(arg.kandidaty).read_text(encoding="utf-8"))
-    zanyato = [n for n in range(arg.nomer, arg.nomer + len(spisok)) if list(Path(arg.vyhod).glob("%d-*" % n))]
+    zanyato = zanyatye(arg.vyhod, range(arg.nomer, arg.nomer + len(spisok)))
     kod = 1 if zanyato else 0
     for i, k in enumerate(spisok if not zanyato else []):
         aid, tekst = atom(k, arg.nomer + i, arg, pary(arg.zametka), pary(arg.citata))
