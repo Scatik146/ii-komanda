@@ -1,14 +1,19 @@
 #!/usr/bin/env python3
-"""Указатель решений и поиск по нему - одна программа. Учитель 26.12.2026 11:59.
+"""Прологовская база, указатель решений и поиск - одна программа. Учитель 26.12.2026 11:59 и 12:47.
 Из корня ii-komanda:
-  python3 -I kolybel/iskat.py "вопрос своими словами"      первые десять мест, записи целиком
+  python3 -I kolybel/iskat.py "вопрос своими словами"      сначала Пролог, потом десять мест из файлов
   python3 -I kolybel/iskat.py "вопрос" 20                  первые двадцать
   python3 -I kolybel/iskat.py --polki                      что на какой полке лежит
+  python3 -I kolybel/iskat.py --zapisat имя ГГГГ-ММ-ДД "суть" "слова учителя" файл:строка тема,+новая_тема ["зовут=слово:тема;..."] ["уточняет=старое;..."]
+  python3 -I kolybel/iskat.py --proverit <drakon-graf>/site/experiments/prolog/lib   тесты настоящим Прологом
+Прочла решение целиком - сразу --zapisat: в следующий раз Пролог подскажет и его, и другие слова.
 Указатель собирается заново при каждом запуске: устареть не может, хранить нечего.
 Ответ программы - места, а не «решали» или «не решали». Прошлых чатов она не видит."""
 import math, re, sys
 from collections import Counter
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import baza as B
 
 # ---------- полки: первая подошедшая; порядок важен ----------
 MIMO = r'^(slovar|rezerv|istochniki)/|^forto-prolog/024-otvet-glm/|^komanda/(vstavka/den|zadaniya/proverki|chernoviki/teacher-workpad)/|^kolybel/proba/'
@@ -76,22 +81,50 @@ def ukazatel(fajly):
         u[n] += z if n in CELIKOM else [x for x in z if est_reshenie(x[2] + ' ' + x[3])]
     return u
 
-def vystroit(zapisi, vopros):
-    """BM25: редкое слово дороже частого, длинная запись не выигрывает длиной. Ответ: (балл, запись)."""
+def vystroit(zapisi, vopros, eshche=()):
+    """BM25: редкое слово дороже частого, длинная запись не выигрывает длиной. Ответ: (балл, запись).
+    eshche - слова, которые подсказал Пролог: вес вдвое меньше, чем у слов самого вопроса."""
     meshki = [Counter(osnovy(z[2] + ' ' + z[3])) for z in zapisi]
     n = len(meshki); sred = sum(sum(m.values()) for m in meshki) / max(n, 1)
     bally = [0.0] * n
-    for w in set(osnovy(vopros)):
+    svoi = set(osnovy(vopros))
+    for w in svoi | set(eshche):
         df = sum(w in m for m in meshki)
-        idf = math.log(1 + (n - df + .5) / (df + .5))
+        idf = math.log(1 + (n - df + .5) / (df + .5)) * (1 if w in svoi else .5)
         for i, m in enumerate(meshki):
             if w in m: bally[i] += idf * m[w] * 2.2 / (m[w] + 1.2 * (.25 + .75 * sum(m.values()) / sred))
     return sorted(((b, z) for b, z in zip(bally, zapisi) if b > 0), key=lambda x: -x[0])
 
 # ---------- верхний слой ----------
-def iskat(u, vopros):
+def pohozhi(a, b):
+    """номер - номера, базис - базиса. Короткие слова - только точно: «нет» и «нету» разные."""
+    return a == b or (min(len(a), len(b)) >= 5 and a[:5] == b[:5])
+
+def temy_voprosa(b, vopros):
+    """Темы, чьё имя или другое слово есть в вопросе: тема -> сработавшие слова."""
+    q = set(osnovy(vopros)); t = {}
+    for slovo, tema in b['zovut'] + [(x, x) for x in sorted(B.temy(b))]:
+        o = osnovy(slovo.replace('_', ' '))
+        if o and all(any(pohozhi(x, y) for y in q) for x in o): t.setdefault(tema, []).append(slovo)
+    return t
+
+def podskazat(b, vopros):
+    """Другие слова той же темы - из фактов зовут/2."""
+    t = temy_voprosa(b, vopros)
+    return {o for s, x in b['zovut'] if x in t for o in osnovy(s)} - set(osnovy(vopros))
+
+def iz_prologa(b, vopros):
+    """Решения базы: слова вопроса в сути и словах учителя, плюс тема; узкая тема весит больше широкой."""
+    t = temy_voprosa(b, vopros)
+    ves = {x: math.log(1 + len(b['resheniya']) / sum(y == x for _, y in b['pro'])) for x in t}
+    bally = {z[0]: s for s, z in vystroit([(i, 0, '', f'{f[1]} {f[2]}') for i, f in b['resheniya'].items()], vopros)}
+    for i, x in b['pro']:
+        if x in ves: bally[i] = bally.get(i, 0) + ves[x]
+    return sorted(bally, key=lambda i: (-bally[i], i))
+
+def iskat(u, vopros, eshche=()):
     """По кругу: сначала лучшее с каждой полки, потом вторые. Большая полка не заслоняет малую."""
-    ryady = [vystroit(z, vopros) for z in u.values()]
+    ryady = [vystroit(z, vopros, eshche) for z in u.values()]
     vyhod = []
     for i in range(max(map(len, ryady), default=0)):
         vyhod += [z for _, z in sorted((r[i] for r in ryady if len(r) > i), key=lambda x: -x[0])]
@@ -99,14 +132,29 @@ def iskat(u, vopros):
 
 def s_diska(): return {p.as_posix(): p.read_text('utf-8', 'replace') for p in Path('.').rglob('*.md') if not p.as_posix().startswith('.')}
 
+def pokazat_prolog(b, vopros):
+    nashla = iz_prologa(b, vopros)
+    print(f'=== Пролог: прочитано раньше, похожих {len(nashla)}, показаны первые пять ===')
+    for i in nashla[:5]:
+        data, sut, slova, mesto = b['resheniya'][i]
+        novee = [n for n, s in b['novee'] if s == i]
+        print(f'{i}, {data}: {sut}. «{slova}» -> {mesto}' + (f'; УТОЧНЕНО: {", ".join(novee)}' if novee else ''))
+
 def glavnoe(a):
     if not Path('komanda/README.md').exists(): sys.exit('запускать из корня ii-komanda')
     if not a: sys.exit(__doc__)
+    if a[0] == '--zapisat':
+        if len(a) < 7: sys.exit(__doc__)
+        print('Записано. Место целиком, прочесть до конца:\n' + B.zapisat(razrezat, *a[1:])); return
+    if a[0] == '--proverit': sys.exit(0 if len(a) > 1 and B.proverit(a[1]) else 1)
     u = ukazatel(s_diska())
     if a[0] == '--polki':
         for n, z in u.items(): print(f'{n}: записей {len(z)}, файлов {len({x[0] for x in z})}')
         return
-    nashla = iskat(u, a[0])
+    b = B.prochitat(B.BAZA.read_text('utf-8')); eshche = podskazat(b, a[0])
+    pokazat_prolog(b, a[0])
+    nashla = iskat(u, a[0], eshche)
+    print('\n=== Файлы' + (f' (ищу и по подсказке: {", ".join(sorted(eshche))})' if eshche else '') + ' ===')
     if not nashla: print('0 - слов вопроса нет ни в одной записи. Спросить другими словами; чаты смотреть отдельно.'); return
     for i, (p, n, zag, t) in enumerate(nashla[:int(a[1]) if len(a) > 1 else 10], 1):
         print(f'\n{i}. [{polka(p)}] {p}:{n}  § {zag}\n{t}')

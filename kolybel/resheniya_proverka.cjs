@@ -56,6 +56,13 @@ function sprosit(swipl, slovo) {
   vse(swipl, zapros).forEach((r) => console.log('  ' + r.Д + ' ' + r.И + ': ' + r.Суть + ' → ' + r.М));
 }
 
+// svyazi: ответ Пролога на каждое слово базы — для сверки с Питоном (iskat.py --proverit)
+function svyazi(swipl) {
+  const otvet = {};
+  vse(swipl, 'distinct(С-И, раньше(С, И, _, _))').forEach((r) => (otvet[r.С] = otvet[r.С] || []).push(r.И));
+  console.log('СВЯЗИ ' + JSON.stringify(otvet));
+}
+
 // glavnoe: загрузка, тесты, сверка слов, вопрос
 async function glavnoe(lib, slovo) {
   const swipl = await podnyat(path.resolve(lib));
@@ -63,7 +70,8 @@ async function glavnoe(lib, slovo) {
   const testy = zagruzheno && swipl.prolog.query('run_tests').once().success === true;
   console.log('тесты: ' + (testy ? 'прошли' : 'НЕ ПРОШЛИ'));
   const slova = sverit(swipl);
-  if (slovo) sprosit(swipl, slovo);
+  if (slovo && slovo !== '--vse') sprosit(swipl, slovo);
+  if (slovo === '--vse') svyazi(swipl);
   process.exitCode = testy && slova ? 0 : 1;
 }
 
