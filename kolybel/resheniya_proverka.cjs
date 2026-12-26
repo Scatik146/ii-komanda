@@ -81,4 +81,5 @@ async function glavnoe(lib, slovo) {
   process.exitCode = testy && slova ? 0 : 1;
 }
 
-glavnoe(process.argv[2], process.argv[3]);
+if (require.main === module) glavnoe(process.argv[2], process.argv[3]);
+module.exports = { podnyat, vse };

@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Прологовская база, указатель решений и поиск - одна программа. Учитель 26.12.2026 11:59 и 12:47.
 Из корня ii-komanda:
-  python3 -I kolybel/iskat.py "вопрос своими словами"      сначала Пролог, потом десять мест из файлов
+  python3 -I kolybel/iskat.py "вопрос своими словами"      Пролог, потом тема с репозиторием и веткой, места на её полках и десять решений
   python3 -I kolybel/iskat.py "вопрос" 20                  первые двадцать
   python3 -I kolybel/iskat.py --polki                      что на какой полке лежит
   python3 -I kolybel/iskat.py --zapisat имя ГГГГ-ММ-ДД "суть" "слова учителя" файл:строка тема,+новая_тема ["зовут=слово:тема;..."] ["уточняет=старое;..."]
+  python3 -I kolybel/iskat.py --tema "слово" полка          промах указателя тем: новое слово темы - сразу в kuda.pl
   python3 -I kolybel/iskat.py --proverit <drakon-graf>/site/experiments/prolog/lib   тесты настоящим Прологом
 Прочла решение целиком - сразу --zapisat: в следующий раз Пролог подскажет и его, и другие слова.
 Указатель собирается заново при каждом запуске: устареть не может, хранить нечего.
@@ -14,6 +15,7 @@ from collections import Counter
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import baza as B
+import kuda as K
 
 # ---------- полки: первая подошедшая; порядок важен ----------
 MIMO = r'^(slovar|rezerv|istochniki)/|^forto-prolog/024-otvet-glm/|^komanda/(vstavka/den|zadaniya/proverki|chernoviki/teacher-workpad)/|^kolybel/proba/'
@@ -83,7 +85,7 @@ def ukazatel(fajly):
         u[n] += z if n in CELIKOM else [x for x in z if est_reshenie(x[2] + ' ' + x[3])]
     return u
 
-def vystroit(zapisi, vopros, eshche=()):
+def vystroit(zapisi, vopros, eshche=(), osnovy=osnovy):
     """BM25: редкое слово дороже частого, длинная запись не выигрывает длиной. Ответ: (балл, запись).
     eshche - слова, которые подсказал Пролог: вес вдвое меньше, чем у слов самого вопроса."""
     meshki = [Counter(osnovy(z[2] + ' ' + z[3])) for z in zapisi]
@@ -142,24 +144,60 @@ def pokazat_prolog(b, vopros):
         novee = [n for n, s in b['novee'] if s == i]
         print(f'{i}, {data}: {sut}. «{slova}» -> {mesto}' + (f'; УТОЧНЕНО: {", ".join(novee)}' if novee else ''))
 
+VMESTITSYA = 24000   # знаков: больше среда обрежет сама и молча
+
+def vivesti(kuski, vsego):
+    """kuski: (адрес, текст). Запись - целиком или только адресом; обрезков нет. vsego - сколько знаков ещё можно. Ответ: сколько осталось."""
+    tolko_adres = []
+    for adres, tekst in kuski:
+        if len(tekst) > vsego: tolko_adres.append(adres); continue
+        print(f'\n{adres}\n{tekst}'.rstrip()); vsego -= len(tekst)
+    if tolko_adres: print('\nНе поместилось, открыть самой: ' + '; '.join(tolko_adres))
+    return vsego
+
+def pokazat_kuda(b, vopros, skolko=8):
+    """Тема, репозиторий, ветка и места. Ответ: сколько знаков осталось и какие места уже показаны."""
+    k = K.prochitat(K.KUDA.read_text('utf-8'), K.DEREVO.read_text('utf-8'), b)
+    nashla = K.polki_voprosa(k, vopros, osnovy, pohozhi); uvereno = bool(nashla) and nashla[0][1] >= K.UVERENNO
+    print('\n=== Куда: указатель тем ===')
+    for p, ball, slova in nashla:
+        mesta = '; '.join(dict.fromkeys(f'{r}, ветка {v}' + (f', {d}' if d else '') for q, r, v, d in k['gde'] if q == p))
+        print(f'{p} [{", ".join(slova)}] -> {mesta}')
+    if any(p == 'закрыто' for p, _, _ in nashla): print('закрыто: ' + k['polki']['закрыто'])
+    polki = [p for p, _, _ in nashla if p not in ('закрыто', 'решения')]
+    vezde = [p for p in k['polki'] if p not in ('закрыто', 'решения')]
+    if not uvereno: print('Тему не узнала - ищу на всех полках. Нашла место - записать слово: --tema "слово" полка'); polki = polki + [p for p in vezde if p not in polki]
+    mesta, bedy = K.iskat_na_polkah(k, polki, vopros, vystroit, razrezat, MIMO)
+    if polki and not mesta and uvereno:
+        print('На этих полках слов вопроса нет - ищу на всех остальных.')
+        mesta, eshche = K.iskat_na_polkah(k, [p for p in vezde if p not in polki], vopros, vystroit, razrezat, MIMO); bedy += eshche
+    for x in bedy: print('НЕ ИСКАЛА: ' + x)
+    kuski = [(f'[{p}] {r} ({v}) {f}:{n}' + ('' if p == 'личное' else f'  § {zag}'), '' if p == 'личное' else t) for p, (r, v, f, n, zag, t) in mesta[:skolko]]
+    return vivesti(kuski, VMESTITSYA), {(f, n) for _, (r, _, f, n, _, _) in mesta[:skolko] if r == 'ii-komanda'}
+
 def glavnoe(a):
     if not Path('komanda/README.md').exists(): sys.exit('запускать из корня ii-komanda')
     if not a: sys.exit(__doc__)
     if a[0] == '--zapisat':
         if len(a) < 7: sys.exit(__doc__)
         print('Записано. Место целиком, прочесть до конца:\n' + B.zapisat(razrezat, *a[1:])); return
-    if a[0] == '--proverit': sys.exit(0 if len(a) > 1 and B.proverit(a[1]) else 1)
+    if a[0] == '--tema':
+        if len(a) != 3: sys.exit(__doc__)
+        b = B.prochitat(B.BAZA.read_text('utf-8'))
+        K.zapisat_slovo(K.prochitat(K.KUDA.read_text('utf-8'), K.DEREVO.read_text('utf-8'), b), a[1], a[2], osnovy); print('Записано в kuda.pl'); return
+    if a[0] == '--proverit': sys.exit(0 if len(a) > 1 and B.proverit(a[1]) & K.proverit(a[1], B.prochitat(B.BAZA.read_text('utf-8'))) else 1)
     u = ukazatel(s_diska())
     if a[0] == '--polki':
         for n, z in u.items(): print(f'{n}: записей {len(z)}, файлов {len({x[0] for x in z})}')
         return
     b = B.prochitat(B.BAZA.read_text('utf-8')); eshche = podskazat(b, a[0])
     pokazat_prolog(b, a[0])
-    nashla = iskat(u, a[0], eshche)
-    print('\n=== Файлы' + (f' (ищу и по подсказке: {", ".join(sorted(eshche))})' if eshche else '') + ' ===')
+    ostalos, bylo = pokazat_kuda(b, a[0])
+    nashla = [z for z in iskat(u, a[0], eshche) if z[:2] not in bylo]
+    print('\n=== Решения в ii-komanda' + (f' (ищу и по подсказке: {", ".join(sorted(eshche))})' if eshche else '') + ' ===')
     if not nashla: print('0 - слов вопроса нет ни в одной записи. Спросить другими словами; чаты смотреть отдельно.'); return
-    for i, (p, n, zag, t) in enumerate(nashla[:int(a[1]) if len(a) > 1 else 10], 1):
-        print(f'\n{i}. [{polka(p)}] {p}:{n}  § {zag}\n{t}')
-    print(f'\nПохожих мест {len(nashla)}. Это не ответ: открыть место и прочесть раздел целиком. Чатов здесь нет.')
+    vivesti([(f'{i}. [{polka(p)}] {p}:{n}  § {zag}', t) for i, (p, n, zag, t) in enumerate(nashla[:int(a[1]) if len(a) > 1 else 10], 1)], ostalos)
+    print(f'\nПохожих решений {len(nashla)}. Это не ответ: открыть место и прочесть раздел целиком. Чатов здесь нет.')
+    print('Перед вопросом автору - строка «Прочла: файл, раздел». Нашла и не прочла - это 0.')
 
 if __name__ == '__main__': glavnoe(sys.argv[1:])
