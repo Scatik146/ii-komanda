@@ -1,4 +1,4 @@
-"""proverka.py — проверка блока удивления: девять пар и замки (Марьям, 18.12.2026).
+"""proverka.py — проверка блока удивления: девять пар, замки и замок на чтение (Марьям, 18 и 26.12.2026).
 
 Ожидаемая таблица — данные из старта 04-blok-udivleniya.md, а не расчёт программы.
 Все записи — во временной папке с git; настоящие прогнозы не трогаются.
@@ -16,6 +16,34 @@ import udivlenie as u  # noqa: E402
 PARY = [('1', '1', 'сбылось'), ('1', '−1', 'удивление'), ('1', '0', 'ждёт факта'),
         ('−1', '1', 'удивление'), ('−1', '−1', 'сбылось'), ('−1', '0', 'ждёт факта'),
         ('0', '1', '0 получил ответ'), ('0', '−1', '0 получил ответ'), ('0', '0', 'ждёт факта')]
+MESTO = 'blok-udivleniya/proba-osnovaniya.md'  # постоянный файл проб: строки 3 и 5
+SLOVA = 'согласен, делаем отдельной строкой'
+OB_AVTORE = 'учитель согласится на новый тип'
+# замок на чтение: что, прогноз, уверенность, место, слова, принят ли
+CHTENIE = [
+    ('об авторе с основанием — принят', OB_AVTORE, '1', MESTO + ':3', SLOVA, True),
+    ('короткое слово целой цитатой — принят', OB_AVTORE, '1', MESTO + ':5', 'а', True),
+    ('«автор» вместо «учитель», основание есть — принят', 'автор согласится', '−1', MESTO + ':3', SLOVA, True),
+    ('без места — отказ', OB_AVTORE, '1', '', '', False),
+    ('«автор» без места — отказ', 'это решит Автор', '1', '', '', False),
+    ('«Учителю» с большой буквы без места — отказ', 'Учителю понравится', '0', '', '', False),
+    ('место без слов — отказ', OB_AVTORE, '1', MESTO + ':3', '', False),
+    ('чужие слова — отказ', OB_AVTORE, '1', MESTO + ':3', 'никогда не делаем', False),
+    ('слова на другой строке — отказ', OB_AVTORE, '1', MESTO + ':5', SLOVA, False),
+    ('короткое слово вне цитаты — отказ', OB_AVTORE, '1', MESTO + ':3', 'дел', False),
+    ('нет такого файла — отказ', OB_AVTORE, '1', 'net-takogo.md:3', SLOVA, False),
+    ('нет такой строки — отказ', OB_AVTORE, '1', MESTO + ':999', SLOVA, False),
+    ('место без номера строки — отказ', OB_AVTORE, '1', MESTO, SLOVA, False),
+    ('файл вне ii-komanda — отказ', OB_AVTORE, '1', '/etc/passwd:1', 'root:x:0:0:root', False),
+    ('перенос строки в словах — отказ', OB_AVTORE, '1', MESTO + ':3', 'согласен,\n- П-001: x', False),
+    ('не нашла, уверенность 0 — принят', OB_AVTORE, '0', 'не нашла', 'новый тип', True),
+    ('не нашла, уверенность 1 — отказ', OB_AVTORE, '1', 'не нашла', 'новый тип', False),
+    ('не нашла, уверенность −1 — отказ', OB_AVTORE, '−1', 'не нашла', 'новый тип', False),
+    ('не нашла без слов поиска — отказ', OB_AVTORE, '0', 'не нашла', ' ', False),
+    ('не нашла, перенос строки в словах поиска — отказ', OB_AVTORE, '0', 'не нашла', 'тип\n- П-001: x', False),
+    ('не об авторе — по-старому', 'выйдет код 0', '1', '', '', True),
+    ('«авторизация» — не об авторе', 'авторизация пройдёт', '1', '', '', True),
+    ('не об авторе, но с ложным основанием — отказ', 'выйдет код 0', '1', MESTO + ':3', 'никогда не делаем', False)]
 SHAPKA = '# Проба\n\n| № | когда | автор | прогноз | уверенность | срок | источник | факт | когда факт |\n' + '|---' * 9 + '|\n\n## Хвост\n'
 
 
@@ -105,10 +133,48 @@ def zamki_pravki(papka):
     return spisok
 
 
+# zamok_chteniya: каждый случай из CHTENIE — на чистом файле
+def zamok_chteniya(papka):
+    spisok = []
+    for n, (imya, chto, uverennost, gde, slova, prinyat) in enumerate(CHTENIE):
+        put = novyj(papka, f'chtenie{n}')
+        argumenty = ('проба', chto, uverennost, 'сейчас', 'ответ автора', gde, slova)
+        if prinyat:
+            u.ozhidat(put, *argumenty)
+            verno = ('- П-001: ' in put.read_text(encoding='utf-8')) == bool(gde) and len(u.otkryt(put)[1]) == 1
+        else:
+            verno = otkazano(put, u.ozhidat, *argumenty)
+        spisok.append((imya, verno))
+    return spisok
+
+
+# osnovaniya_posle: основания копятся по порядку, не мешают причинам, после коммита не правятся
+def osnovaniya_posle(papka):
+    put = novyj(papka, 'osnovaniya')
+    zamenit(put, '## Хвост\n', '## Хвост\n- **П-001**: причина первой\n')
+    for slova in (SLOVA, 'согласен, делаем'):
+        u.ozhidat(put, 'проба', OB_AVTORE, '1', 'сейчас', 'ответ автора', MESTO + ':3', slova)
+    konec = put.read_text(encoding='utf-8').splitlines()[-3:]
+    spisok = [('два основания по порядку в одном разделе',
+               konec == ['## Основания', f'- П-001: {MESTO}:3 «{SLOVA}»', f'- П-002: {MESTO}:3 «согласен, делаем»'])]
+    kommit(put)
+    u.sverit(put, 'П-001', '−1')
+    spisok.append(('причина удивления — не основание', 'причина первой' in u.udivitsya(put)))
+    kommit(put)
+    zamenit(put, '- П-002: ', '- П-003: ')
+    spisok.append(('основание правили — отказ', otkazano(put, u.udivitsya)))
+    zamenit(put, '- П-003: ', '- П-002: ')
+    zamenit(put, '\n\n## Хвост', '\n| П-003 | 26.12.2026 10:00 | проба | учитель согласится | 1 | с | и | 0 | — |\n\n## Хвост')
+    spisok.append(('прогноз об авторе вписан рукой без основания — отказ', otkazano(put, u.udivitsya)))
+    kommit(put)
+    spisok.append(('старый прогноз об авторе без основания читается', u.udivitsya(put).startswith('П-001')))
+    return spisok
+
+
 # glavnoe: все проверки, печать, код выхода
 def glavnoe():
     with tempfile.TemporaryDirectory() as papka:
-        spisok = devyat_par(papka) + zamki_fakta(papka) + zamki_pravki(papka)
+        spisok = devyat_par(papka) + zamki_fakta(papka) + zamki_pravki(papka) + zamok_chteniya(papka) + osnovaniya_posle(papka)
     for imya, verno in spisok:
         print('да ' if verno else 'НЕТ', imya)
     sovpalo = sum(verno for _, verno in spisok)

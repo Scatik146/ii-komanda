@@ -4,8 +4,10 @@
 Итог не хранится: его считает слово «экв» ядра yadro-trit/trit.py из уверенности и факта.
 Замки: время прогноза ставят часы; факт раньше прогноза — отказ; известный факт не меняется;
 правка прогноза или известного факта мимо программы (сверка с последним коммитом) — отказ.
+Замок на чтение (автор 26.12.2026): прогноз об авторе — только с основанием: место и дословные слова
+в ii-komanda. Прежнего решения не нашла — «не нашла» и слова поиска, уверенность тогда только 0.
 Запуск:
-  python3 -I udivlenie.py ФАЙЛ ozhidat АВТОР ПРОГНОЗ УВЕРЕННОСТЬ СРОК ИСТОЧНИК
+  python3 -I udivlenie.py ФАЙЛ ozhidat АВТОР ПРОГНОЗ УВЕРЕННОСТЬ СРОК ИСТОЧНИК [ФАЙЛ:СТРОКА СЛОВА | "не нашла" СЛОВА_ПОИСКА]
   python3 -I udivlenie.py ФАЙЛ sverit НОМЕР ФАКТ [КОГДА_ФАКТ]
   python3 -I udivlenie.py ФАЙЛ udivitsya
 Код выхода: 0 — сделано, 1 — отказ (файл не изменён).
@@ -18,6 +20,9 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'yadro-trit'))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'kolybel'))
+import baza  # noqa: E402
+import iskat  # noqa: E402
 import trit  # noqa: E402
 
 # Данные.
@@ -28,6 +33,11 @@ TEKST_TRITA = {trit.ДА: '1', trit.НЕ_ЗНАЮ: '0', trit.НЕТ: '−1'}
 ITOGI = {trit.ДА: 'сбылось', trit.НЕТ: 'удивление', trit.НЕ_ЗНАЮ: '0 получил ответ'}
 CHASY = '%d.%m.%Y %H:%M'
 GOD_STARYH = '2026'  # записи П-001…П-005 — без года, все сделаны в 2026
+
+KOREN = Path(__file__).resolve().parent.parent  # места оснований — от корня ii-komanda
+OB_AVTORE = r'учител|\bавтор(?:а|у|ом|е)?\b'  # «автор» целым словом: «авторизация» — не о нём
+NE_NASHLA = 'не нашла'
+RAZDEL = '## Основания'
 
 
 # Otkaz: замок сработал, файл не меняем
@@ -75,6 +85,11 @@ def v_stroku(zapis):
     return '| ' + ' | '.join(zapis[p] for p in POLYA) + ' |'
 
 
+# ob_avtore: прогноз называет автора?  да: «учитель согласится»; нет: «авторизация пройдёт»
+def ob_avtore(prognoz):
+    return bool(re.search(OB_AVTORE, prognoz, re.I))
+
+
 # === Средний слой: файл, замки, итог ===
 # zapisi: все прогнозы текста: номер → запись; номер дважды — отказ
 def zapisi(tekst):
@@ -85,6 +100,45 @@ def zapisi(tekst):
             zamok(zapis['номер'] not in vse, f"номер {zapis['номер']} встретился дважды")
             vse[zapis['номер']] = zapis
     return vse
+
+
+# osnovaniya: строки «- П-NNN: …» текста: номер → строка; номер дважды — отказ
+def osnovaniya(tekst):
+    vse = {}
+    for stroka in tekst.splitlines():
+        najdeno = re.match(r'- (П-\d+): ', stroka)
+        if najdeno:
+            zamok(najdeno[1] not in vse, f'{najdeno[1]}: два основания')
+            vse[najdeno[1]] = stroka
+    return vse
+
+
+# slova_na_meste: слова стоят на названной строке файла ii-komanda, иначе отказ (проверка — из baza.py)
+def slova_na_meste(gde, slova):
+    mesto = re.fullmatch(r'(.+):(\d+)', gde)
+    zamok(mesto, f'«{gde}» — не место вида файл:строка')
+    put = (KOREN / mesto[1]).resolve()
+    zamok(put.is_relative_to(KOREN), f'{gde} — не в ii-komanda')
+    try:
+        zapis, nomer = baza.zapis_na_stroke(iskat.razrezat, str(put), int(mesto[2]))
+    except (SystemExit, ValueError) as beda:
+        raise Otkaz(f'основание: {beda}')
+    zamok(baza.slova_na_stroke(slova, zapis, nomer), f'слов «{slova}» нет на {gde} (короткие — целой цитатой в «»)')
+
+
+# osnovanie: проверить основание; ответ — текст для раздела, у прогноза не об авторе может быть пустым
+def osnovanie(prognoz, uverennost, gde, slova):
+    otvet = ''
+    if gde or slova or ob_avtore(prognoz):
+        zamok(gde.strip() and slova.strip(), 'прогноз об авторе — с местом и его словами или «не нашла» и слова поиска')
+        zamok((gde + slova).isprintable(), 'основание: перенос строки или невидимый знак')
+        if gde == NE_NASHLA:
+            zamok(chitat_trit(uverennost) == trit.НЕ_ЗНАЮ, 'прежнего решения не нашла — уверенность только 0')
+            otvet = f'{NE_NASHLA}, искала «{slova}»'
+        else:
+            slova_na_meste(gde, slova)
+            otvet = f'{gde} «{slova}»'
+    return otvet
 
 
 # zakommicheno: текст файла в последнем коммите; коммита с файлом нет — пусто
@@ -103,11 +157,23 @@ def ne_pravili(bylo, stalo):
         zamok(all(novaya.get(p) == staraya[p] for p in polya), f'{nomer}: запись правили после коммита')
 
 
+# osnovaniya_cely: старые основания не правили, у новых прогнозов об авторе они есть
+def osnovaniya_cely(bylo, tekst, vse):
+    est = osnovaniya(tekst)
+    for nomer, stroka in osnovaniya(bylo).items():
+        zamok(est.get(nomer) == stroka, f'{nomer}: основание правили после коммита')
+    novye = set(vse) - set(zapisi(bylo))
+    for nomer in sorted(novye):
+        zamok(nomer in est or not ob_avtore(vse[nomer]['прогноз']), f'{nomer}: прогноз об авторе без основания')
+
+
 # otkryt: прочитать файл и проверить, что прошлое не правили
 def otkryt(put):
     tekst = put.read_text(encoding='utf-8')
+    bylo = zakommicheno(put)
     vse = zapisi(tekst)
-    ne_pravili(zapisi(zakommicheno(put)), vse)
+    ne_pravili(zapisi(bylo), vse)
+    osnovaniya_cely(bylo, tekst, vse)
     return tekst, vse
 
 
@@ -138,6 +204,18 @@ def dopisat(tekst, stroka):
     return '\n'.join(stroki) + '\n'
 
 
+# dopisat_osnovanie: строка в раздел «Основания»; раздела нет — завести в конце файла
+def dopisat_osnovanie(tekst, stroka):
+    if RAZDEL not in tekst.splitlines():
+        tekst = tekst.rstrip('\n') + f'\n\n{RAZDEL}\n'
+    stroki = tekst.splitlines()
+    mesto = stroki.index(RAZDEL) + 1
+    while mesto < len(stroki) and stroki[mesto].startswith('- '):
+        mesto += 1
+    stroki.insert(mesto, stroka)
+    return '\n'.join(stroki) + '\n'
+
+
 # prichina: строка «- **П-NNN**…» из файла, если её написали
 def prichina(tekst, nomer):
     najdeno = [s for s in tekst.splitlines() if s.startswith(f'- **{nomer}**')]
@@ -146,14 +224,18 @@ def prichina(tekst, nomer):
 
 # === Верхний слой: три слова ===
 # ozhidat: записать прогноз и уверенность до события; ответ — номер
-def ozhidat(put, avtor, prognoz, uverennost, srok, istochnik):
+def ozhidat(put, avtor, prognoz, uverennost, srok, istochnik, gde='', slova_avtora=''):
     tekst, vse = otkryt(put)
     slova = [avtor, prognoz, srok, istochnik]
     zamok(all(s.strip() and not re.search(r'[|\n]', s) for s in slova), 'пустое поле, «|» или перенос строки')
     uverennost = TEKST_TRITA[chitat_trit(uverennost)]
+    opora = osnovanie(prognoz, uverennost, gde, slova_avtora)
     nomer = sleduyushchij(vse)
     znacheniya = [nomer, seychas().strftime(CHASY), avtor, prognoz, uverennost, srok, istochnik, '0', '—']
-    put.write_text(dopisat(tekst, v_stroku(dict(zip(POLYA, znacheniya)))), encoding='utf-8')
+    tekst = dopisat(tekst, v_stroku(dict(zip(POLYA, znacheniya))))
+    if opora:
+        tekst = dopisat_osnovanie(tekst, f'- {nomer}: {opora}')
+    put.write_text(tekst, encoding='utf-8')
     return nomer
 
 
