@@ -106,6 +106,14 @@ def osobye():
         yield chto + ' - запись', zap('особое', 'c.md')
     yield 'незакрытое /* - до конца файла; /* в кавычках - знаки', B.fakty("зовут('/* а', б).\n/* зовут(в, г).", 'зовут', 2) == [('/* а', 'б')]
     B.BAZA.write_text(do, 'utf-8')
+    with tempfile.TemporaryDirectory() as t:   # место вне репозитория (069, находка 3.3; автор 26.12 22:25)
+        slova = Path('c.md').read_text('utf-8'); snaruzhi = Path(t) / 'g.md'; snaruzhi.write_text(slova, 'utf-8')
+        Path('kod.py').write_text(slova, 'utf-8'); Path('ssylka.md').symlink_to(snaruzhi)
+        Path('papka').mkdir(); Path('papka/h.md').write_text(slova, 'utf-8')
+        for chto, put in (('выше корня', os.path.relpath(snaruzhi)), ('полный путь', str(Path('c.md').resolve())), ('с ./ впереди', './c.md'),
+                          ('не .md', 'kod.py'), ('ссылка наружу', 'ssylka.md')):
+            yield f'место: {chto} - отказ', not zap('особое', put)
+        yield 'место: папка внутри репозитория - запись', zap('особое', 'papka/h.md')
     yield 'пустое лишнее поле - отказ, а не падение', not zap('особое', 'c.md', '')
     cherta = 'текст\n---\nучитель: «слова подлиннее, чем надо»\n'
     yield 'черта --- в абзаце не сдвигает строки', [(n, t) for _, n, _, t in I.razrezat('ч', cherta)] == [(1, 'текст'), (3, cherta.split('\n')[2])]

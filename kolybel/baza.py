@@ -64,6 +64,12 @@ def slova_na_stroke(slova, zapis, nomer):
     return any(m.start() < pervaya and m[0].count('\n') < 2 for m in re.finditer(obr, ot_stroki))
 
 # ---------- пополнение ----------
+def svoj_fajl(put):
+    """Место решения - только .md внутри репозитория и записан так же, как в указателе (автор 26.12 22:25): иначе поиск его не найдёт.
+    пример: komanda/README.md; контрпример: ../a.md, /home/a.md, ./a.md, kod.py, ссылка наружу."""
+    p = Path(put)
+    return put.endswith('.md') and p.as_posix() == put and not p.is_absolute() and '..' not in p.parts and p.resolve().is_relative_to(Path.cwd().resolve())
+
 def zamenit_fajl(put, tekst):
     """Сначала рядом целиком, потом одним движением на место: обрыв оставит старую базу целой."""
     ryadom = put.with_name(put.name + '.novaya')
@@ -84,6 +90,7 @@ def zapisat(razrezat, imya, data, sut, slova, gde, spisok_tem, *eshche):
     zamok(sut.strip() and slova.strip(), 'пустая суть или слова')
     zamok(all(x.isprintable() for x in (sut, slova, gde, spisok_tem, *eshche)), 'перенос строки или невидимый знак')
     m = re.fullmatch(r'(.+):(\d+)', gde); zamok(m, 'место - файл:строка')
+    zamok(svoj_fajl(m.group(1)), f'место {m.group(1)} - не .md внутри репозитория (путь от корня, без ./ и ..)')
     zapis, nomer = zapis_na_stroke(razrezat, m.group(1), int(m.group(2)))
     zamok(slova_na_stroke(slova, zapis, nomer), f'слов «{slova}» нет на {gde} (короткие нужны целой цитатой в «»). Там: {zapis[:300]}')
     if re.fullmatch(r'р\d+', imya): zamok(zapis.startswith(f'| Р{imya[1:]} |'), f'на {gde} не строка Р{imya[1:]}')
