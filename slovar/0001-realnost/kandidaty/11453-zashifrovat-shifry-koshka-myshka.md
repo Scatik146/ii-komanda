@@ -8,13 +8,11 @@ id: 11453-zashifrovat-shifry-koshka-myshka
 выход: значение
 изменяет: —
 истинность: —
-проверено: нет
 источник: [А] teacher-workpad@49b4387 8-klass/iiib-11-shifry-koshka-myshka/shifry.js: «// zashifrovat: применить слоты по порядку → { sloi:[{id, vyhod, propushchen}], itog, slovar }»
 лицензия: неизвестно
 статус: черновик | 2026-12-08 | Claude
 версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
-критичный: -1
 состав: 11413, 11445, 11452
 история:
 - 2026-12-08 | Claude | создан кандидатом программой tools/slovar-iz-koda.py; описание — строка над словом, тело не проверялось

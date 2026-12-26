@@ -21,7 +21,8 @@
                                          с 9000 и дальше, растут без верхней границы — учитель 29.11 13:26)
 
 Описание берётся из строки над словом: это пересказ автора кода, тело не проверено
-(ОЧ-Б7) — поэтому «проверено: нет», статус «черновик». Код по-фортовски.
+(ОЧ-Б7) — поэтому статус «черновик». Запись — по pravila/FORTO-PROLOG-YAZYK.md: «проверено» считается (Р79),
+«экспертиза» не пишется, её даёт тип (Р44). В составе — то, что слово вызывает само, а не отдаёт на потом (Р98). Код по-фортовски.
 """
 import argparse
 import re
@@ -34,6 +35,10 @@ from pathlib import Path
 SLOVO = re.compile(r"^// ?([\w$]+): ?(.+)\n((?://[^\n]*\n)*)function\s+\1\s*\(([^)]*)\)\s*\{\n(.*?)\n\}", re.M | re.S)
 ISTOCHNIK = re.compile(r"^источник: \[А\] teacher-workpad@(\w+) (\S+): «// ([\w$]+):", re.M)
 SKRIPT = re.compile(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", re.S)
+KOMMENTARIJ = re.compile(r"//[^\n]*|/\*.*?\*/", re.S)
+PEREBOR = re.compile(r"\.(forEach|map|filter|some|every|reduce|find|findIndex|sort|flatMap)\s*\($")
+SKOBKA = re.compile(r"(?:\bfunction\b[^{]*|\([^()]*\)\s*=>\s*|\w+\s*=>\s*)\{|\{|\}")
+STRELKA = re.compile(r"(\([^()]*\)|\w+)\s*=>\s*[^;{}\n]*$")
 NOMER = re.compile(r"^(\d+)-")
 DANNYE = ("tekst.js", "dannye.js", "test.cjs")
 DATA = date.today().isoformat()
@@ -64,10 +69,37 @@ def vse_slova(koren, papki):
     return spisok
 
 
-# upominaet: имя слова стоит в теле как имя (вызов или передача), а не как ключ или свойство
+# otkrytye: что открыто перед этим местом — «б» блок, «с» функция внутри map/forEach (сразу), «п» функция на потом
+def otkrytye(do):
+    stek = []
+    for m in SKOBKA.finditer(do):
+        if m.group(0) == "}":
+            stek = stek[:-1]
+        elif m.group(0) == "{":
+            stek.append("б")
+        else:
+            stek.append("с" if PEREBOR.search(do[:m.start()].rstrip()) else "п")
+    return stek
+
+
+# strelka_na_potom: перед местом открыта короткая стрелка => без скобок, и она не внутри map/forEach
+def strelka_na_potom(do):
+    m = STRELKA.search(do)
+    return m is not None and PEREBOR.search(do[:m.start()].rstrip()) is None
+
+
+# zovyot_zdes: в этом месте слово вызвано самим телом, а не отдано кнопке, таймеру или другому слову (Р98)
+def zovyot_zdes(telo, m):
+    do = telo[:m.start()]
+    vyzov = telo[m.end():].lstrip().startswith("(") or PEREBOR.search(do.rstrip()) is not None
+    return vyzov and "п" not in otkrytye(do) and not strelka_na_potom(do)
+
+
+# upominaet: тело само вызывает слово (не ключ, не свойство, не «на потом»)
 def upominaet(imya, telo):
     shablon = r"(?<![\w.$'\"])" + re.escape(imya) + r"(?![\w$'\"])(?!\s*:)"
-    return re.search(shablon, telo) is not None
+    chistoe = KOMMENTARIJ.sub("", telo)
+    return any(zovyot_zdes(chistoe, m) for m in re.finditer(shablon, chistoe))
 
 
 # vyzyvaet: имена слов своей папки и общего кода, которые упомянуты в теле
@@ -260,10 +292,10 @@ def atom_tekstom(a, kommit, kopii):
               "тема: код, слой %s, %s" % (a["sloj"], a["papka"]),
               "описание: " + a["chto"], "назначение: —",
               "вход: " + (a["param"] or "нет"), "выход: " + vyhod, "изменяет: —",
-              "истинность: —", "проверено: нет",
+              "истинность: —",
               "источник: [А] teacher-workpad@%s %s: «// %s: %s»" % (kommit, fajl_istochnika(a["fajl"]), a["imya"], a["chto"]),
               "лицензия: неизвестно", "статус: черновик | %s | Claude" % DATA, "версия: %s | Claude" % DATA,
-              "автор: Claude по заданию учителя", "критичный: -1",
+              "автор: Claude по заданию учителя",
               "состав: " + (", ".join(str(n) for n in a["sostav"]) or "нет"), "история:",
               "- %s | Claude | создан кандидатом программой tools/slovar-iz-koda.py; описание — строка над словом, тело не проверялось" % DATA]
     stroki += kopii_atoma(a, kopii) + ["```", ""]

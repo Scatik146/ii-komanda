@@ -8,14 +8,12 @@ id: 9527-spisok-slajdov-slova
 выход: значение
 изменяет: —
 истинность: —
-проверено: нет
 источник: [А] teacher-workpad@1b23b2d lib/slova/slova.js: «// spisokSlajdov: слайды [{zagolovok}] → пункты меню [{id: номер строкой, nazvanie: «N. заголовок»}]»
 лицензия: неизвестно
 статус: черновик | 2026-11-29 | Claude
 версия: 2026-12-26 | Марьям
 автор: Claude по заданию учителя
-критичный: -1
-состав: —
+состав: нет
 история:
 - 2026-11-29 | Claude | создан кандидатом при выносе скелета в lib/slova; копии в уроках сверены по телам — komanda/chernoviki/teacher-workpad/razbor-29-11/sverka-skeleta.md; тест lib/slova/test.cjs — для слова в lib, не для копий
 ```

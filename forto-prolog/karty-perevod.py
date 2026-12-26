@@ -1,7 +1,8 @@
 """Карточки slovar/ - в запись по pravila/FORTO-PROLOG-YAZYK.md (Р36-Р38, Р44, Р79, Р90, Р91, Р93).
 Проба, ничего не пишет:  python3 -I forto-prolog/karty-perevod.py
 Типы 81 «сборки» - в karty-sborka.txt (Р97).
-Записать (после «да»):   ... --zapisat"""
+Записать (после «да»):   ... --zapisat
+Записано 26.12.2026 по слову учителя «Да, пиши»; на новой записи программа отказывается работать."""
 import argparse
 import importlib.util
 import re
@@ -359,6 +360,8 @@ def argumenty():
 def glavnoe():
     a = argumenty()
     bylo = prochest()
+    if not any('\nкритичный:' in t for t in bylo.values()):
+        raise SystemExit('карточки уже в новой записи - делать нечего')
     tipy = {'графа': 'элемент формы'}
     sreda = {'номера': novye_nomera(bylo), 'замены': zameny(bylo), 'сборка': prochest_sborku(), 'круги': prochest_krugi(), 'типы': tipy}
     itog = {f: perevesti(t, sreda) for f, t in bylo.items()}
