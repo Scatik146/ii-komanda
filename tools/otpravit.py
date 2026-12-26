@@ -10,7 +10,7 @@
   python3 -I tools/otpravit.py --gde ../memory_maryam_ai "что сделано"
 Новые файлы называть обязательно: неназванный — стоп (случайное не уходит в открытый репозиторий).
 Код выхода: 0 — отправлено и сверено; 1 — стоп, не отправлено; 2 — не знаю, дошло ли (запустить ещё раз).
-Не ловит: имена учеников; личное, пересказанное другими словами; время, записанное назад."""
+Не ловит: имена учеников; личное, пересказанное другими словами или вписанное в программу .py; время, записанное назад."""
 import datetime as dt
 import os
 import re
@@ -49,6 +49,7 @@ TAJNY = {
     'ключ Яндекса': r'\b(AQVN[\w-]{20,}|y0_[\w-]{20,}|t1\.[\w-]{30,})',
     'телефон': r'(?<![\d.])(\+7|8)[ (-]*9\d\d[ )-]*\d{3}[ -]?\d\d[ -]?\d\d(?!\d)'}
 POMETKA = r'\s*доступ:\s*приватн'
+NE_LICHNOE = r'^navyki/|\.py$'  # навыки держим и открыто; код программ — не тайна (автор 26.12)
 DLINA = 40  # короче — не копия, а совпадение
 # начало строки журнала: «- 26.12 14:51» или «| 26.12.2026 14:51»; жирное тоже
 VREMYA = re.compile(r'(?:- |\| )[*~]*(\d\d)\.(\d\d)(?:\.(\d{4}))? (\d\d):(\d\d)')
@@ -301,10 +302,10 @@ def dlinnye(put):
     return [s for s in map(golaya, stroki) if len(s) >= DLINA and re.search(r'\w', s)]
 
 
-# privatnye_stroki: длинные строки приватного репозитория, кроме навыков: строка → файл
+# privatnye_stroki: длинные строки приватного репозитория, кроме навыков и программ: строка → файл
 def privatnye_stroki(sosed):
     fajly = spisok(git(sosed, 'ls-files', '-z', '-co', '--exclude-standard'))
-    return {s: f for f in fajly if not f.startswith('navyki/') for s in dlinnye(Path(sosed) / f)}
+    return {s: f for f in fajly if not re.search(NE_LICHNOE, f) for s in dlinnye(Path(sosed) / f)}
 
 
 # net_soseda: приватного рядом нет — сравнить не с чем, это 0

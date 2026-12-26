@@ -24,10 +24,12 @@ os.environ.update({'GIT_CONFIG_GLOBAL': os.devnull, 'GIT_CONFIG_NOSYSTEM': '1', 
 ZHURNAL, ISPYTANIE = 'komanda/README.md', 'komanda/zadaniya/045/ispytanie.md'
 LICHNOE = 'эта выдуманная строка дневника лежит только в приватном месте'
 NAVYK = 'эта выдуманная строка навыка нарочно лежит в обоих репозиториях'
+KOD = 'POYAS = vydumannaya_stroka_koda(hours=3, minutes=0)'
 FAJLY = {ZHURNAL: '# Команда\n\n## 4. Журнал решений\n- 01.12 10:00 первое\n- 02.12 10:00 второе\n\n## 5. Вопросы\n- вопрос\n',
          ISPYTANIE: '# Испытание\n\n| когда | что |\n|---|---|\n| 01.12 10:00 | первое |\n',
          'prosto.txt': 'раз\nдва\nтри\nчетыре\nпять\n', 'kolybel/resheniya.pl': 'факт(1).\n'}
-PRIVATNOE = {'dnevnik/dni.md': f'# Дневник\n- {LICHNOE}\n|{":---:|" * 20}\n', 'navyki/n/SKILL.md': NAVYK + '\n'}
+PRIVATNOE = {'dnevnik/dni.md': f'# Дневник\n- {LICHNOE}\n|{":---:|" * 20}\n', 'navyki/n/SKILL.md': NAVYK + '\n',
+             'dnevnik/schet.py': KOD + '\n', 'dnevnik/ne.py.md': LICHNOE + ' и здесь\n'}
 TIHO = ['python3', '-c', '']
 EKRANY = []  # всё, что замок напечатал в этой пробе
 OBRAZEC = None  # папка образцов стенда: ставит glavnoe
@@ -343,6 +345,16 @@ def p_navyk_i_cherta_mozhno(st):
     return ushlo(st)
 
 
+def p_kod_mozhno(st):
+    zamenit(st.moj, 'prosto.txt', 'пять', KOD)
+    return ushlo(st)
+
+
+def p_ne_kod(st):
+    zamenit(st.moj, 'prosto.txt', 'пять', LICHNOE + ' и здесь')
+    return stop(st, 'dnevnik/ne.py.md')
+
+
 def p_korotkoe_mozhno(st):
     zapisat(st.privat, {'dnevnik/k.md': 'короткая строка\n'})
     zamenit(st.moj, 'prosto.txt', 'пять', 'короткая строка внутри другой, вполне обычной и длинной')
@@ -481,6 +493,8 @@ PROBY = [
     ('строка из дневника в словах коммита — стоп', p_lichnoe_v_slovah_kommita),
     ('приватную строку не печатает', p_tainu_ne_pechataet),
     ('строка навыка и черта таблицы — можно', p_navyk_i_cherta_mozhno),
+    ('строка программы .py из приватного — можно', p_kod_mozhno),
+    ('файл .py.md — не программа, стоп', p_ne_kod),
     ('короткая общая строка — можно', p_korotkoe_mozhno),
     ('приватного рядом нет — 0, стоп', p_privatnogo_net_ryadom),
     ('приватное в приватный — можно', p_privatnoe_v_privatnyj),
@@ -522,7 +536,9 @@ PRAVKI = [
     ('январь и декабрь не различать', 'dt.timedelta(days=180)', 'dt.timedelta(days=9999)'),
     ('негодный день пропускать', 'kogda is None or ', 'kogda is not None and '),
     ('время смотреть во всех разделах', ' != nuzhen:\n            m = None', ' != nuzhen:\n            pass'),
-    ('навыки считать личным', " if not f.startswith('navyki/')", ''),
+    ('навыки считать личным', r"r'^navyki/|\.py$'", r"r'\.py$'"),
+    ('программы считать личным', r"r'^navyki/|\.py$'", "r'^navyki/'"),
+    ('.py в середине имени — тоже программа', r"r'^navyki/|\.py$'", r"r'^navyki/|\.py'"),
     ('черту таблицы считать личным', r" and re.search(r'\w', s)", ''),
     ('любая короткая строка — личное', 'if len(s) >= DLINA and re', 'if len(s) >= 5 and re'),
     ('слова коммита не смотреть', 'stroki + slova', 'stroki'),
