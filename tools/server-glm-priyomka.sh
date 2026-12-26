@@ -12,6 +12,8 @@
 SAM=$(realpath "$0"); SESSIYA=priyomka; GLM_SESSIYA=glm
 KOMANDA="${KOMANDA:-$HOME/ii-komanda}"; SKLAD="${SKLAD:-$HOME/priyomka}"; PERIOD="${PERIOD:-60}"
 OCHERED="${OCHERED:-$KOMANDA/tools/server-glm-ochered.sh}"
+ADRES="${ADRES:-git@github.com:Scatik146/ii-komanda.git}"   # по ssh: по https сервер читает, но писать не может
+export GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND="ssh -o BatchMode=yes"
 DOM="$HOME/.shchupalce-glm"; PREDEL_FAJLA=500000
 
 pishi() { echo "$(date '+%d.%m %H:%M') $*" | tee -a "$MESTO/hod.txt"; }
@@ -24,6 +26,13 @@ chya-papka() {                   # папка очереди GLM — из ком
 }
 
 zakonchila() { tail -1 "$1/zhurnal.txt" 2>/dev/null | grep -qE '=== (ВСЁ ГОТОВО|КОНЕЦ)|СТОП:'; }
+
+chto-vidno() {                   # чем занимался GLM: последняя строка журнала каждой очереди за трое суток
+  local f
+  echo "Что вижу по журналам очередей (~/ПАПКА/zhurnal.txt):"
+  find "$HOME" -maxdepth 2 -name zhurnal.txt -mtime -3 2>/dev/null | while read -r f; do echo "  $(dirname "$f"): $(tail -1 "$f" | cut -c1-120)"; done
+  pgrep -f '/opt/ZCode/zcode' >/dev/null && echo "  программа ZCode открыта (работает она или ждёт — не вижу)" || echo "  программа ZCode закрыта"
+}
 
 zhdat-glm() {                    # до конца очереди; оборвана без конца (её остановили) — ждём, пока продолжат
   local papka="" skazala=""
@@ -42,7 +51,7 @@ zhdat-glm() {                    # до конца очереди; оборва�
 
 svezhij() {                      # свежая копия ii-komanda в новой папке: ~/ii-komanda не трогаем
   rm -rf "$MESTO/klon"
-  git clone -q --depth 1 "$(git -C "$KOMANDA" remote get-url origin)" "$MESTO/klon" </dev/null
+  git clone -q --depth 1 "$ADRES" "$MESTO/klon" </dev/null
 }
 
 sobrat() {                       # папка для GLM и суммы её файлов; суммы лежат там, куда GLM не достаёт
@@ -141,10 +150,10 @@ for x in tmux git python3 sha256sum; do command -v "$x" >/dev/null || beda "не
 [ -f "$OCHERED" ] || beda "не нашла очередь GLM: $OCHERED"
 [ -d "$KOMANDA/komanda/zadaniya/$NOMER/glm" ] || beda "нет задания $NOMER/glm: сначала git pull"
 tmux has-session -t "=$SESSIYA" 2>/dev/null && beda "приёмщик уже стоит: --hod $NOMER"
-idet || [ -n "$SRAZU" ] || beda "очереди GLM сейчас не вижу. Закончила — запустите с --srazu. GLM занят в окне ZCode — подождите: окна я не вижу."
+idet || [ -n "$SRAZU" ] || { chto-vidno; beda "очередь GLM сейчас не идёт. Свободен — та же команда с --srazu перед номером. Занят в окне ZCode — дождитесь его."; }
 mkdir -p -m 700 "$SKLAD" "$MESTO"
 pishi "приёмщик $NOMER встал в очередь: $*"
 otdat "Задание $NOMER: приёмщик на сервере встал в очередь GLM" || beda "отправка в GitHub не прошла, в очередь не встала"
-tmux new-session -d -s "$SESSIYA" "SKLAD='$SKLAD' KOMANDA='$KOMANDA' OCHERED='$OCHERED' PERIOD='$PERIOD' bash '$SAM' --fon ${SRAZU:+--srazu} '$NOMER' $*" || beda "tmux не запустился"
+tmux new-session -d -s "$SESSIYA" "SKLAD='$SKLAD' KOMANDA='$KOMANDA' ADRES='$ADRES' OCHERED='$OCHERED' PERIOD='$PERIOD' bash '$SAM' --fon ${SRAZU:+--srazu} '$NOMER' $*" || beda "tmux не запустился"
 echo "=== ВСТАЛА В ОЧЕРЕДЬ: терминал можно закрыть, сервер не выключать ==="
 echo "посмотреть: bash $SAM --hod $NOMER"
