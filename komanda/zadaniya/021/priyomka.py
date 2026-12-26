@@ -92,7 +92,8 @@ PORCHA = [
     ('части нет', '9224-', 'состав: 9169', 'состав: 99999', 'О09'), ('круг из двух', '10365-', 'состав: 10312', 'состав: 10312, 10366', 'О10'),
     ('сам в себе', '9224-', 'состав: 9169', 'состав: 9224', 'О10'), ('статус словом', '9080-', 'статус: черновик |', 'статус: готово |', 'О11'),
     ('дата статуса', '9224-', 'статус: черновик | 2026-12-26', 'статус: черновик | 2026-12-01', 'О15'),
-    ('часть приватная', '9169-', '\nсостав: ', '\nдоступ: приватное\nсостав: ', 'О14')]
+    ('источник словом нет', '9080-', 'источник: [А]', 'источник: нет [А]', 'О05'), ('код, источник без пометки', '9224-', 'источник: [А] ', 'источник: ', 'О05'),
+    ('старая О', '9111-', 'источник: [А]', 'источник: [О]', 'О05'), ('часть приватная', '9169-', '\nсостав: ', '\nдоступ: приватное\nсостав: ', 'О14')]
 
 
 # isportit: одна порча в копии настоящего словаря, потом вернуть как было
@@ -116,6 +117,18 @@ def porcha(koren):
         print('  ок ' if horosho else '  НЕТ', imya, '| ждали', zhdu or 'О04', '| вышло', len(k), k[:4], vyshlo and vyshlo[1][0][:110])
 
 
+# chuzhaya_kodirovka: файл в Windows-1251 рядом с другой ошибкой - обе строки видны, ничего не падает
+def chuzhaya_kodirovka(koren):
+    fajl, vtoroj = next(koren.rglob('9111-*.md')), next(koren.rglob('9224-*.md'))
+    bylo, bylo2 = fajl.read_bytes(), vtoroj.read_bytes()
+    fajl.write_bytes(bylo.decode('utf8').encode('cp1251', 'replace'))
+    vtoroj.write_bytes(bylo2.replace('состав: 9169'.encode(), 'состав: 99999'.encode()))
+    vyshlo = [zapusk('proverit', koren), zapusk('reestr', koren), zapusk('najti', koren, 'подсказка')]
+    fajl.write_bytes(bylo), vtoroj.write_bytes(bylo2)
+    horosho = sorted(kody(vyshlo[0][1])) == ['О01', 'О09'] and [v[0] for v in vyshlo] == [1, 0, 0] and not any(v[2] for v in vyshlo)
+    print('  ок ' if horosho else '  НЕТ', 'Windows-1251 | коды', kody(vyshlo[0][1]), '| коды возврата', [v[0] for v in vyshlo])
+
+
 if __name__ == '__main__':
     print('мои 28 проб, расхождения:', chuzhie() or 'нет')
     print('«проверено», расхождения:', provereno() or 'нет')
@@ -123,4 +136,5 @@ if __name__ == '__main__':
         kopiya = Path(t) / 'slovar'
         shutil.copytree('slovar', kopiya)
         porcha(kopiya)
+        chuzhaya_kodirovka(kopiya)
         print('после порчи и возврата:', zapusk('proverit', kopiya)[:2])
