@@ -23,10 +23,9 @@ def derevo(snimok):
 
 def fajl(snimok, put): return derevo(snimok).get(put, '')
 
-def osnovy(t):
-    """Слова запроса: от трёх букв, первые шесть букв - грубая основа. Р47, О11 - целиком."""
-    t = t.lower().replace('ё', 'е')
-    return [w[:6] for w in re.findall(r'[а-яa-z][а-яa-z0-9]*', t) if len(w) > 2 or re.fullmatch(r'[рo]\d+', w)]
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import iskat as I
+osnovy = I.osnovy                 # слова те же, что в самой программе; с 26.12 12:00 - вместе с числами
 
 # ---------- средний слой: записи дословно ----------
 def razdel(t, nachalo):
@@ -81,9 +80,13 @@ def so_svyazyami(poryadok, zapisi):
                 if r in po_nomeru: polozhit(po_nomeru[r])
     return vyhod
 
+def novaya(snimok, krome):
+    """kolybel/iskat.py на том же снимке."""
+    return I.ukazatel({p: t for p, t in derevo(snimok).items() if p not in krome})
+
 def mesto(poryadok, mesta):
     for i, (p, z) in enumerate(poryadok, 1):
-        if any(p.startswith(m) and re.search(r, z, re.S) for m, r in mesta): return i
+        if any(p.startswith(m) and re.search(r, z, re.S | re.M) for m, r in mesta): return i
     return 0
 
 def grep_dva(snimok, vopros):
@@ -113,25 +116,26 @@ def stroka(v):
     kuski, uk = vse_kuski(s, krome), ukazatel(s)
     a, b = vystroit(kuski, q), vystroit(uk, q)
     c, d = so_svyazyami(b, uk), grep_dva(s, q)
+    u = novaya(s, krome); e = [(x[0], x[2] + '\n' + x[3]) for x in I.iskat(u, q)]
     est = mesto(kuski, v['mesta']) > 0, mesto(uk, v['mesta']) > 0
-    r = [mesto(x, v['mesta']) for x in (a, d, b, c)]
-    return dict(v=v, est=est, r=r, n=[len(a), len(d), len(b), len(c)],
+    r = [mesto(x, v['mesta']) for x in (a, d, b, c, e)]
+    return dict(v=v, est=est, r=r, n=[len(a), len(d), len(b), len(c), len(e)],
                 togda=itog_resheniya(sprosit_resheniya(fajl(s, RESHENIYA), q), v['fakty']),
                 teper=itog_resheniya(sprosit_resheniya(TEPER, q), v['fakty']),
                 a3=[(p, z[:90]) for p, z in a[:3]], b3=[(p, z[:90]) for p, z in b[:3]])
 
 def glavnoe():
-    v = json.loads(Path('kolybel/proba/voprosy.json').read_text('utf-8'))
+    v = json.loads(Path(next((a for a in sys.argv[1:] if a.endswith('.json')), 'kolybel/proba/voprosy.json')).read_text('utf-8'))
     for x in v:
         if not fajl(x['snimok'], ZHURNAL): sys.exit(f'нет снимка {x["snimok"]}: git fetch --unshallow')
     global TEPER
     TEPER = fajl(SEJCHAS, RESHENIYA)
     t = [stroka(x) for x in v]
-    print('| № | вопрос | есть в репозитории | есть в указателе | поиск по всему | поиск по двум файлам | указатель | со связями | resheniya.pl тогда | resheniya.pl сейчас |\n|' + '---|' * 10)
+    print('| № | вопрос | есть в репозитории | есть в указателе | поиск по всему | поиск по двум файлам | указатель | со связями | iskat.py | resheniya.pl тогда | resheniya.pl сейчас |\n|' + '---|' * 11)
     for x in t:
         print(f"| {x['v']['n']} | {x['v']['tema']} | {'да' if x['est'][0] else 'нет'} | {'да' if x['est'][1] else 'нет'} | "
               + ' | '.join(pokaz(m, n) for m, n in zip(x['r'], x['n'])) + f" | {x['togda']} | {x['teper']} |")
-    print('\nНашла в первых десяти:', dict(zip(['по всему', 'по двум файлам', 'указатель', 'со связями'], [sum(0 < x['r'][i] <= PERVYE for x in t) for i in range(4)])), 'из', len(t))
+    print('\nНашла в первых десяти:', dict(zip(['по всему', 'по двум файлам', 'указатель', 'со связями', 'iskat.py'], [sum(0 < x['r'][i] <= PERVYE for x in t) for i in range(5)])), 'из', len(t))
     print('Место есть: в репозитории', sum(x['est'][0] for x in t), ', в указателе', sum(x['est'][1] for x in t))
     print('Записей в указателе сейчас:', len(zapisi_zhurnala(SEJCHAS)), '+', len(zapisi_tablicy(SEJCHAS)))
     if '--podrobno' in sys.argv:

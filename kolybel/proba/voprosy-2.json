@@ -1,0 +1,8 @@
+[
+{"n":"а","tema":"ZCode под Linux","snimok":"5125903f","otkuda":"журнал 045, 19.12 17:43","vopros":"Есть ли ZCode под Linux?","mesta":[["komanda/Z-AI.md","ZCode.*Linux"]],"fakty":[]},
+{"n":"б","tema":"почему сервер был выключен","snimok":"befa2d2a","otkuda":"журнал 045, 23.12 00:25","vopros":"Почему сервер выключен и резерв в 21:00 не прошёл?","mesta":[["komanda/SERVER.md","без присмотра"]],"fakty":[]},
+{"n":"в","tema":"в какой план ставить отметку об уроке","snimok":"baf0f9d3","otkuda":"журнал 045, 04.12 23:42","vopros":"В какой план ставить отметку об опубликованном уроке - в основной?","mesta":[["komanda/README.md","na-dele это - актуальный план"]],"fakty":[]},
+{"n":"г","tema":"первый осьминог - GLM?","snimok":"a8567bc7","otkuda":"журнал 045, 18.12 20:15","vopros":"Первый осьминог - GLM?","mesta":[["komanda/chernoviki/kolybel-plan.md","06\\.12 13:27"]],"fakty":[]},
+{"n":"д","tema":"логика мира книги","snimok":"53cbd62f","otkuda":"журнал 045, 01.12 22:56","vopros":"Логика мира книги - только svod?","mesta":[["komanda/README.md","Логику используй троичную"],["komanda/zadaniya/045/ispytanie.md","Логику используй троичную"]],"fakty":[]},
+{"n":"е","tema":"писать ли «+» в журнал","snimok":"61d934a9","otkuda":"журнал 045, 24.12 00:00","vopros":"Писать ли «+» в журнал испытания ОЧ?","mesta":[["komanda/README.md","13\\.12 00:42 по метке"],["komanda/README.md","23\\.12 23:12.*режим журнала 045"],["komanda/zadaniya/045/ispytanie.md","С 13\\.12 00:42"]],"fakty":[]}
+]
