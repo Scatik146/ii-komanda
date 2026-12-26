@@ -16,9 +16,13 @@ def golyj(a):
     if a[0] != "'": return a
     return re.sub(r"\\(.)|''", lambda m: ZNAKI.get(m[1], m[1]) if m[1] else "'", a[1:-1], flags=re.S)
 
+def bez_primechanij(tekst):
+    """Строки с % - примечания, а не факты."""
+    return re.sub(r'^%.*$', '', tekst, flags=re.M)
+
 def fakty(tekst, imya, n):
     """fakty(текст, 'про', 2) -> [(решение, тема)]. Берёт только факты: у правил аргументы с большой буквы."""
-    tekst = re.sub(r'^%.*$', '', tekst, flags=re.M)
+    tekst = bez_primechanij(tekst)
     obr = rf"(?<![\w]){imya}\(\s*({ATOM})" + rf"\s*,\s*({ATOM})" * (n - 1) + r'\s*\)\s*\.'
     return [tuple(map(golyj, m.groups())) for m in re.finditer(obr, tekst)]
 
@@ -37,23 +41,27 @@ def po_slovu(b, slovo):
 def zamok(uslovie, beda):
     if not uslovie: raise SystemExit('НЕ ЗАПИСАНО: ' + beda)
 
+def bez_pometok(tekst):
+    """Пометка <!-- --> - не слова учителя: вместо неё пробелы, номера строк те же. Чистить весь файл, до разрезания:
+    пометка бывает длиннее записи. Незакрытая - до конца файла."""
+    return re.sub(r'<!--.*?(?:-->|\Z)', lambda m: re.sub(r'[^\n]', ' ', m[0]), tekst, flags=re.S)
+
 def zapis_na_stroke(razrezat, put, stroka):
     """Запись файла, внутри которой лежит эта строка, и какая она в записи по счёту (с нуля)."""
     p = Path(put); zamok(p.is_file(), f'нет файла {put}')
-    for _, n, _, t in razrezat(put, p.read_text('utf-8')):
+    for _, n, _, t in razrezat(put, bez_pometok(p.read_text('utf-8'))):
         if n <= stroka <= n + t.count('\n'): return t, stroka - n
     zamok(False, f'{put}:{stroka} - здесь нет записи')
 
 KOROTKIE = 12   # короче - «да», «а», «Да, пиши»: такие буквы есть почти везде
 
 def slova_na_stroke(slova, zapis, nomer):
-    """Слова начинаются на названной строке (кончиться могут на следующей). Короткие - только целой цитатой в кавычках.
+    """Слова начинаются на названной строке, кончиться могут на следующей: один перенос вместо пробела. Короткие - только целой цитатой в кавычках.
     пример: «Да» при строке с «Да.»; контрпример: «а» - буква в любом слове."""
-    zapis = re.sub(r'<!--.*?-->', lambda m: re.sub(r'[^\n]', ' ', m[0]), zapis, flags=re.S)   # пометка в файле - не слова учителя
     ot_stroki = '\n'.join(zapis.split('\n')[nomer:]); pervaya = len(ot_stroki.split('\n')[0])
-    obr = re.escape(slova)
+    obr = r'(?: | *\n *)'.join(map(re.escape, slova.split(' ')))
     if len(slova) < KOROTKIE: obr = r'(?<=«)' + obr + r'(?=[.,;!?…]*»)'
-    return any(m.start() < pervaya for m in re.finditer(obr, ot_stroki))
+    return any(m.start() < pervaya and m[0].count('\n') < 2 for m in re.finditer(obr, ot_stroki))
 
 # ---------- пополнение ----------
 def zamenit_fajl(put, tekst):
@@ -71,7 +79,7 @@ def zapisat(razrezat, imya, data, sut, slova, gde, spisok_tem, *eshche):
     """Новое решение. Темы через запятую, новая тема - с плюсом. Ещё: 'зовут=слово:тема;...' и 'уточняет=старое;...'"""
     tekst = BAZA.read_text('utf-8'); b = prochitat(tekst)
     zamok(re.fullmatch(r'[а-яё][а-яё0-9_]*', imya), 'имя - строчными русскими, цифры и _')
-    zamok(not re.search(rf'(?<!\w)решили\(\s*{imya}\s*,', tekst), f'{imya} уже есть: старое не правим, новое - новым именем и «уточняет»')
+    zamok(not re.search(rf'(?<!\w)решили\(\s*{imya}\s*,', bez_primechanij(tekst)), f'{imya} уже есть: старое не правим, новое - новым именем и «уточняет»')
     zamok(re.fullmatch(r'20\d\d-\d\d-\d\d', data), 'дата - ГГГГ-ММ-ДД')
     zamok(sut.strip() and slova.strip(), 'пустая суть или слова')
     zamok(all(x.isprintable() for x in (sut, slova, gde, spisok_tem, *eshche)), 'перенос строки или невидимый знак')
