@@ -112,7 +112,7 @@ def pokaz(m, vsego): return f'**{m}**' if 0 < m <= PERVYE else (f'{m} из {vseg
 
 def stroka(v):
     s, q = v['snimok'], v['vopros']
-    krome = {v['otkuda'].split(',')[0]}
+    krome = set()                 # условия у всех равные: ничего не исключаем (067, находка 5)
     kuski, uk = vse_kuski(s, krome), ukazatel(s)
     a, b = vystroit(kuski, q), vystroit(uk, q)
     c, d = so_svyazyami(b, uk), grep_dva(s, q)

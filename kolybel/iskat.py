@@ -50,7 +50,7 @@ def razrezat(put, tekst):
         kopim.clear()
     for n, s in enumerate(tekst.split('\n'), 1):
         z = re.match(r'#+ +(.*)', s)
-        if z or not s.strip() or re.match(r'\||- |\d+\. ', s): sdat()
+        if z or not s.strip() or re.match(r'\||[-*] |\d+\. ', s): sdat()
         if z: zag = z.group(1)
         if s.strip() and not re.fullmatch(r'[|\-: ]+', s):
             if not kopim: nachalo = n

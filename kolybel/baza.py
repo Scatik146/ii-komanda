@@ -1,6 +1,6 @@
 """Связка: Пролог - основная база (resheniya.pl), Питон читает её факты, ходит по файлам и пополняет. Учитель 26.12.2026 12:47.
 Команды - в iskat.py. Правила вывода живут только в Прологе; что Питон читает связи так же, проверяет iskat.py --proverit."""
-import json, re, subprocess
+import json, os, re, subprocess
 from pathlib import Path
 
 BAZA = Path('kolybel/resheniya.pl')
@@ -33,13 +33,28 @@ def zamok(uslovie, beda):
     if not uslovie: raise SystemExit('НЕ ЗАПИСАНО: ' + beda)
 
 def zapis_na_stroke(razrezat, put, stroka):
-    """Запись файла, внутри которой лежит эта строка."""
+    """Запись файла, внутри которой лежит эта строка, и какая она в записи по счёту (с нуля)."""
     p = Path(put); zamok(p.is_file(), f'нет файла {put}')
     for _, n, _, t in razrezat(put, p.read_text('utf-8')):
-        if n <= stroka <= n + t.count('\n'): return t
+        if n <= stroka <= n + t.count('\n'): return t, stroka - n
     zamok(False, f'{put}:{stroka} - здесь нет записи')
 
+KOROTKIE = 12   # короче - «да», «а», «Да, пиши»: такие буквы есть почти везде
+
+def slova_na_stroke(slova, zapis, nomer):
+    """Слова начинаются на названной строке (кончиться могут на следующей). Короткие - только целой цитатой в кавычках.
+    пример: «Да» при строке с «Да.»; контрпример: «а» - буква в любом слове."""
+    ot_stroki = '\n'.join(zapis.split('\n')[nomer:]); pervaya = len(ot_stroki.split('\n')[0])
+    obr = re.escape(slova)
+    if len(slova) < KOROTKIE: obr = r'(?<=«)' + obr + r'(?=[.,;!?…]*»)'
+    return any(m.start() < pervaya for m in re.finditer(obr, ot_stroki))
+
 # ---------- пополнение ----------
+def zamenit_fajl(put, tekst):
+    """Сначала рядом целиком, потом одним движением на место: обрыв оставит старую базу целой."""
+    ryadom = put.with_name(put.name + '.novaya')
+    ryadom.write_text(tekst, 'utf-8'); os.replace(ryadom, put)
+
 def kavychki(s): return "'" + s.replace('\\', '\\\\').replace("'", "\\'") + "'"
 
 def vstavit(tekst, vid, stroki):
@@ -54,8 +69,8 @@ def zapisat(razrezat, imya, data, sut, slova, gde, spisok_tem, *eshche):
     zamok(re.fullmatch(r'20\d\d-\d\d-\d\d', data), 'дата - ГГГГ-ММ-ДД')
     zamok(sut.strip() and slova.strip() and '\n' not in sut + slova, 'пустая суть или слова, или перенос строки')
     m = re.fullmatch(r'(.+):(\d+)', gde); zamok(m, 'место - файл:строка')
-    zapis = zapis_na_stroke(razrezat, m.group(1), int(m.group(2)))
-    zamok(slova in zapis, f'слов «{slova}» нет на {gde}. Там: {zapis[:300]}')
+    zapis, nomer = zapis_na_stroke(razrezat, m.group(1), int(m.group(2)))
+    zamok(slova_na_stroke(slova, zapis, nomer), f'слов «{slova}» нет на {gde} (короткие нужны целой цитатой в «»). Там: {zapis[:300]}')
     if re.fullmatch(r'р\d+', imya): zamok(zapis.startswith(f'| Р{imya[1:]} |'), f'на {gde} не строка Р{imya[1:]}')
     t = [x.strip() for x in spisok_tem.split(',')]
     novye = {x[1:] for x in t if x.startswith('+')}; t = [x.lstrip('+') for x in t]
@@ -73,7 +88,7 @@ def zapisat(razrezat, imya, data, sut, slova, gde, spisok_tem, *eshche):
     if nado: tekst = vstavit(tekst, 'зовут', [f'зовут({kavychki(s)}, {x}).' for s, x in nado])
     if starye: tekst = vstavit(tekst, 'уточняет', [f'уточняет({imya}, {x}).' for x in starye])
     zamok(imya in prochitat(tekst)['resheniya'], 'записанное не читается обратно')
-    BAZA.write_text(tekst, 'utf-8')
+    zamenit_fajl(BAZA, tekst)
     return zapis
 
 # ---------- проверка настоящим Прологом ----------
