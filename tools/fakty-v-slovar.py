@@ -1,6 +1,7 @@
 """fakty-v-slovar.py — проверенные цитатой кандидаты-факты (блоки ```кандидат) → атомы `тип: факт`.
 
-    python3 tools/fakty-v-slovar.py <kandidaty.md> <коммит teacher-workpad> --nomer 9393 --metka 044
+    python3 tools/fakty-v-slovar.py <kandidaty.md> <коммит teacher-workpad> --kto GLM --metka 044
+        --nomer 9393               первый номер; без него - первый свободный по всему словарю
         --zametka 'Ф-16=текст'     строка истории к факту (можно много раз)
         --citata 'Ф-46=текст'      исправленная дословная цитата (если исполнитель ошибся)
         --vyhod slovar/0001-realnost/kandidaty   --proba
@@ -11,9 +12,10 @@
 """
 import argparse
 import sys
+from datetime import date
 from pathlib import Path
 
-DATA = "2026-11-23"
+DATA = date.today().isoformat()
 MIR = {"реальность": ("0001", "Реальность"), "урок": ("0003", "учебный урок, оговорка 0006")}
 
 
@@ -57,7 +59,7 @@ def polya(k, aid, arg, citata):
 
 # istoriya: строки истории атома-факта
 def istoriya(k, arg, zametki):
-    stroki = ["история:", "- %s | DeepSeek | выписан по заданию %s (%s)" % (DATA, arg.metka, k["номер"]),
+    stroki = ["история:", "- %s | %s | выписан по заданию %s (%s)" % (DATA, arg.kto, arg.metka, k["номер"]),
               "- %s | Claude | цитата сверена с файлом программой analiz.py citaty; источник факта не сверен — истинность 0" % DATA]
     stroki += ["- %s | Claude | %s" % (DATA, z) for z in zametki.get(k["номер"], [])]
     return stroki
@@ -75,22 +77,33 @@ def atom(k, nomer, arg, zametki, citaty):
 def razbor():
     r = argparse.ArgumentParser(description="кандидаты-факты → атомы")
     r.add_argument("kandidaty"); r.add_argument("kommit")
-    r.add_argument("--nomer", type=int, required=True); r.add_argument("--metka", required=True)
+    r.add_argument("--nomer", type=int); r.add_argument("--metka", required=True); r.add_argument("--kto", required=True)
     r.add_argument("--zametka", action="append", default=[]); r.add_argument("--citata", action="append", default=[])
     r.add_argument("--vyhod", default="slovar/0001-realnost/kandidaty"); r.add_argument("--proba", action="store_true")
     return r.parse_args()
 
 
+# koren_slovarya: папка slovar над папкой выдачи (счётчик один на вселенную)
+def koren_slovarya(vyhod):
+    put = Path(vyhod).resolve()
+    return next((p for p in [put, *put.parents] if p.name == "slovar"), put)
+
+
+# svobodnyj: наибольший номер словаря + 1, но не меньше 9000
+def svobodnyj(vyhod):
+    nomera = [int(f.name.split("-")[0]) for f in koren_slovarya(vyhod).rglob("[0-9]*-*.md")]
+    return max([8999] + nomera) + 1
+
+
 # zanyatye: какие из номеров уже есть в любом мире словаря (счётчик один на вселенную)
 def zanyatye(vyhod, nomera):
-    put = Path(vyhod).resolve()
-    koren = next((p for p in [put, *put.parents] if p.name == "slovar"), put)
-    return [n for n in nomera if any(koren.rglob("%d-*.md" % n))]
+    return [n for n in nomera if any(koren_slovarya(vyhod).rglob("%d-*.md" % n))]
 
 
 # glavnoe: прочитать блоки, проверить номера, записать атомы
 def glavnoe():
     arg = razbor()
+    arg.nomer = arg.nomer or svobodnyj(arg.vyhod)
     spisok = bloki(Path(arg.kandidaty).read_text(encoding="utf-8"))
     zanyato = zanyatye(arg.vyhod, range(arg.nomer, arg.nomer + len(spisok)))
     kod = 1 if zanyato else 0
