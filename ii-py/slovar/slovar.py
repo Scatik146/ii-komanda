@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
-# slovar: модуль словаря «Форто-Пролога», этап 1 — задание 021, части S1 и S2
-#   прочитать · проверить (О01–О07, О09–О11, О13–О16, О18) · счёт «проверено» · реестр · найти
+# slovar: модуль словаря «Форто-Пролога», этап 1 — задание 021, части S1 и S2; этап 2а — задание 065, часть S3;
+#   задание 066, часть S4 — случаи, которых не было в постановке
+#   прочитать · проверить (О01–О07, О09–О11, О13–О16, О18, О19) · счёт «проверено» · реестр · найти · ворота наружу
 # Запуск:
-#   python3 ii-py/slovar/slovar.py proverit <папка> [--publichnyj] [--data ГГГГ-ММ-ДД]
+#   python3 ii-py/slovar/slovar.py proverit <папка> [--publichnyj] [--data ГГГГ-ММ-ДД] [--repozitorii <папка>]
 #   python3 ii-py/slovar/slovar.py reestr <папка> [номер мира] [--data ГГГГ-ММ-ДД]
 #   python3 ii-py/slovar/slovar.py najti <папка> <слово>
+#   python3 ii-py/slovar/slovar.py vorota <папка> <номер> [номер мира] [--data ГГГГ-ММ-ДД] [--repozitorii <папка>]
 # Слои снизу вверх: разбор файла → значения полей → словарь (карточки, номера, круги) → проверки-таблица →
-#   счёт «проверено», реестр, поиск → командная строка. Данные — вверху и между слоями, отдельно от слов.
+#   счёт «проверено», реестр, поиск → ворота наружу → командная строка. Данные — вверху и между слоями, отдельно от слов.
 # Только стандартная библиотека. Файлы читаются и пишутся в UTF-8 явно.
-# Источники: spravka/postanovka.md § 4–6, 8, 9; spravka/FORTO-PROLOG-YAZYK.md (грамматика).
+# Источники: spravka/postanovka.md § 4–9, 12; spravka/FORTO-PROLOG-YAZYK.md (грамматика).
 import datetime
 import os
 import re
+import subprocess
 import sys
 
 
@@ -89,8 +92,8 @@ TIPY_S_ISTOCHNIKOM = ('факт', 'абзац печатного материа�
 POMETKI_REALNOSTI = ('[Н]', '[П]', '[В]', '[Д]')
 POMETKI_DRUGOGO_MIRA = POMETKI_REALNOSTI + ('[А]',)
 
-# PROVERKI_SSYLKI: какие проверки положены ссылке на архив (Р95); PROVERKI_PO_SMYSLU молчат черновику (Р92)
-PROVERKI_SSYLKI = ('О01', 'О02', 'О03', 'О04', 'О05', 'О09', 'О10', 'О14', 'О18')
+# PROVERKI_SSYLKI: какие проверки положены ссылке на архив (Р95, О19); PROVERKI_PO_SMYSLU молчат черновику (Р92)
+PROVERKI_SSYLKI = ('О01', 'О02', 'О03', 'О04', 'О05', 'О09', 'О10', 'О14', 'О18', 'О19')
 PROVERKI_PO_SMYSLU = ('О13', 'О16')
 
 # Образцы значений (грамматика § 1)
@@ -103,9 +106,12 @@ RE_NOMER_V_SPISKE = re.compile(r'^\d{4,}$')
 RE_DATA = re.compile(r'^\d{4}-\d{2}-\d{2}$')
 RE_SOSTAV = re.compile(r'^(нет|\d{4,}(\s*,\s*\d{4,})*)$')
 RE_ARHIV = re.compile(r'^[^|\s][^|]* \| [^|\s][^|]* \| [^|\s][^|]*$')  # репозиторий | коммит | путь
+RE_KOMMIT = re.compile(r'^[0-9a-f]{7,40}$')  # номер коммита в адресе архива: 7–40 знаков 0-9a-f
+KOMMIT_DISK = '—'  # коммит «—» в адресе архива: атом лежит в архивном словаре, файл читается с диска
 RE_POLE = re.compile(r'^([^:]+):(.*)$')  # строка блока «ключ: значение»
 RE_POMETKA = re.compile(r'^\[[^\]]*\]')
 RE_ISTOCHNIK = re.compile(r'^(\[[НПВДА]\] .+|\[А\]|\[0\])$')  # пометка, пробел и текст; [А] и [0] — ещё и одни
+RE_VERSIYA = re.compile(r'^\d{4}-\d{2}-\d{2} \| [^|]+$')  # «дата | кто»: кто не пуст и без «|» (грамматика: значение-версия)
 
 
 # =============================== Слой 1. Разбор файла ===============================
@@ -227,7 +233,15 @@ def razobrat_tekst(tekst):
     return razbor
 
 
-# tekst_fajla: файл → текст в UTF-8 (с BOM или без); файл не в UTF-8 — None
+# bez_nulej: текст, в котором нет нулевого байта; есть — None: так читался бы UTF-16 без BOM, а это не UTF-8
+def bez_nulej(tekst):
+    itog = tekst
+    if itog is not None and '\x00' in itog:
+        itog = None
+    return itog
+
+
+# tekst_fajla: файл → текст в UTF-8 (с BOM или без); файл не в UTF-8 или с нулевым байтом — None
 def tekst_fajla(put):
     tekst = None
     try:
@@ -235,7 +249,7 @@ def tekst_fajla(put):
             tekst = fajl.read()
     except UnicodeDecodeError:
         pass
-    return tekst
+    return bez_nulej(tekst)
 
 
 # razobrat_fajla: файл → разбор (UTF-8, с BOM или без); файл не в UTF-8 — блока «атом» нет и помечено ne_utf8
@@ -305,6 +319,11 @@ def spisok_sostava(znachenie):
         if sovpadeniya is not None:
             itog = [int(m.group(0)) for m in sovpadeniya]
     return itog
+
+
+# nomera_chastej: номера частей по «состав» карточки; поля нет или запись не по образцу (об этом говорит О05) — пусто
+def nomera_chastej(kartochka):
+    return spisok_sostava(kartochka.get('состав', 'нет')) or []
 
 
 # chasti_statusa: значение «статус» → (значение, дата, кто); не три части или первое слово не из списка — None
@@ -424,6 +443,11 @@ def pometit_povtory(mesta):
     return po_nomeru
 
 
+# chasti_v_slovare: карточки частей по номерам состава, которые есть в словаре (владелец номера, как у проверок)
+def chasti_v_slovare(s, nomera):
+    return [s['po_nomeru'][n] for n in nomera if n in s['po_nomeru']]
+
+
 # sosedi_sostava: граф состава «номер → номера частей», только для атомов с составом по образцу
 def sosedi_sostava(kartochki, po_nomeru):
     sosedi = {}
@@ -501,33 +525,66 @@ def krugi_komponenty(chleny, sosedi):
     return krugi
 
 
-# najti_krugi: все круги состава словаря → (круги-пути, номера, сидящие в круге)
+# komponenty_s_krugom: компоненты графа состава, в которых есть круг, — из больше одного номера или с самоссылкой
+def komponenty_s_krugom(sosedi):
+    return [chleny for chleny in komponenty(sosedi) if len(chleny) > 1 or chleny[0] in sosedi.get(chleny[0], ())]
+
+
+# najti_krugi: все простые круги состава словаря (пути номеров)
 def najti_krugi(kartochki, po_nomeru):
     sosedi = sosedi_sostava(kartochki, po_nomeru)
     krugi = []
-    for chleny in komponenty(sosedi):
-        if len(chleny) > 1 or chleny[0] in sosedi.get(chleny[0], ()):
-            krugi += krugi_komponenty(chleny, sosedi)
-    v_kruge = set()
-    for krug in krugi:
-        v_kruge.update(krug)
-    return krugi, v_kruge
+    for chleny in komponenty_s_krugom(sosedi):
+        krugi += krugi_komponenty(chleny, sosedi)
+    return krugi
 
 
 # S — словарь, одна форма у всех:
 #   kartochki — карточки K по порядку «имя файла, путь»; po_nomeru — номер → владелец номера (карточка K)
-#   krugi — круги состава (пути номеров); v_kruge — номера, сидящие в круге; publichnyj — ключ --publichnyj
-# chitat_slivar: папка словаря → словарь S
-def chitat_slivar(papka):
+#   ssylka_po_nomeru — номер → ссылка на архив с этим номером (карточка K): стоит в месте атома, а сам атом — в архиве
+#   krugi — круги состава (пути номеров); publichnyj — ключ --publichnyj
+#   repozitorii — папка репозиториев для адресов архива (О19): ключ --repozitorii, без него — на два уровня выше словаря
+#   atomi_arhiva — номер ссылки → атом по её адресу (карточка с умолчаниями типа или None); пуст, заполняется при первом
+#     счёте «проверено» атома со ссылкой-частью: адрес каждой ссылки читается один раз на словарь
+# nad_slovarem: папка репозиториев по умолчанию — на два уровня выше словаря (…/ii-komanda/slovar → …/)
+def nad_slovarem(papka):
+    return os.path.dirname(os.path.dirname(os.path.abspath(papka)))
+
+
+# ssylki_po_nomeru: номер → ссылка на архив с этим номером; у пары «ссылка — атом» владельцем номера остаётся атом
+def ssylki_po_nomeru(kartochki):
+    return {k['nomer']: k for k in kartochki if k['ssylka'] and k['nomer'] is not None}
+
+
+# chitat_slivar: папка словаря → словарь S; repozitorii — папка репозиториев для адресов архива
+def chitat_slivar(papka, repozitorii=None):
     kartochki = [kartochka_iz_fajla(os.path.join(papka, put_ot), put_ot) for imja, put_ot in najti_fajly(papka)]
     po_nomeru = pometit_povtory(ukazatel_po_nomeru(kartochki))
-    krugi, v_kruge = najti_krugi(kartochki, po_nomeru)
-    return {'kartochki': kartochki, 'po_nomeru': po_nomeru, 'krugi': krugi, 'v_kruge': v_kruge, 'publichnyj': False}
+    return {'kartochki': kartochki, 'po_nomeru': po_nomeru, 'ssylka_po_nomeru': ssylki_po_nomeru(kartochki),
+            'krugi': najti_krugi(kartochki, po_nomeru), 'publichnyj': False, 'atomi_arhiva': {},
+            'repozitorii': repozitorii or nad_slovarem(papka)}
 
 
 # chitannye: карточки, чей файл прочитан в UTF-8; непрочитанный знает только проверка (О01) — в реестр и поиск не входит
 def chitannye(kartochki):
     return [k for k in kartochki if not k['razbor']['ne_utf8']]
+
+
+# в месте атома стоит ссылка на архив — берётся она, иначе владелец номера; атома нет — None
+# karta_v_meste: карточка атома с номером так, как он стоит в словаре
+def karta_v_meste(s, nomer):
+    return s['ssylka_po_nomeru'].get(nomer) or s['po_nomeru'].get(nomer)
+
+
+# Одно слово на всех: им мир спрашивают О07, ворота и «reestr <мир>»; папка мира без карточки — ещё не мир (§ 3: мир — атом).
+# Карточка берётся в месте атома: мир в архиве — там стоит ссылка, и цепочка опор мира — по месту ссылки (Р73)
+# kartochka_mira: карточка мира — карточка в месте его номера типа «описание мира»; мира в словаре нет — None
+def kartochka_mira(s, mir):
+    karta = karta_v_meste(s, mir)
+    itog = None
+    if karta is not None and karta['kartochka'].get('тип') == 'описание мира':
+        itog = karta
+    return itog
 
 
 # =============================== Слой 4. Проверки ===============================
@@ -649,11 +706,11 @@ def znachenie_ne_iz_spiska(k, s):
 
 
 # OBRAZCY_ZNACHENIJ: у каких полей значение — по образцу (грамматика § 1)
-OBRAZCY_ZNACHENIJ = {'срок': re.compile(r'^(\d{4}-\d{2}-\d{2}|неизвестен)$'), 'состав': RE_SOSTAV, 'архив': RE_ARHIV,
-                     'источник': RE_ISTOCHNIK}
+OBRAZCY_ZNACHENIJ = {'срок': re.compile(r'^(\d{4}-\d{2}-\d{2}|неизвестен)$'), 'версия': RE_VERSIYA, 'состав': RE_SOSTAV,
+                     'архив': RE_ARHIV, 'источник': RE_ISTOCHNIK}
 
 
-# znachenie_ne_po_obrazcu: О05 — срок, состав, архив или источник не по образцу значения
+# znachenie_ne_po_obrazcu: О05 — срок, версия, состав, архив или источник не по образцу значения
 def znachenie_ne_po_obrazcu(k, s):
     oshibki = []
     for klyuch, obrazec in OBRAZCY_ZNACHENIJ.items():
@@ -701,10 +758,8 @@ def istinnost_ne_togo_tipa(k, s):
 def spisok_mirov_bez_mira(k, s, zapisi):
     oshibki = []
     for mir in zapisi:
-        kartochka_mira = s['po_nomeru'].get(mir)
-        mir_v_slovare = kartochka_mira is not None and kartochka_mira['kartochka'].get('тип') == 'описание мира'
         na_sebya = mir == k['nomer'] and not k['realnost']
-        if not mir_v_slovare or na_sebya:
+        if kartochka_mira(s, mir) is None or na_sebya:
             oshibki.append({'nomer': f'{mir:04d}'})
     return oshibki
 
@@ -763,9 +818,8 @@ def uroven_dostupa(k):
 # uroveni_chastej: уровни доступа частей состава, которые есть в словаре и у которых доступ читается
 def uroveni_chastej(s, nomera):
     urovni = []
-    for nomer in nomera:
-        chast = s['po_nomeru'].get(nomer)
-        if chast is not None and uroven_dostupa(chast) is not None:
+    for chast in chasti_v_slovare(s, nomera):
+        if uroven_dostupa(chast) is not None:
             urovni.append(uroven_dostupa(chast))
     return urovni
 
@@ -847,6 +901,182 @@ def privatnyj_v_publichnom(k, s):
     return esli(s['publichnyj'] and uroven_dostupa(k) == DOSTUPY.index('приватное'))
 
 
+# ---- О19: адрес архива «репозиторий | коммит | путь» ----
+# Репозитории лежат рядом в одной папке (s['repozitorii']). Коммит «—» — файл на диске; коммит-номер — из местного git.
+# Итог поиска по адресу — пара (открылся ли, текст файла или None): не открылся — «адрес не открывается»;
+# открылся, а текста нет или это не тот атом — «атома по адресу нет».
+# Тот атом — файл <id>.md (Д1), в нём ровно один блок «атом», не ссылка снова, id и тип те же, что у ссылки (§ 4);
+# тип не сверяется, только когда у ссылки его нет или он не из списка, — об этом говорят О04 и О05.
+
+# razobrat_adres: значение «архив» → (репозиторий, коммит, путь); не по образцу — None (об этом говорит О05)
+def razobrat_adres(znachenie):
+    itog = None
+    if RE_ARHIV.fullmatch(znachenie.strip()) is not None:
+        itog = tuple(chast.strip() for chast in znachenie.split(' | '))
+    return itog
+
+
+# put_v_papke: остаётся ли «папка/путь» внутри папки: путь с «..» или абсолютный из неё выводит
+def put_v_papke(papka, put):
+    koren = os.path.abspath(papka)
+    polnyj = os.path.abspath(os.path.join(koren, put))
+    return polnyj == koren or polnyj.startswith(koren + os.sep)
+
+
+# выход — (вышло ли, стандартный вывод); нет программы git, она не запустилась или думает дольше 10 секунд — (False, b'')
+# zapros_gita: местный git репозитория без сети — свой .git назван прямо, чужой репозиторий выше не найдётся
+def zapros_gita(repo, *argumenty):
+    komanda = ['git', '--git-dir', os.path.join(repo, '.git')] + list(argumenty)
+    itog = (False, b'')
+    try:
+        protsess = subprocess.run(komanda, cwd=repo, capture_output=True, timeout=10)
+        itog = (protsess.returncode == 0, protsess.stdout)
+    except (OSError, subprocess.TimeoutExpired):
+        pass
+    return itog
+
+
+# tekst_iz_bajtov: байты файла → текст в UTF-8 (с BOM или без); не UTF-8 или есть нулевой байт — None
+def tekst_iz_bajtov(bajty):
+    tekst = None
+    try:
+        tekst = bajty.decode('utf-8-sig')
+    except UnicodeDecodeError:
+        pass
+    return bez_nulej(tekst)
+
+
+# kommit_est: есть ли в местном git репозитория такой коммит; своего .git у папки нет или git не ответил — False
+def kommit_est(repo, kommit):
+    est = False
+    if os.path.exists(os.path.join(repo, '.git')):
+        est = zapros_gita(repo, 'cat-file', '-e', kommit + '^{commit}')[0]
+    return est
+
+
+# blob_iz_gita: файл из коммита местного git → текст; файла в коммите нет или путь выводит из папки репозитория — None
+def blob_iz_gita(repo, kommit, put):
+    tekst = None
+    if put_v_papke(repo, put):
+        vyshlo, bajty = zapros_gita(repo, 'cat-file', 'blob', kommit + ':' + put)
+        if vyshlo:
+            tekst = tekst_iz_bajtov(bajty)
+    return tekst
+
+
+# файла в коммите нет — (True, None); коммита нет, своего .git у папки нет, программы git нет — (False, None)
+# tekst_iz_gita: адрес с коммитом-номером → (открылся ли, текст файла или None)
+def tekst_iz_gita(repo, kommit, put):
+    itog = (False, None)
+    if kommit_est(repo, kommit):
+        itog = (True, blob_iz_gita(repo, kommit, put))
+    return itog
+
+
+# tekst_s_diska: адрес с коммитом «—» → (True, текст файла на диске); файла нет или путь выводит из папки — (True, None)
+def tekst_s_diska(repo, put):
+    tekst = None
+    if put_v_papke(repo, put) and os.path.isfile(os.path.join(repo, put)):
+        tekst = tekst_fajla(os.path.join(repo, put))
+    return (True, tekst)
+
+
+# tekst_iz_kommita: коммит «—» читает файл с диска, номер (7–40 знаков 0-9a-f) — из местного git; иное — не открывается
+def tekst_iz_kommita(repo, kommit, put):
+    itog = (False, None)
+    if kommit == KOMMIT_DISK:
+        itog = tekst_s_diska(repo, put)
+    elif RE_KOMMIT.fullmatch(kommit) is not None:
+        itog = tekst_iz_gita(repo, kommit, put)
+    return itog
+
+
+# путь репозитория — абсолютный: git запускается внутри него, а относительный путь считался бы уже от него
+# tekst_po_adresu: адрес архива → (открылся ли, текст); папки репозитория нет в папке репозиториев — не открывается
+def tekst_po_adresu(adres, repozitorii):
+    imja_repo, kommit, put = adres
+    repo = os.path.abspath(os.path.join(repozitorii, imja_repo))
+    itog = (False, None)
+    if put_v_papke(repozitorii, imja_repo) and os.path.isdir(repo):
+        itog = tekst_iz_kommita(repo, kommit, put)
+    return itog
+
+
+# polya_atoma_v_tekste: поля блока файла по адресу, если там атом — ровно один блок «атом» и не ссылка снова; иначе пусто
+def polya_atoma_v_tekste(tekst):
+    razbor = pustoj_razbor()
+    if tekst is not None:
+        razbor = razobrat_tekst(tekst)
+    polya = {}
+    if razbor['blokov'] == 1 and 'архив' not in razbor['blok']['polya']:
+        polya = razbor['blok']['polya']
+    return polya
+
+
+# tip_tot_zhe: тип атома по адресу тот же, что у ссылки (§ 4); у ссылки он не из списка — не сверяется, О19 тут молчит
+def tip_tot_zhe(polya, tip):
+    return tip not in TIPY or polya.get('тип', '').strip() == tip
+
+
+# файл назван <id>.md, в нём тот же id и тип, что у ссылки, и это не ссылка снова; атома по адресу нет (и когда текста нет) — None
+# kartochka_po_adresu: карточка атома по адресу с умолчаниями типа
+def kartochka_po_adresu(tekst, ident, tip, put):
+    polya = polya_atoma_v_tekste(tekst)
+    tot_atom = (os.path.basename(put.replace('\\', '/')) == ident + '.md' and polya.get('id', '').strip() == ident
+                and tip_tot_zhe(polya, tip))
+    kartochka = None
+    if tot_atom:
+        kartochka = podstavit_umolchaniya(polya)
+    return kartochka
+
+
+# ocenit_adresa: (открылся ли, карточка атома по адресу) → «не открывается», «нет атома» или «атом»
+def ocenit_adresa(otkrylsya, kartochka):
+    sostoyanie = 'не открывается'
+    if otkrylsya:
+        sostoyanie = 'нет атома'
+        if kartochka is not None:
+            sostoyanie = 'атом'
+    return sostoyanie
+
+
+# это не ссылка, у неё нет id или адрес не по образцу — (None, None): об этом говорят О04 и О05; карточка — атом по адресу
+#   с умолчаниями типа или None
+# naidennoe_po_adresu: что нашлось по адресу ссылки — (состояние, карточка); состояние — «не открывается», «нет атома» или «атом»
+def naidennoe_po_adresu(k, s):
+    sostoyanie, kartochka = None, None
+    adres = razobrat_adres(k['kartochka'].get('архив', ''))
+    ident = k['kartochka'].get('id')
+    if adres is not None and ident is not None:
+        otkrylsya, tekst = tekst_po_adresu(adres, s['repozitorii'])
+        kartochka = kartochka_po_adresu(tekst, ident, k['kartochka'].get('тип'), adres[2])
+        sostoyanie = ocenit_adresa(otkrylsya, kartochka)
+    return sostoyanie, kartochka
+
+
+# sostoyanie_adresa: куда ведёт адрес ссылки — «не открывается», «нет атома» или «атом»; не ссылка или адрес не по образцу — None
+def sostoyanie_adresa(k, s):
+    return naidennoe_po_adresu(k, s)[0]
+
+
+# kartochka_iz_arhiva: карточка атома, на который ведёт ссылка (с умолчаниями типа); не достать — None, и часть даёт 0 (Р67)
+def kartochka_iz_arhiva(ssylka, s):
+    return naidennoe_po_adresu(ssylka, s)[1]
+
+
+# нет папки репозитория, коммит не «—» и не номер, такого коммита нет, программы git нет
+# adres_ne_otkryvaetsya: О19 — по адресу архива не добраться
+def adres_ne_otkryvaetsya(k, s):
+    return esli(sostoyanie_adresa(k, s) == 'не открывается')
+
+
+# файла нет, путь выводит из папки репозитория, файл назван не <id>.md, в файле не ровно один блок «атом», id или тип не те,
+# снова ссылка
+# atoma_po_adresu_net: О19 — адрес открылся, а атома по нему нет
+def atoma_po_adresu_net(k, s):
+    return esli(sostoyanie_adresa(k, s) == 'нет атома')
+
+
 # PROVERKI: таблица проверок (код, слово, текст); тексты — из постановка § 8 буква в букву
 PROVERKI = (
     ('О01', bloka_net, 'нет блока атом'),
@@ -872,6 +1102,8 @@ PROVERKI = (
     ('О16', istochnik_o_realnosti, 'факту / абзацу нужен источник с пометкой [Н], [П], [В] или [Д]'),
     ('О16', istochnik_o_drugom_mire, 'факту / абзацу нужен источник с пометкой [Н], [П], [В] или [Д] или [А]'),
     ('О18', privatnyj_v_publichnom, 'приватному атому не место в публичном словаре'),
+    ('О19', adres_ne_otkryvaetsya, 'архив: адрес не открывается'),
+    ('О19', atoma_po_adresu_net, 'архив: атома по адресу нет'),
 )
 
 
@@ -893,20 +1125,32 @@ def proverit_kartochku(k, s):
     return oshibki
 
 
+# stroka_oshibki: строка одной ошибки карточки — «код имя-файла: текст»
+def stroka_oshibki(k, oshibka):
+    kod, tekst = oshibka
+    return kod + ' ' + k['imja'] + ': ' + tekst
+
+
+# stroki_oshibok: строки проверок карточки в том же виде и порядке, что печатает proverit, — «код имя-файла: текст»
+def stroki_oshibok(k, s):
+    return [stroka_oshibki(k, oshibka) for oshibka in sorted(proverit_kartochku(k, s))]
+
+
 # proverit_slovar: словарь S → строки «код имя-файла: текст», по имени файла, затем по коду
 def proverit_slovar(s, publichnyj=False):
     s['publichnyj'] = publichnyj
     chetverki = []
     for k in s['kartochki']:
-        for kod, tekst in proverit_kartochku(k, s):
-            chetverki.append((k['imja'], k['put_ot'], kod, kod + ' ' + k['imja'] + ': ' + tekst))
+        for oshibka in proverit_kartochku(k, s):
+            chetverki.append((k['imja'], k['put_ot'], oshibka[0], stroka_oshibki(k, oshibka)))
     chetverki.sort()
     return [chetvorka[3] for chetvorka in chetverki]
 
 
-# proverit: папка словаря → список строк «код имя-файла: текст» (О01–О07, О09–О11, О13–О16, О18)
-def proverit(papka, publichnyj=False):
-    return proverit_slovar(chitat_slivar(papka), publichnyj)
+# repozitorii — папка репозиториев для адресов архива (без неё — на два уровня выше словаря)
+# proverit: папка словаря → список строк «код имя-файла: текст» (О01–О07, О09–О11, О13–О16, О18, О19)
+def proverit(papka, publichnyj=False, repozitorii=None):
+    return proverit_slovar(chitat_slivar(papka, repozitorii), publichnyj)
 
 
 # =============================== Слой 5. Счёт «проверено» ===============================
@@ -971,22 +1215,79 @@ def provereno_odnogo(kartochka, segodnya):
     return itog
 
 
-# «и» по всем частям состава до низу — меньшее; часть в круге, ссылка или атома нет — 0 (не решено, Р67).
+# ---- Часть-ссылка: атом читают там, где он лежит (Р70, Р73) ----
+# Ссылка-часть считается по атому по её адресу, части — по его «составу»; атом не достать (сказала бы О19) — часть даёт 0 (Р67).
+# Так всегда: атом в slovar/arhiv/ того же словаря, в другой папке или в коммите git. Самой ссылке в реестре — прочерк.
+# Круг ищется в графе частей до счёта: там есть и круг через атом в архиве, которого О10 не видит — та читает «состав» из ссылки.
+
+# atom_ssylki: атом по адресу ссылки с этим номером; адрес читается один раз на словарь, ответ лежит в s['atomi_arhiva']
+def atom_ssylki(karta, s):
+    if karta['nomer'] not in s['atomi_arhiva']:
+        s['atomi_arhiva'][karta['nomer']] = kartochka_iz_arhiva(karta, s)
+    return s['atomi_arhiva'][karta['nomer']]
+
+
+# карточка в месте атома, а если там ссылка — атом по её адресу (Р73); атома нет или ссылка его не достаёт — None
+# kartochka_chasti: карточка, по которой считается часть с номером
+def kartochka_chasti(nomer, s):
+    kartochka = None
+    karta = karta_v_meste(s, nomer)
+    if karta is not None:
+        kartochka = karta['kartochka']
+        if karta['ssylka']:
+            kartochka = atom_ssylki(karta, s)
+    return kartochka
+
+
+# у ссылки части — по «составу» атома из архива; атома нет или ссылка его не достаёт — пусто
+# chasti_nomera: номера частей атома с этим номером так, как он стоит в словаре
+def chasti_nomera(nomer, s):
+    kartochka = kartochka_chasti(nomer, s)
+    chasti = []
+    if kartochka is not None:
+        chasti = nomera_chastej(kartochka)
+    return chasti
+
+
+# граф «номер → номера его частей» от названных номеров до низу, каждая часть один раз
+# sosedi_chastej: граф состава по карточкам в месте атома и атомам ссылок в архиве
+def sosedi_chastej(nomera, s):
+    sosedi = {}
+    ochered = list(nomera)
+    while ochered:
+        nomer = ochered.pop()
+        if nomer not in sosedi:
+            sosedi[nomer] = chasti_nomera(nomer, s)
+            ochered += sosedi[nomer]
+    return sosedi
+
+
+# v_kruge_chastej: номера, сидящие в круге графа частей от названных номеров до низу
+def v_kruge_chastej(nomera, s):
+    sosedi = sosedi_chastej(nomera, s)
+    v_kruge = set()
+    for chleny in komponenty_s_krugom(sosedi):
+        v_kruge.update(chleny)
+    return v_kruge
+
+
+# «и» по всем частям состава до низу — меньшее; часть в круге, атома нет или ссылка не достаёт атом из архива — 0 (Р67).
 # Обход без рекурсии: каждая часть разбирается один раз, цепочка любой длины.
 # menshee_po_chastyam: меньшее из «проверено» всех частей состава и их частей
 def menshee_po_chastyam(nomera, s, segodnya):
     itog = 1
     ochered = list(nomera)
     razobrannye = set()
+    v_kruge = v_kruge_chastej(nomera, s)
     while ochered and itog != -1:
         nomer = ochered.pop()
-        chast = s['po_nomeru'].get(nomer)
-        if chast is None or chast['ssylka'] or nomer in s['v_kruge']:
+        chast = kartochka_chasti(nomer, s)
+        if chast is None or nomer in v_kruge:
             itog = 0
         elif nomer not in razobrannye:
             razobrannye.add(nomer)
-            itog = min(itog, provereno_odnogo(chast['kartochka'], segodnya))
-            ochered += spisok_sostava(chast['kartochka'].get('состав', 'нет')) or []
+            itog = min(itog, provereno_odnogo(chast, segodnya))
+            ochered += nomera_chastej(chast)
     return itog
 
 
@@ -1019,17 +1320,26 @@ def yachejka(znachenie):
     return tekst.replace('|', '\\|').replace('\n', ' ')
 
 
+# первой берётся запись ближайшего мира цепочки; записи нет ни в одном мире цепочки — None
+# znachenie_po_tsepi: значение атома по цепочке миров (ближайший мир первым); после «годен до» — 0 (Р86)
+def znachenie_po_tsepi(kartochka, zapisi, tsep, segodnya):
+    itog = None
+    for mir in tsep:
+        if mir in zapisi:
+            itog = zapisi[mir]
+            break
+    goden_do = kartochka.get('годен до')
+    if itog in (1, -1) and goden_do is not None and segodnya > goden_do:
+        itog = 0
+    return itog
+
+
 # znachenie_v_mire: значение атома в его мире по цепочке опор; после «годен до» — 0 (Р86); записи нигде нет — None
 def znachenie_v_mire(k, segodnya):
     zapisi = spisok_istinnosti(k['kartochka'].get('истинность', ''))
     itog = None
-    for mir in k['tsep_mirov']:
-        if zapisi is not None and mir in zapisi:
-            itog = zapisi[mir]
-            break
-    goden_do = k['kartochka'].get('годен до')
-    if itog in (1, -1) and goden_do is not None and segodnya > goden_do:
-        itog = 0
+    if zapisi is not None:
+        itog = znachenie_po_tsepi(k['kartochka'], zapisi, k['tsep_mirov'], segodnya)
     return itog
 
 
@@ -1121,13 +1431,13 @@ def zapisat_esli_drugoe(put, tekst):
     return izmenilos
 
 
-# opora_mira: опора мира по карточкам этого мира; мира в словаре нет — None
-def opora_mira(kartochki, mir):
+# мира в словаре нет или его карточка лежит вне папок-миров (опоры нет) — None
+# opora_mira: опора мира — по его карточке «описание мира»
+def opora_mira(s, mir):
     opora = None
-    for k in kartochki:
-        if k['mir'] == mir:
-            opora = k['opora']
-            break
+    karta = kartochka_mira(s, mir)
+    if karta is not None:
+        opora = karta['opora']
     return opora
 
 
@@ -1166,7 +1476,7 @@ def mir_iz_znacheniya(mir):
 
 # svodka_raskhozhdenij: сводка расхождений мира с опорой (Р14): «номер, имя, в мире, в опоре»; мира нет — «мира NNNN нет»
 def svodka_raskhozhdenij(s, mir):
-    opora = opora_mira(s['kartochki'], mir)
+    opora = opora_mira(s, mir)
     stroki = ['мира {:04d} нет'.format(mir)]
     if opora is not None:
         stroki = ['Сводка расхождений мира {:04d} с опорой {:04d}'.format(mir, opora), '']
@@ -1224,15 +1534,142 @@ def najti(papka, slovo):
     return sorted([k for k in kartochki if slovo_est(k, nuzhnoe)], key=klyuch_najti)
 
 
-# =============================== Слой 7. Командная строка ===============================
+# =============================== Слой 7. Ворота наружу ===============================
+# Наружу проходит только атом с истинностью 1 в мире выдачи и «проверено: 1» (Р76), тип без истинности — только
+# с «проверено: 1» (Р83); приватное наружу не выходит. Ответ ворот — действие: в карточку и в реестр его не пишут.
+# Обход атома и всех его частей по «состав» до низу, каждый атом один раз; каждая часть отвечает за себя.
+# Ссылку ворота не достают: для них она «лежит в архиве», а её части — по «состав» из самой ссылки (§ 4).
 
-SPRAVKA = """словарь «Форто-Пролога»: прочитать, проверить, реестр, найти
-  python3 ii-py/slovar/slovar.py proverit <папка> [--publichnyj] [--data ГГГГ-ММ-ДД]
+# мира нет, а карточка лежит вне папок-миров (опоры нет, а мира без опоры не существует — постановка § 7), — None:
+#   ворота отвечают «мира нет», как «reestr <мир>» (одно слово на всех)
+# tsep_mira: цепочка мира выдачи — сам мир и опоры до Реальности по карточке в месте мира
+def tsep_mira(s, mir):
+    tsep = None
+    karta = kartochka_mira(s, mir)
+    if karta is not None and karta['tsep_mirov']:
+        tsep = karta['tsep_mirov']
+    return tsep
+
+
+# chasti_atoma: части атома по «состав», которые есть в словаре, — карточками в месте атома
+def chasti_atoma(k, s):
+    chasti = []
+    for nomer in spisok_sostava(k['kartochka'].get('состав', 'нет')) or []:
+        karta = karta_v_meste(s, nomer)
+        if karta is not None:
+            chasti.append(karta)
+    return chasti
+
+
+# dobavit_chasti: новые части атома — в найденные и в очередь на разбор; каждый атом один раз
+def dobavit_chasti(k, chasti, ochered, s):
+    for chast in chasti_atoma(k, s):
+        if chast['nomer'] not in chasti:
+            chasti[chast['nomer']] = chast
+            ochered.append(chast)
+
+
+# chasti_do_nizu: атом и все его части по «состав» до низу, каждый один раз, — по номеру атома
+def chasti_do_nizu(koren, s):
+    chasti = {koren['nomer']: koren}
+    ochered = [koren]
+    while ochered:
+        dobavit_chasti(ochered.pop(), chasti, ochered, s)
+    return kartochki_po_nomeru(chasti.values())
+
+
+# записи нет — «в мире NNNN записи нет»; не 1 — «истинность V в мире NNNN»; 1 — пусто
+# stroki_znacheniya: строка о значении утверждения в мире выдачи
+def stroki_znacheniya(imja, znachenie, mir):
+    mir = '{:04d}'.format(mir)
+    if znachenie is None:
+        stroki = [imja + ': в мире ' + mir + ' записи нет']
+    elif znachenie != 1:
+        stroki = [imja + ': истинность ' + str(znachenie) + ' в мире ' + mir]
+    else:
+        stroki = []
+    return stroki
+
+
+# тип не утверждение или запись не по образцу (об этом говорит О05) — пусто
+# stroki_istinnosti: препятствия утверждения по значению в мире выдачи
+def stroki_istinnosti(k, tsep, segodnya):
+    zapisi = spisok_istinnosti(k['kartochka'].get('истинность', ''))
+    stroki = []
+    if k['kartochka'].get('тип') in TIPY_UTVERZHDENIJ and zapisi is not None:
+        stroki = stroki_znacheniya(k['imja'], znachenie_po_tsepi(k['kartochka'], zapisi, tsep, segodnya), tsep[0])
+    return stroki
+
+
+# своё «проверено» — без частей: части отвечают сами; тип без истинности — только «проверено» (Р83)
+# stroki_smysla: препятствия по смыслу — значение утверждения в мире выдачи и своё «проверено»
+def stroki_smysla(k, tsep, segodnya):
+    stroki = stroki_istinnosti(k, tsep, segodnya)
+    provereno = provereno_odnogo(k['kartochka'], segodnya)
+    if provereno != 1:
+        stroki.append(k['imja'] + ': проверено ' + str(provereno))
+    return stroki
+
+
+# ошибки проверок; ссылка на архив — «лежит в архиве», других строк у неё нет; иначе истинность, «проверено», доступ
+# stroki_atoma: препятствия одного атома по порядку таблицы задания
+def stroki_atoma(k, s, tsep, segodnya):
+    stroki = stroki_oshibok(k, s)
+    if k['ssylka']:
+        stroki.append(k['imja'] + ': лежит в архиве')
+    else:
+        stroki += stroki_smysla(k, tsep, segodnya)
+        if uroven_dostupa(k) == DOSTUPY.index('приватное'):
+            stroki.append(k['imja'] + ': доступ приватное')
+    return stroki
+
+
+# prepyatstviya: строки препятствий атома и всех его частей до низу — по номеру атома, внутри — как в таблице задания
+def prepyatstviya(koren, s, tsep, segodnya):
+    stroki = []
+    for k in chasti_do_nizu(koren, s):
+        stroki += stroki_atoma(k, s, tsep, segodnya)
+    return stroki
+
+
+# netu_vorot: атома или мира выдачи нет в словаре — строка об этом; всё есть — None
+def netu_vorot(s, nomer, mir):
+    netu = None
+    if karta_v_meste(s, nomer) is None:
+        netu = 'атома {:04d} нет'.format(nomer)
+    elif tsep_mira(s, mir) is None:
+        netu = 'мира {:04d} нет'.format(mir)
+    return netu
+
+
+# vorota_v_slovare: словарь S, номер атома и мир выдачи → список препятствий, пустой — можно; атома или мира нет — строка об этом
+def vorota_v_slovare(s, nomer, mir, segodnya):
+    netu = netu_vorot(s, nomer, mir)
+    stroki = [netu]
+    if netu is None:
+        stroki = prepyatstviya(karta_v_meste(s, nomer), s, tsep_mira(s, mir), segodnya)
+    return stroki
+
+
+# атома или мира нет — одна строка об этом; repozitorii — папка репозиториев для адресов архива
+# vorota: папка словаря, номер атома и мир выдачи (по умолчанию 0001) → список препятствий наружу; пустой — можно
+def vorota(papka, nomer, mir=1, segodnya=None, repozitorii=None):
+    s = chitat_slivar(papka, repozitorii)
+    return vorota_v_slovare(s, nomer, mir, segodnya_ili_kompjutera(segodnya))
+
+
+# =============================== Слой 8. Командная строка ===============================
+
+SPRAVKA = """словарь «Форто-Пролога»: прочитать, проверить, реестр, найти, ворота наружу
+  python3 ii-py/slovar/slovar.py proverit <папка> [--publichnyj] [--data ГГГГ-ММ-ДД] [--repozitorii <папка>]
   python3 ii-py/slovar/slovar.py reestr <папка> [номер мира] [--data ГГГГ-ММ-ДД]
   python3 ii-py/slovar/slovar.py najti <папка> <слово>
+  python3 ii-py/slovar/slovar.py vorota <папка> <номер> [номер мира] [--data ГГГГ-ММ-ДД] [--repozitorii <папка>]
   --publichnyj  считать ошибкой О18 каждый приватный атом
   --data        считать сегодняшним днём эту дату (без ключа — дата компьютера)
-Коды возврата: 0 — порядок; 1 — есть ошибки; 2 — нет папки, мира или аргументы неверны."""
+  --repozitorii папка, где лежат репозитории для адресов архива (без ключа — на два уровня выше словаря)
+Коды возврата: 0 — порядок (ворота: наружу можно); 1 — есть ошибки (ворота: наружу нельзя);
+  2 — нет папки, атома, мира или аргументы неверны."""
 
 
 # nastroit_vyhod: печатать по-русски в UTF-8 на любой платформе — в консоль и в файл
@@ -1244,16 +1681,20 @@ def nastroit_vyhod():
             pass
 
 
-# razobrat_argumenty: аргументы командной строки → позиционные и ключи (--publichnyj, --data)
+# KLYUCHI_SO_ZNACHENIEM: ключи командной строки, за которыми идёт значение (в klyuchi попадают без «--»)
+KLYUCHI_SO_ZNACHENIEM = ('--data', '--repozitorii')
+
+
+# razobrat_argumenty: аргументы командной строки → позиционные и ключи (--publichnyj, --data, --repozitorii)
 def razobrat_argumenty(argv):
-    pozicionnye, klyuchi = [], {'publichnyj': False, 'data': None}
+    pozicionnye, klyuchi = [], {'publichnyj': False, 'data': None, 'repozitorii': None}
     i = 0
     while i < len(argv):
         if argv[i] == '--publichnyj':
             klyuchi['publichnyj'] = True
-        elif argv[i] == '--data' and i + 1 < len(argv):
+        elif argv[i] in KLYUCHI_SO_ZNACHENIEM and i + 1 < len(argv):
+            klyuchi[argv[i][2:]] = argv[i + 1]
             i += 1
-            klyuchi['data'] = argv[i]
         else:
             pozicionnye.append(argv[i])
         i += 1
@@ -1268,26 +1709,42 @@ def nomer_mira_iz_argumentov(argumenty):
     return mir
 
 
+# mir_vydachi_iz_argumentov: третий аргумент команды vorota (мир выдачи, после папки и номера) или «0», если его нет
+def mir_vydachi_iz_argumentov(argumenty):
+    mir = '0'
+    if len(argumenty) > 2:
+        mir = argumenty[2]
+    return mir
+
+
 # KOLICHESTVO_ARGUMENTOV: сколько всего позиционных аргументов (с командой) положено каждой команде — минимум и максимум
-KOLICHESTVO_ARGUMENTOV = {'proverit': (2, 2), 'reestr': (2, 3), 'najti': (3, 3)}
+KOLICHESTVO_ARGUMENTOV = {'proverit': (2, 2), 'reestr': (2, 3), 'najti': (3, 3), 'vorota': (3, 4)}
+
+# KOMANDY_S_REPOZITORIEM: команды, которым нужны адреса архива, — только у них есть ключ --repozitorii
+KOMANDY_S_REPOZITORIEM = ('proverit', 'vorota')
 
 
-# argumenty_verny: команда известна, аргументов столько, сколько нужно, дата — по образцу, номер мира — цифры
+# chisla_verny: все ли аргументы после команды и папки — числа (у reestr это номер мира, у vorota — номер атома и мир выдачи)
+def chisla_verny(pozicionnye):
+    return all(RE_CHISLO.fullmatch(a) is not None for a in pozicionnye[2:])
+
+
+# argumenty_verny: команда известна, аргументов столько, сколько нужно, дата — по образцу, номера — цифры
 def argumenty_verny(pozicionnye, klyuchi):
     itog = False
     if pozicionnye and pozicionnye[0] in KOLICHESTVO_ARGUMENTOV:
         minimum, maksimum = KOLICHESTVO_ARGUMENTOV[pozicionnye[0]]
         data = klyuchi['data'] or '0001-01-01'
         itog = minimum <= len(pozicionnye) <= maksimum and RE_DATA.fullmatch(data) is not None
-        if pozicionnye[0] == 'reestr':
-            itog = itog and RE_CHISLO.fullmatch(nomer_mira_iz_argumentov(pozicionnye[1:])) is not None
+        if pozicionnye[0] in ('reestr', 'vorota'):
+            itog = itog and chisla_verny(pozicionnye)
     return itog
 
 
 # zapusk_proverit: команда proverit — печатает ошибки или «словарь в порядке»; код 1 или 0
 def zapusk_proverit(argumenty, klyuchi):
     papka = argumenty[0]
-    oshibki = proverit(papka, klyuchi['publichnyj'])
+    oshibki = proverit(papka, klyuchi['publichnyj'], klyuchi['repozitorii'])
     if oshibki:
         print('\n'.join(oshibki))
     else:
@@ -1295,28 +1752,18 @@ def zapusk_proverit(argumenty, klyuchi):
     return int(bool(oshibki))
 
 
-# est_mir: есть ли в словаре папка-мир с таким номером
-def est_mir(papka, mir):
-    est = False
-    for papka_tek, podpapki, imena in os.walk(papka):
-        if any(nomer_iz_imeni(p) == mir for p in podpapki):
-            est = True
-            break
-    return est
-
-
-# zapusk_reestr: команда reestr — строит реестр в папке или печатает сводку расхождений мира; мира нет — код 2
+# zapusk_reestr: команда reestr — строит реестр в папке или печатает сводку расхождений мира; мира нет (нет его карточки) — код 2
 def zapusk_reestr(argumenty, klyuchi):
     papka = argumenty[0]
     mir = mir_iz_znacheniya(nomer_mira_iz_argumentov(argumenty))
+    s = chitat_slivar(papka)
     kod = 0
-    if mir != 0 and not est_mir(papka, mir):
+    if mir != 0 and opora_mira(s, mir) is None:
         print('мира {:04d} нет'.format(mir))
         kod = 2
     elif mir != 0:
-        print(reestr(papka, mir, klyuchi['data']).rstrip('\n'))
+        print(svodka_raskhozhdenij(s, mir).rstrip('\n'))
     else:
-        s = chitat_slivar(papka)
         zapisat_reestr(s, papka, segodnya_ili_kompjutera(klyuchi['data']))
         print('реестр записан: REESTR.md, атомов: ' + str(len(chitannye(s['kartochki']))))
     return kod
@@ -1337,8 +1784,45 @@ def zapusk_najti(argumenty, klyuchi):
     return 0
 
 
+# shapka_vorot: первая строка ответа ворот — «наружу можно» или «наружу нельзя», имя файла атома и мир выдачи
+def shapka_vorot(imja, mir, nelzya):
+    otvet = 'можно'
+    if nelzya:
+        otvet = 'нельзя'
+    return 'наружу ' + otvet + ': ' + imja + ', мир {:04d}'.format(mir)
+
+
+# zapusk_vorota: команда vorota — печатает ответ ворот: можно (код 0), нельзя и препятствия (код 1); атома или мира нет — код 2
+def zapusk_vorota(argumenty, klyuchi):
+    papka = argumenty[0]
+    nomer = int(argumenty[1])
+    mir = mir_iz_znacheniya(mir_vydachi_iz_argumentov(argumenty)) or 1
+    s = chitat_slivar(papka, klyuchi['repozitorii'])
+    stroki = vorota_v_slovare(s, nomer, mir, segodnya_ili_kompjutera(klyuchi['data']))
+    kod = 2
+    if netu_vorot(s, nomer, mir) is None:
+        nelzya = bool(stroki)
+        stroki = [shapka_vorot(karta_v_meste(s, nomer)['imja'], mir, nelzya)] + stroki
+        kod = int(nelzya)
+    print('\n'.join(stroki))
+    return kod
+
+
 # KOMANDY: команда → слово запуска
-KOMANDY = {'proverit': zapusk_proverit, 'reestr': zapusk_reestr, 'najti': zapusk_najti}
+KOMANDY = {'proverit': zapusk_proverit, 'reestr': zapusk_reestr, 'najti': zapusk_najti, 'vorota': zapusk_vorota}
+
+
+# у proverit и vorota спрашивают обе папки — словаря и репозиториев из ключа --repozitorii: нет хоть одной — путь недостающей
+# netu_papki: путь первой из отсутствующих папок — словаря, затем папки репозиториев
+def netu_papki(pozicionnye, klyuchi):
+    puti = [pozicionnye[1]]
+    if pozicionnye[0] in KOMANDY_S_REPOZITORIEM:
+        puti.append(klyuchi['repozitorii'])
+    netu = [put for put in puti if put is not None and not os.path.isdir(put)]
+    itog = None
+    if netu:
+        itog = netu[0]
+    return itog
 
 
 # zapusk: командная строка → код возврата; печатает на экран результат
@@ -1348,10 +1832,12 @@ def zapusk(argv):
     kod = 2
     if not argumenty_verny(pozicionnye, klyuchi):
         print(SPRAVKA)
-    elif not os.path.isdir(pozicionnye[1]):
-        print('нет папки ' + pozicionnye[1])
     else:
-        kod = KOMANDY[pozicionnye[0]](pozicionnye[1:], klyuchi)
+        netu = netu_papki(pozicionnye, klyuchi)
+        if netu is not None:
+            print('нет папки ' + netu)
+        else:
+            kod = KOMANDY[pozicionnye[0]](pozicionnye[1:], klyuchi)
     return kod
 
 
