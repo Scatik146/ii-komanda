@@ -10,7 +10,8 @@
   python3 -I tools/otpravit.py --gde ../memory_maryam_ai "что сделано"
 Новые файлы называть обязательно: неназванный — стоп (случайное не уходит в открытый репозиторий).
 Код выхода: 0 — отправлено и сверено; 1 — стоп, не отправлено; 2 — не знаю, дошло ли (запустить ещё раз).
-Не ловит: имена учеников; личное, пересказанное другими словами или вписанное в программу .py; время, записанное назад."""
+Не ловит: имена учеников; личное, пересказанное другими словами, разорванное переводом строки или вписанное в программу .py;
+ключи тех видов, которых нет в списке TAJNY; время, записанное назад."""
 import datetime as dt
 import os
 import re
@@ -47,12 +48,15 @@ TAJNY = {
     'токен GitHub': r'\b(gh[pousr]_[A-Za-z0-9]{30,}|github_pat_\w{30,})',
     'ключ sk-': r'\bsk-[A-Za-z0-9_-]{20,}',
     'ключ Яндекса': r'\b(AQVN[\w-]{20,}|y0_[\w-]{20,}|t1\.[\w-]{30,})',
+    'ключ Google': r'\bAIza[\w-]{35}',
+    'ключ AWS': r'\bAKIA[A-Z0-9]{16}\b',
+    'токен Telegram': r'\b\d{8,10}:[\w-]{35,}',
     'телефон': r'(?<![\d.])(\+7|8)[ (-]*9\d\d[ )-]*\d{3}[ -]?\d\d[ -]?\d\d(?!\d)'}
-POMETKA = r'\s*доступ:\s*приватн'
+POMETKA = r'доступ:[*\s]*приватн'
 NE_LICHNOE = r'^navyki/|\.py$'  # навыки держим и открыто; код программ — не тайна (автор 26.12)
 DLINA = 40  # короче — не копия, а совпадение
-# начало строки журнала: «- 26.12 14:51» или «| 26.12.2026 14:51»; жирное тоже
-VREMYA = re.compile(r'(?:- |\| )[*~]*(\d\d)\.(\d\d)(?:\.(\d{4}))? (\d\d):(\d\d)')
+# начало строки журнала: «- 26.12 14:51» или «| 26.12.2026 14:51»; жирное, через запятую, «≈» и неразрывный пробел тоже
+VREMYA = re.compile(r'[-|]\s+[*~]*(\d\d)\.(\d\d)(?:\.(\d{4}))?[*~]*[,\s]\s*[≈~*]*\s*(\d\d):(\d\d)')
 RAZMER = 40  # длина меток спора: такой строки в наших файлах нет
 OTPRAVKA = ['push', '-q', 'origin']  # --force здесь не бывает никогда
 
@@ -137,14 +141,24 @@ def neotpravlennye(rep, svezhee):
     return [] if kod == 0 else ['в копии есть коммиты, которых нет на GitHub: сначала разобраться с ними (git log origin/main..HEAD)']
 
 
+# ot_kornya: имя из команды → путь от корня репозитория: «./a», «papka/» и полный путь — то же, что «a», «papka»
+def ot_kornya(rep, imya):
+    put = os.path.normpath(imya)
+    if os.path.isabs(put):
+        put = os.path.relpath(os.path.join(os.path.realpath(os.path.dirname(put)), os.path.basename(put)), os.path.realpath(rep))
+    return put
+
+
 # nazvan: файл назван сам или лежит в названной папке
 def nazvan(fajl, nazvannye):
     return any(fajl == n.rstrip('/') or fajl.startswith(n.rstrip('/') + '/') for n in nazvannye)
 
 
-# bezymyannye: новые файлы, о которых в команде ни слова
+# bezymyannye: файлы, которых нет в последнем коммите (и после git add тоже), а в команде о них ни слова
 def bezymyannye(rep, nazvannye):
-    novye = spisok(git(rep, 'ls-files', '-z', '--others', '--exclude-standard'))
+    v_kommite = set(spisok(git(rep, 'ls-tree', '-r', '-z', '--full-tree', '--name-only', 'HEAD')))
+    vse = spisok(git(rep, 'ls-files', '-z', '--cached', '--others', '--exclude-standard'))
+    novye = sorted(f for f in set(vse) - v_kommite if os.path.lexists(Path(rep) / f))
     return [f'новый файл не назван: {f} — назовите в команде или уберите' for f in novye if not nazvan(f, nazvannye)]
 
 
@@ -194,7 +208,7 @@ def v_zhurnale(fajl, vyshe, novoe):
     return fajl in ZHURNALY and (nuzhen is None or (razdel(vyshe) == nuzhen and not razdel(novoe)))
 
 
-# svesti_kuski: спор в журнале — обе строки, чужая первой, одинаковая один раз; иначе Stop
+# svesti_kuski: спор в журнале — обе строки, чужая первой, одинаковая один раз; иначе Stop; сами строки не печатаю: в них может быть личное
 def svesti_kuski(fajl, kuski):
     itog = []
     for vid, *chasti in kuski:
@@ -203,9 +217,14 @@ def svesti_kuski(fajl, kuski):
         elif tolko_dopisali(chasti[1]) and v_zhurnale(fajl, itog, chasti[0] + chasti[2]):
             itog += chasti[0] + [s for s in chasti[2] if s not in chasti[0]]
         else:
-            raise Stop(f'настоящий спор в {fajl}: одно место правили двое.\n  На GitHub: {" / ".join(chasti[0])[:300]}\n'
-                       f'  У вас:     {" / ".join(chasti[2])[:300]}\n  Решать человеку.')
+            raise Stop(f'настоящий спор в {fajl}: одно место правили двое. Решать человеку.\n'
+                       f'  Посмотреть у себя: git diff origin/{GLAVNAYA} -- {fajl}')
     return '\n'.join(itog)
+
+
+# s_perevodom: журнал без перевода строки в конце — добавить: иначе дописанное ниже выглядит правкой последней строки
+def s_perevodom(fajl, tekst):
+    return tekst + '\n' if fajl in ZHURNALY and tekst and not tekst.endswith('\n') else tekst
 
 
 # svesti_fajl: три версии спорного файла → один текст в папке, спор закрыт
@@ -215,7 +234,7 @@ def svesti_fajl(papka, fajl):
         raise Stop(f'настоящий спор в {fajl}: один удалил или создал, другой правил. Решать человеку.')
     with tempfile.TemporaryDirectory() as t:
         for imya, v in zip('abc', versii):
-            (Path(t) / imya).write_bytes(v[1].encode('utf-8', 'surrogateescape'))
+            (Path(t) / imya).write_bytes(s_perevodom(fajl, v[1]).encode('utf-8', 'surrogateescape'))
         kod, slitoe, beda = zapusk(['git', 'merge-file', '-p', '--diff3', f'--marker-size={RAZMER}', 'a', 'b', 'c'], t)
     if kod is None or kod > 127:
         raise Stop(f'не смогла сравнить {fajl}: {beda.strip()}')
@@ -267,7 +286,7 @@ def vremya_iz(m, teper):
     return itog
 
 
-# vperedi_chasov: новая строка журнала со временем, которого ещё не было
+# vperedi_chasov: новая строка журнала со временем, которого ещё не было; печатаю только время: дальше может быть личное
 def vperedi_chasov(papka, stroki, teper):
     bedy = []
     for fajl, nomer, s in stroki:
@@ -277,7 +296,7 @@ def vperedi_chasov(papka, stroki, teper):
             m = None
         kogda = vremya_iz(m, teper) if m else teper
         if kogda is None or kogda > teper:
-            bedy.append(f'время впереди часов: {fajl}:{nomer}, на часах {teper:%d.%m %H:%M}, в записи: {s[:60]}')
+            bedy.append(f'время впереди часов: {fajl}:{nomer}, на часах {teper:%d.%m %H:%M}, в записи: {m[0]}')
     return bedy
 
 
@@ -286,14 +305,14 @@ def tajny(stroki):
     return [f'{vid}: {fajl}:{nomer}' for fajl, nomer, s in stroki for vid, obrazec in TAJNY.items() if re.search(obrazec, s)]
 
 
-# pometki: «доступ: приватное» в открытый не идёт
+# pometki: «доступ: приватное» в открытый не идёт, и пунктом списка или цитатой тоже
 def pometki(stroki):
-    return [f'пометка «доступ: приватное»: {fajl}:{nomer}' for fajl, nomer, s in stroki if re.match(POMETKA, s)]
+    return [f'пометка «доступ: приватное»: {fajl}:{nomer}' for fajl, nomer, s in stroki if re.match(POMETKA, golaya(s))]
 
 
-# golaya: строка без пробелов и знаков списка по краям
+# golaya: строка без пробелов и знаков списка по краям и без номера пункта «1. »
 def golaya(s):
-    return s.strip(' \t\r|>*-#')
+    return re.sub(r'^\d+[.)]\s+', '', s.strip(' \t\r|>*-#'))
 
 
 # dlinnye: голые строки файла не короче DLINA, в которых есть буквы; не файл — пусто
@@ -373,13 +392,16 @@ def ne_menyalas(rep, novye, derevo):
     return not bezymyannye(rep, novye) and snimok(rep, novye) == derevo
 
 
-# obnovit: копия — на отправленный коммит; менялась — не трогаю
+# obnovit: копия — на отправленный коммит; менялась — не трогаю; беда здесь — уже после отправки, поэтому слова, а не Stop
 def obnovit(rep, novye, derevo, kommit):
-    if ne_menyalas(rep, novye, derevo):
-        git(rep, 'reset', '-q', '--hard', kommit)
-        slovo = 'Ваша копия обновлена.'
-    else:
-        slovo = 'Копию правили, пока шла отправка: её не трогала, обновите сами.'
+    try:
+        if ne_menyalas(rep, novye, derevo):
+            git(rep, 'reset', '-q', '--hard', kommit)
+            slovo = 'Ваша копия обновлена.'
+        else:
+            slovo = 'Копию правили, пока шла отправка: её не трогала, обновите сами.'
+    except (Stop, OSError) as beda:
+        slovo = f'На GitHub всё есть, а копию обновить не смогла, обновите сами: {beda}'
     return slovo
 
 
@@ -462,7 +484,7 @@ def glavnoe(slova):
         if not slova:
             raise Stop(__doc__)
         rep = git(gde, 'rev-parse', '--show-toplevel').strip()
-        kod, otchet = otpravit(rep, slova[0], slova[1:])
+        kod, otchet = otpravit(rep, slova[0], [ot_kornya(rep, n) for n in slova[1:]])
     except Stop as prichina:
         kod, otchet = 1, [f'СТОП: {prichina}', 'Ничего не отправлено, ваша копия не тронута.']
     print('\n'.join(otchet).encode('utf-8', 'replace').decode('utf-8'))

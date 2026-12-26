@@ -397,6 +397,125 @@ def p_pometka(st):
     return stop(st, 'пометка')
 
 
+# pometka: пометка в моей строке, хоть пунктом или цитатой, — стоп
+def pometka(stroka):
+    def proba(st):
+        zamenit(st.moj, 'prosto.txt', 'пять', stroka)
+        return stop(st, 'пометка')
+    return proba
+
+
+# vremya_vperedi_cherez: между датой и временем не обычный пробел — всё равно стоп
+def vremya_vperedi_cherez(mezhdu):
+    def proba(st):
+        moya_zapis(st, '- ' + vremya(3).replace(' ', mezhdu) + ' (автор) «да»')
+        return stop(st, 'время впереди часов')
+    return proba
+
+
+# личное в моей строке: замок стоит, а самой строки в выводе нет
+def p_spor_ne_pechataet(st):
+    vtoroj_otpravil(st, 'prosto.txt', 'пять\n', 'пять ЧУЖОЕ\n')
+    zamenit(st.moj, 'prosto.txt', 'пять', LICHNOE)
+    kod, ekran = pusk(st)
+    return kod == 1 and 'настоящий спор' in ekran and LICHNOE not in ekran and 'ЧУЖОЕ' not in ekran
+
+
+def p_vremya_ne_pechataet(st):
+    tajna_zdes = 'gh' + 'p_' + 'a1' * 18
+    moya_zapis(st, f'- {vremya(3)} {tajna_zdes}')
+    kod, ekran = pusk(st)
+    return kod == 1 and 'время впереди часов' in ekran and tajna_zdes[:12] not in ekran
+
+
+# posle_otpravki: беда в моей копии во время проверок; отправка дошла — так и сказать, код 0
+def posle_otpravki(komanda, *slova):
+    def proba(st):
+        zamenit(st.moj, 'prosto.txt', 'пять', 'ПЯТЬ')
+        zapisat(st.moj, {'novyj.txt': 'x\n'} if slova else {})
+        st.zamok.PROVERKI['ii-komanda'].append(('беда', '', ['bash', '-c', komanda.format(st.moj)]))
+        kod, ekran = pusk(st, *slova)
+        return kod == 0 and 'Отправлено' in ekran and 'обновить не смогла' in ekran and 'Ничего не' not in ekran and 'ПЯТЬ' in na_gh(st, 'prosto.txt')
+    return proba
+
+
+def p_v_indekse_ne_nazvan(st):
+    zapisat(st.moj, {'novyj.txt': 'x\n'})
+    git(st.moj, 'add', 'novyj.txt')
+    return stop(st, 'новый файл не назван: novyj.txt')
+
+
+def p_v_indekse_nazvan(st):
+    zapisat(st.moj, {'novyj.txt': 'x\n'})
+    git(st.moj, 'add', 'novyj.txt')
+    return ushlo(st, 'правка', 'novyj.txt')
+
+
+def p_imya_podstroka(st):
+    zapisat(st.moj, {'a.txt': 'x\n', 'arhiv/a.txt': 'y\n'})
+    return stop(st, 'новый файл не назван: arhiv/a.txt', 'правка', 'a.txt')
+
+
+def p_imya_po_raznomu(st):
+    zapisat(st.moj, {'a.txt': 'x\n', 'papka/b.txt': 'y\n'})
+    return ushlo(st, 'правка', './a.txt', str(st.moj / 'papka')) and na_gh(st, 'papka/b.txt') == 'y'
+
+
+def p_lichnoe_v_novom_fajle(st):
+    zapisat(st.moj, {'novyj.md': LICHNOE + '\n'})
+    return stop(st, 'копия из приватного: novyj.md:1', 'правка', 'novyj.md')
+
+
+def p_privatnoe_ne_otpravleno(st):
+    novoe = LICHNOE.replace('дневника', 'новой записи')
+    zapisat(st.privat, {'dnevnik/novoe.md': novoe + '\n'})
+    zamenit(st.moj, 'prosto.txt', 'пять', novoe)
+    return stop(st, 'копия из приватного')
+
+
+def p_punkt_s_nomerom(st):
+    punkt = LICHNOE.replace('дневника', 'пункта')
+    zapisat(st.privat, {'dnevnik/spisok.md': f'1. {punkt}\n'})
+    zamenit(st.moj, 'prosto.txt', 'пять', punkt)
+    return stop(st, 'копия из приватного')
+
+
+def p_ne_znayu_kopiya_cela(st):
+    kryuk(st, 'post-receive', 'git update-ref refs/heads/main ' + git(st.gh, 'rev-parse', 'main'))
+    zamenit(st.moj, 'prosto.txt', 'пять', 'ПЯТЬ')
+    do = vsyo(st)
+    return pusk(st)[0] == 2 and vsyo(st) == do
+
+
+def p_medlennaya_proverka(st):
+    st.zamok.PROVERKI['ii-komanda'].append(('медленная', '', ['bash', '-c', 'sleep 2']))
+    return p_obychnaya(st)
+
+
+def p_chuzhie_nastrojki_git(st):
+    chuzhie = {'GIT_INDEX_FILE': str(st.koren / 'chuzhoj'), 'GIT_DIR': str(st.gh)}
+    zamenit(st.moj, 'prosto.txt', 'пять', 'ПЯТЬ')
+    os.environ.update(chuzhie)
+    try:
+        kod, ekran = pusk(st)
+    finally:
+        for k in chuzhie:
+            del os.environ[k]
+    return kod == 0 and 'ПЯТЬ' in na_gh(st, 'prosto.txt')
+
+
+def p_zhurnal_bez_perevoda(st):
+    for papka in (st.vtoroj, st.moj):
+        zapisat(papka, {ISPYTANIE: '| 01.12 10:00 | первое |'})
+    git(st.vtoroj, 'commit', '-qam', 'без перевода')
+    git(st.vtoroj, 'push', '-q', 'origin', 'main')
+    git(st.moj, 'checkout', '-q', '.')
+    git(st.moj, 'pull', '-q', 'origin', 'main')
+    vtoroj_otpravil(st, ISPYTANIE, 'первое |', 'первое |\n| 03.12 10:00 | чужое |')
+    zamenit(st.moj, ISPYTANIE, 'первое |', 'первое |\n| 03.12 11:00 | моё |')
+    return ushlo(st) and na_gh(st, ISPYTANIE).endswith('первое |\n| 03.12 10:00 | чужое |\n| 03.12 11:00 | моё |')
+
+
 def p_ne_nazvan(st):
     zapisat(st.moj, {'novyj.txt': 'x\n'})
     return stop(st, 'новый файл не назван: novyj.txt')
@@ -516,7 +635,35 @@ PROBY = [
     ('свой неотправленный коммит — стоп', p_svoj_kommit),
     ('незнакомый репозиторий — стоп', p_chuzhoj_repozitorij),
     ('копию правили на ходу — её не трогает', p_pravila_vo_vremya),
-    ('после стопа: запас моих правок есть, временной папки нет', p_zapas_i_porjadok)]
+    ('после стопа: запас моих правок есть, временной папки нет', p_zapas_i_porjadok),
+    # дописано по чужой проверке 069 (GLM, 26.12)
+    ('спор: самих строк не печатает', p_spor_ne_pechataet),
+    ('время впереди часов: остальную запись не печатает', p_vremya_ne_pechataet),
+    ('время впереди часов через запятую — стоп', vremya_vperedi_cherez(', ')),
+    ('время впереди часов через «≈» — стоп', vremya_vperedi_cherez(' ≈')),
+    ('время впереди часов, неразрывный пробел — стоп', vremya_vperedi_cherez('\u00a0')),
+    ('отправлено, а названный файл стёрли на ходу — код 0', posle_otpravki("rm -f '{}/novyj.txt'", 'правка', 'novyj.txt')),
+    ('отправлено, а копия заперта — код 0', posle_otpravki("touch '{}/.git/index.lock'")),
+    ('новый файл после git add не назван — стоп', p_v_indekse_ne_nazvan),
+    ('новый файл после git add назван — можно', p_v_indekse_nazvan),
+    ('назван a.txt, а arhiv/a.txt нет — стоп', p_imya_podstroka),
+    ('имя «./a.txt» и полный путь — можно', p_imya_po_raznomu),
+    ('личное в новом названном файле — стоп', p_lichnoe_v_novom_fajle),
+    ('личное из неотправленного файла приватного — стоп', p_privatnoe_ne_otpravleno),
+    ('личное пунктом «1. » в приватном — стоп', p_punkt_s_nomerom),
+    ('пометка с двумя пробелами — стоп', pometka('доступ' + ':  приватное')),
+    ('пометка пунктом списка — стоп', pometka('- доступ' + ': приватное')),
+    ('пометка цитатой, жирная — стоп', pometka('> **доступ' + ':** приватное')),
+    ('телефон с восьмёркой — стоп', tajna('телефон', '8 (9' + '12) 345-67-89')),
+    ('токен GitHub другого рода — стоп', tajna('токен GitHub', 'gh' + 'o_' + 'a1' * 18)),
+    ('ключ Яндекса другого рода — стоп', tajna('ключ Яндекса', 'y0' + '_' + 'a1' * 12)),
+    ('ключ Google — стоп', tajna('ключ Google', 'AI' + 'za' + 'a1' * 17 + 'b')),
+    ('ключ AWS — стоп', tajna('ключ AWS', 'AK' + 'IA' + 'A1B2C3D4E5F6G7H8')),
+    ('токен Telegram — стоп', tajna('токен Telegram', '1234567890' + ':' + 'A1' * 18)),
+    ('после «не знаю» копия цела', p_ne_znayu_kopiya_cela),
+    ('проверка идёт две секунды — можно', p_medlennaya_proverka),
+    ('чужие настройки git в окружении не мешают', p_chuzhie_nastrojki_git),
+    ('оба дописали журнал без перевода строки в конце — обе строки', p_zhurnal_bez_perevoda)]
 
 POKAZAT = (p_obychnaya, p_oba_v_zhurnal, p_spor_v_prostom, p_vremya_vperedi, p_kopiya_iz_dnevnika, p_github_otklonil)
 
@@ -553,8 +700,29 @@ PRAVKI = [
     ('проверять мою копию, а не слитое', "for s in proverka[2]], papka)", 'for s in proverka[2]], rep)'),
     ('Пролог нужен всегда', 'if not p[1] or any(re.search(p[1], f) for f in fajly)', 'if True'),
     ('Пролог не нужен никогда', 'if not p[1] or any(re.search(p[1], f) for f in fajly)', 'if not p[1]'),
+    # дописано по чужой проверке 069 (GLM, 26.12): десять его поломок и поломки новых условий
+    ('новые файлы не осматривать', "'diff', '--name-only', '--no-renames'", "'diff', '--name-only', '--diff-filter=M', '--no-renames'"),
+    ('неотправленное в приватном не читать', "'ls-files', '-z', '-co'", "'ls-files', '-z', '-c'"),
+    ('телефон только с +7', r'(\+7|8)[ (-]*9', r'(\+7)[ (-]*9'),
+    ('токен GitHub только ghp_', 'gh[pousr]_', 'gh[p]_'),
+    ('ключ Яндекса только AQVN', r'|y0_[\w-]{20,}', ''),
+    ('пометка только с одним пробелом', r"r'доступ:[*\s]*приватн'", "r'доступ:[*]* ?приватн'"),
+    ('пометку в списке не видеть', 're.match(POMETKA, golaya(s))', 're.match(POMETKA, s)'),
+    ('имя — подстрока', "fajl == n.rstrip('/') or fajl.startswith(n.rstrip('/') + '/')", 'n in fajl'),
+    ('после «не знаю» копию обновлять', '    if kod == 0:\n        otchet.append(obnovit(', '    if kod != 1:\n        otchet.append(obnovit('),
+    ('срок проверки — секунда', 'srok=600', 'srok=1'),
+    ('чужие настройки git оставить', "('GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE', 'GIT_PREFIX')", '()'),
+    ('спор печатает строки', 'правили двое. Решать человеку.', 'правили двое. {chasti}'),
+    ('время печатает всю запись', 'в записи: {m[0]}', 'в записи: {s}'),
+    ('время только через пробел', r'[*~]*[,\s]\s*[≈~*]*\s*(\d\d):', r' (\d\d):'),
+    ('«≈» перед временем не понимать', r'\s*[≈~*]*\s*(\d\d):', r'\s*(\d\d):'),
+    ('беда после отправки — стоп', 'except (Stop, OSError) as beda:', 'except ZeroDivisionError as beda:'),
+    ('файл после git add не замечать', "'--cached', '--others'", "'--others'"),
+    ('имя из команды не приводить', '[ot_kornya(rep, n) for n in slova[1:]]', 'slova[1:]'),
+    ('номер пункта не срезать', r"re.sub(r'^\d+[.)]\s+', '', s.strip(' \t\r|>*-#'))", r"s.strip(' \t\r|>*-#')"),
+    ('перевод строки в журнал не добавлять', 's_perevodom(fajl, v[1])', 'v[1]'),
     *[(f'тайну «{v}» не искать', f"    '{v}': r'", f"    '{v}': r'(?!)") for v in
-      ('закрытый ключ', 'токен GitHub', 'ключ sk-', 'ключ Яндекса', 'телефон')]]
+      ('закрытый ключ', 'токен GitHub', 'ключ sk-', 'ключ Яндекса', 'ключ Google', 'ключ AWS', 'токен Telegram', 'телефон')]]
 
 
 # proba: одна проба на своём стенде; падение программы — тоже «не сошлось»
