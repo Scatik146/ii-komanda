@@ -103,6 +103,7 @@ python tools\test_koda.py ..\teacher-workpad\docs\komanda\zadaniya\<задани
 - `otpravit.py` — замок на отправку для ii-komanda и memory_maryam_ai: свежее, личное и время, проверки, отправка, сверка с GitHub; `python3 -I tools/otpravit.py "что сделано" [новые файлы]`. Рядом нужны копии `memory_maryam_ai` и, если менялись `resheniya.pl` или дерево, `drakon-graf`. **Ждёт чужой проверки (069) и приёмки: пока не пользоваться.**
 - `otpravit_proverka.py` — его пробы на временных репозиториях; `--polomki` — сломать замок по одному условию (минут семь), `--pokazat` — что видит человек. Живая проба: `bash tools/otpravit-zhivaya-proba.sh`.
 - `server-glm-ochered.sh` — SCATIKSERVER: щупальце GLM, очередь частей задания без окна ZCode; при исчерпанном лимите ждёт сброса и продолжает; `--hod ПАПКА`, `--stop`.
+- `server-glm-priyomka.sh` — SCATIKSERVER: чужая приёмка силами GLM: ждёт конца чужой очереди, запускает своё задание, сверяет суммы копии, отдаёт ответ в `zadaniya/proverki/НОМЕР/`; `--hod НОМЕР`, `--stop`, `--srazu`.
 - `server-holodnaya-kopiya.sh` — Сервер команды (WSL): холодная копия всех зеркал в папку с датой (`.bundle` + суммы); `--proverit ПАПКА` — цела ли копия, и на флешке тоже.
 - `server-rezerv.sh` — Сервер команды (WSL): полные копии ВСЕХ репозиториев Scatik146 с GitHub (шаг «в»).
 - `server-svodka.sh` — Сервер команды SCATIKWORK (WSL Ubuntu): сводка конфигурации — программы и железо.

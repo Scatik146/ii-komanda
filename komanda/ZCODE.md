@@ -9,6 +9,9 @@
 3. Ход: `bash ~/ii-komanda/tools/server-glm-ochered.sh --hod ~/ПАПКА`. Остановить: `--stop`; тот же запуск продолжит с неготовых.
 4. Готово — в журнале `=== ВСЁ ГОТОВО ===`; учитель присылает `otvet-*.md` и `proverka-*.py`.
 
+## Встать за чужой очередью (26.12 15:51, живой прогон - 0)
+`bash tools/server-glm-priyomka.sh 069 P1 P2`: ждёт, пока освободится `tmux glm`, собирает папку заданием `zadaniya/НОМЕР/glm/sobrat_papku.sh`, запускает очередь и сама отдаёт ответ в GitHub. Окно ZCode она не видит. Ответу GLM не верит: вместо файла может лежать ссылка на ключ, поэтому ссылки, ключи и большие файлы не уходят, а программы GLM на сервере вне песочницы не запускаются.
+
 ## Что внутри (вывод учителя 22.12 00:27)
 - Программа: `/opt/ZCode/resources/glm/zcode.cjs`, zcode 0.18.4. Запускать своим движком: `ELECTRON_RUN_AS_NODE=1 /opt/ZCode/zcode …/zcode.cjs`; исходники требуют Node 24, а системный — 22 (`--help` на 22 работает).
 - **Список моделей** программа без окна ищет не там (`…/glm/provider/`), ошибка «无法定位 … Built-in Provider Config» (22.12 00:34). Лежит в `/opt/ZCode/resources/config/provider/zcode-builtin.json`, путь передаём через `ZCODE_BUILTIN_PROVIDER_CONFIG_FILE`.
