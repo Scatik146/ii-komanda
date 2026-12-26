@@ -17,8 +17,8 @@ def golyj(a):
     return re.sub(r"\\(.)|''", lambda m: ZNAKI.get(m[1], m[1]) if m[1] else "'", a[1:-1], flags=re.S)
 
 def bez_primechanij(tekst):
-    """Строки с % - примечания, а не факты."""
-    return re.sub(r'^%.*$', '', tekst, flags=re.M)
+    """От % до конца строки - примечание, где бы % ни стоял; внутри кавычек % - просто знак."""
+    return re.sub(r"'(?:[^'\\]|\\.|'')*'|%.*", lambda m: m[0] if m[0][0] == "'" else '', tekst)
 
 def fakty(tekst, imya, n):
     """fakty(текст, 'про', 2) -> [(решение, тема)]. Берёт только факты: у правил аргументы с большой буквы."""
@@ -92,6 +92,7 @@ def zapisat(razrezat, imya, data, sut, slova, gde, spisok_tem, *eshche):
     zamok(all(re.fullmatch(r'[а-яё][а-яё_]*', x) for x in t), 'тема - одно слово строчными')
     chuzhie = [x for x in t if x not in temy(b) | novye]
     zamok(not chuzhie, f'темы {chuzhie} нет. Есть: {", ".join(sorted(temy(b)))}. Новая - с плюсом')
+    zamok(all('=' in x for x in eshche), 'лишнее поле: нужно зовут=... или уточняет=...')
     dop = dict(x.split('=', 1) for x in eshche); zamok(set(dop) <= {'зовут', 'уточняет'}, 'лишнее: ' + str(set(dop)))
     zovut = [tuple(x.rsplit(':', 1)) for x in dop.get('зовут', '').split(';') if x]
     zamok(all(len(x) == 2 and x[1] in temy(b) | set(t) for x in zovut), 'зовут=слово:тема, тема должна быть')

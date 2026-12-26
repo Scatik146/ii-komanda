@@ -52,7 +52,9 @@ def razrezat(put, tekst):
         z = re.match(r'#+ +(.*)', s)
         if z or not s.strip() or re.match(r'\||[-*] |\d+\. ', s): sdat()
         if z: zag = z.group(1)
-        if s.strip() and not re.fullmatch(r'[|\-: ]+', s):
+        cherta = re.fullmatch(r'[|\-: ]+', s)
+        if cherta: sdat()   # черта --- внутри абзаца: иначе номера строк после неё съедут
+        if s.strip() and not cherta:
             if not kopim: nachalo = n
             kopim.append(s)
     sdat()

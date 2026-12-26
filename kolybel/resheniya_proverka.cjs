@@ -35,9 +35,9 @@ function mesto(r) {
   return nomer ? tekst.split('\n').find((s) => s.startsWith('| Р' + nomer[1] + ' |')) || '' : tekst;
 }
 
-// est_v_fajle: слова стоят на своём месте дословно; перенос строки в файле считается пробелом, как в baza.py
+// est_v_fajle: слова стоят на своём месте дословно; один перенос в файле считается пробелом, через пустую строку - нет
 function est_v_fajle(r) {
-  return mesto(r).replace(/ *\n */g, ' ').includes(r.С);
+  return mesto(r).split(/\n[ \t]*\n/).some((kusok) => kusok.replace(/ *\n */g, ' ').includes(r.С));
 }
 
 // sverit: решения, чьих слов в подлиннике нет
