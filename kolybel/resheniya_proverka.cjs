@@ -56,11 +56,17 @@ function sprosit(swipl, slovo) {
   vse(swipl, zapros).forEach((r) => console.log('  ' + r.Д + ' ' + r.И + ': ' + r.Суть + ' → ' + r.М));
 }
 
-// svyazi: ответ Пролога на каждое слово базы — для сверки с Питоном (iskat.py --proverit)
+// svyazi: все факты Пролога и его ответ на каждое слово базы — для сверки с Питоном (iskat.py --proverit)
 function svyazi(swipl) {
   const otvet = {};
   vse(swipl, 'distinct(С-И, раньше(С, И, _, _))').forEach((r) => (otvet[r.С] = otvet[r.С] || []).push(r.И));
-  console.log('СВЯЗИ ' + JSON.stringify(otvet));
+  const fakty = {
+    решили: vse(swipl, 'решили(А, Б, В, Г, Д)').map((r) => [r.А, r.Б, r.В, r.Г, r.Д]),
+    про: vse(swipl, 'про(А, Б)').map((r) => [r.А, r.Б]),
+    зовут: vse(swipl, 'зовут(А, Б)').map((r) => [r.А, r.Б]),
+    уточняет: vse(swipl, 'уточняет(А, Б)').map((r) => [r.А, r.Б]),
+  };
+  console.log('СВЯЗИ ' + JSON.stringify({ СЛОВА: otvet, ФАКТЫ: fakty }));
 }
 
 // glavnoe: загрузка, тесты, сверка слов, вопрос

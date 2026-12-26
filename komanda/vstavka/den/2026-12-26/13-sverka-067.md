@@ -1,16 +1,12 @@
-# Старт: сверка ответа DeepSeek по 067
+# Старт: сверка ответа GLM по 067б
 
-> Включи экономную сессию и осторожного человека. Подключи memory_maryam_ai и удивление. Прочитай в ii-komanda `komanda/vstavka/den/2026-12-26/13-sverka-067.md`. Ответ DeepSeek - ниже.
+> Включи экономную сессию и осторожного человека. Подключи memory_maryam_ai и удивление. Прочитай в ii-komanda `komanda/vstavka/den/2026-12-26/13-sverka-067.md`. Ответ GLM - ниже.
 
-**Что это:** DeepSeek проверяет `kolybel/baza.py`, `iskat.py` и `proba/proba.py` (учитель 26.12 13:01). Задание - `komanda/zadaniya/067/zadanie.md`.
-
-**Сделано 26.12:** первая часть ответа (8 находок) сверена, дорогое исправлено - `komanda/zadaniya/proverki/067/SVODKA.md`. Ответ оборвался, продолжение просим по `komanda/zadaniya/067/prodolzhi.md`. Ниже - порядок для продолжения.
+**Что это:** GLM проверяет исправления `kolybel/baza.py`, `iskat.py`, `resheniya_proverka.cjs` и пробы `baza_proverka.py`. Задание - `komanda/zadaniya/067/zadanie-glm.md`. Ответ DeepSeek сверен 26.12, повторно не разбирать: `komanda/zadaniya/proverki/067/SVODKA.md`.
 
 **Сделать:**
-1. Ответ дословно - в `komanda/zadaniya/proverki/067/deepseek.md`.
-2. Каждую находку воспроизвести запуском на копии репозитория, а не настоящей базе. Воспроизвелось - 1, нет - −1 с выводом, не смогла - 0. На слово не принимать.
-3. Сверить прогноз П-057 (в memory_maryam_ai): там слабое место, которое Марьям нашла до отправки.
-4. Свести в `komanda/zadaniya/proverki/067/SVODKA.md`: находка, вывод запуска, что исправить. Учителю - только спорное, по одному.
-5. Исправляет Марьям как автор, после исправления - повторная проверка другим (учитель 26.12 10:11: автор и эксперт разные).
+1. Ответ дословно - в `komanda/zadaniya/proverki/067/glm.md`.
+2. Каждую находку воспроизвести на копии, не в настоящей базе. На слово не принимать.
+3. Дорогое исправить, на каждое - проба в `kolybel/baza_proverka.py`; дописать `SVODKA.md`.
 
-**Готово, когда:** дорогие находки исправлены, `python3 -I kolybel/iskat.py --proverit <drakon-graf>/site/experiments/prolog/lib` - код 0. Потом - `12-zamok-na-chtenie.md`: замок для прогнозов возьмёт проверку слов из `baza.py`, поэтому сначала эта сверка.
+**Готово, когда:** `python3 -I kolybel/baza_proverka.py` и `python3 -I kolybel/iskat.py --proverit <drakon-graf>/site/experiments/prolog/lib` - код 0. Потом - `12-zamok-na-chtenie.md`.

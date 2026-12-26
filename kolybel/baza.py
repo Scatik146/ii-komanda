@@ -4,12 +4,17 @@ import json, os, re, subprocess
 from pathlib import Path
 
 BAZA = Path('kolybel/resheniya.pl')
-ATOM = r"'(?:[^'\\]|\\.)*'|[а-яёa-z][а-яёА-ЯЁa-zA-Z0-9_]*"
+ATOM = r"'(?:[^'\\]|\\.|'')*'|[а-яёa-z][а-яёА-ЯЁa-zA-Z0-9_]*"
 # перед какой строкой базы вставлять новый факт: факты одного вида лежат вместе
 MESTO_FAKTA = {'решили': '% про: ', 'про': '% зовут: ', 'зовут': '% уточняет: ', 'уточняет': '% не_решение: '}
 
 # ---------- чтение фактов ----------
-def golyj(a): return re.sub(r"\\(.)", r'\1', a[1:-1]) if a[0] == "'" else a
+ZNAKI = {'n': '\n', 't': '\t'}
+
+def golyj(a):
+    """Атом без кавычек, как его понимает Пролог: \' и '' - кавычка, \\ - черта, \n - перенос."""
+    if a[0] != "'": return a
+    return re.sub(r"\\(.)|''", lambda m: ZNAKI.get(m[1], m[1]) if m[1] else "'", a[1:-1], flags=re.S)
 
 def fakty(tekst, imya, n):
     """fakty(текст, 'про', 2) -> [(решение, тема)]. Берёт только факты: у правил аргументы с большой буквы."""
@@ -44,6 +49,7 @@ KOROTKIE = 12   # короче - «да», «а», «Да, пиши»: таки�
 def slova_na_stroke(slova, zapis, nomer):
     """Слова начинаются на названной строке (кончиться могут на следующей). Короткие - только целой цитатой в кавычках.
     пример: «Да» при строке с «Да.»; контрпример: «а» - буква в любом слове."""
+    zapis = re.sub(r'<!--.*?-->', lambda m: re.sub(r'[^\n]', ' ', m[0]), zapis, flags=re.S)   # пометка в файле - не слова учителя
     ot_stroki = '\n'.join(zapis.split('\n')[nomer:]); pervaya = len(ot_stroki.split('\n')[0])
     obr = re.escape(slova)
     if len(slova) < KOROTKIE: obr = r'(?<=«)' + obr + r'(?=[.,;!?…]*»)'
@@ -65,9 +71,10 @@ def zapisat(razrezat, imya, data, sut, slova, gde, spisok_tem, *eshche):
     """Новое решение. Темы через запятую, новая тема - с плюсом. Ещё: 'зовут=слово:тема;...' и 'уточняет=старое;...'"""
     tekst = BAZA.read_text('utf-8'); b = prochitat(tekst)
     zamok(re.fullmatch(r'[а-яё][а-яё0-9_]*', imya), 'имя - строчными русскими, цифры и _')
-    zamok(imya not in b['resheniya'], f'{imya} уже есть: старое не правим, новое - новым именем и «уточняет»')
+    zamok(not re.search(rf'(?<!\w)решили\(\s*{imya}\s*,', tekst), f'{imya} уже есть: старое не правим, новое - новым именем и «уточняет»')
     zamok(re.fullmatch(r'20\d\d-\d\d-\d\d', data), 'дата - ГГГГ-ММ-ДД')
-    zamok(sut.strip() and slova.strip() and '\n' not in sut + slova, 'пустая суть или слова, или перенос строки')
+    zamok(sut.strip() and slova.strip(), 'пустая суть или слова')
+    zamok(all(x.isprintable() for x in (sut, slova, gde, spisok_tem, *eshche)), 'перенос строки или невидимый знак')
     m = re.fullmatch(r'(.+):(\d+)', gde); zamok(m, 'место - файл:строка')
     zapis, nomer = zapis_na_stroke(razrezat, m.group(1), int(m.group(2)))
     zamok(slova_na_stroke(slova, zapis, nomer), f'слов «{slova}» нет на {gde} (короткие нужны целой цитатой в «»). Там: {zapis[:300]}')
@@ -82,23 +89,31 @@ def zapisat(razrezat, imya, data, sut, slova, gde, spisok_tem, *eshche):
     zamok(all(len(x) == 2 and x[1] in temy(b) | set(t) for x in zovut), 'зовут=слово:тема, тема должна быть')
     starye = [x for x in dop.get('уточняет', '').split(';') if x]
     zamok(all(x in b['resheniya'] for x in starye), 'уточняет: такого решения в базе нет')
-    tekst = vstavit(tekst, 'решили', [f"решили({imya}, '{data}', {kavychki(sut)},\n       {kavychki(slova)}, '{m.group(1)}')."])
+    tekst = vstavit(tekst, 'решили', [f"решили({imya}, '{data}', {kavychki(sut)},\n       {kavychki(slova)}, {kavychki(m.group(1))})."])
     tekst = vstavit(tekst, 'про', [f'про({imya}, {x}).' for x in t])
     nado = [x for x in zovut if x not in b['zovut']]
     if nado: tekst = vstavit(tekst, 'зовут', [f'зовут({kavychki(s)}, {x}).' for s, x in nado])
     if starye: tekst = vstavit(tekst, 'уточняет', [f'уточняет({imya}, {x}).' for x in starye])
-    zamok(imya in prochitat(tekst)['resheniya'], 'записанное не читается обратно')
+    stalo = prochitat(tekst)
+    zamok(stalo['resheniya'].pop(imya, None) == (data, sut, slova, m.group(1)), 'записанное читается обратно иначе')
+    zamok(stalo['resheniya'] == b['resheniya'] and all(set(b[k]) <= set(stalo[k]) for k in ('pro', 'zovut', 'novee')), 'задеты старые факты')
     zamenit_fajl(BAZA, tekst)
     return zapis
 
 # ---------- проверка настоящим Прологом ----------
 def proverit(lib):
-    """Тесты и слова учителя - resheniya_proverka.cjs; потом ответы Пролога и Питона на каждое слово базы."""
+    """Тесты и слова учителя - resheniya_proverka.cjs; потом все факты по полям и ответы на каждое слово базы."""
     r = subprocess.run(['node', 'kolybel/resheniya_proverka.cjs', lib, '--vse'], capture_output=True, text=True)
     glavnoe, _, svyazi = r.stdout.partition('СВЯЗИ '); print(glavnoe.strip() or r.stderr[-600:])
     if r.returncode or not svyazi: return False
-    p = json.loads(svyazi); b = prochitat(BAZA.read_text('utf-8'))
+    p = json.loads(svyazi); tekst = BAZA.read_text('utf-8'); b = prochitat(tekst)
+    beda = False
+    for imya, n in (('решили', 5), ('про', 2), ('зовут', 2), ('уточняет', 2)):
+        v_pitone, v_prologe = sorted(fakty(tekst, imya, n)), sorted(map(tuple, p['ФАКТЫ'][imya]))
+        print(f'{imya}: в Прологе {len(v_prologe)}, в Питоне {len(v_pitone)}', '- одинаково' if v_pitone == v_prologe else '- РАЗНОЕ: ' + str(set(v_pitone) ^ set(v_prologe))[:300])
+        beda |= v_pitone != v_prologe
+    p = p['СЛОВА']
     slova = {s for s, _ in b['zovut']} | temy(b)
     raznye = [s for s in slova | set(p) if set(p.get(s, [])) != po_slovu(b, s)]
     print(f'Пролог и Питон отвечают одинаково: {len(slova) - len(raznye)} слов из {len(slova)}', *raznye)
-    return not raznye
+    return not raznye and not beda

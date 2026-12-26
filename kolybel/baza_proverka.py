@@ -50,11 +50,36 @@ def obryv():
     finally: Path.write_text = pisat
     return B.BAZA.read_text('utf-8') == do
 
+def chitaet():
+    """Верные записи Пролога, которых Питон раньше не понимал (067, Б1, Б2)."""
+    t = "зовут('учитель''s', статус).\nзовут('две\\nстроки', статус).\nзовут('черта \\\\ и \\' тут', статус)."
+    return [s for s, _ in B.fakty(t, 'зовут', 2)] == ["учитель's", 'две\nстроки', "черта \\ и ' тут"]
+
+def osobye():
+    """Имя файла с чертой и кавычкой; перенос строки в другом слове; дубль имени с непростым фактом; слова в пометке."""
+    def zap(imya, put, *eshche):
+        do = B.BAZA.read_text('utf-8')
+        try: B.zapisat(I.razrezat, imya, '2026-12-26', 'суть', 'слова подлиннее, чем надо', put + ':1', 'статус', *eshche)
+        except SystemExit: ok = False
+        else: ok = B.prochitat(B.BAZA.read_text('utf-8'))['resheniya'][imya][3] == put
+        B.BAZA.write_text(do, 'utf-8'); return ok
+    for f in ('a\\b.md', "a'b.md", 'c.md'): Path(f).write_text('учитель: «слова подлиннее, чем надо»\n', 'utf-8')
+    Path('d.md').write_text('учитель: <!-- «слова подлиннее, чем надо» -->\n', 'utf-8')
+    yield 'файл с обратной чертой в имени', zap('особое', 'a\\b.md')
+    yield 'файл с кавычкой в имени', zap('особое', "a'b.md")
+    yield 'перенос строки в «зовут» - отказ', not zap('особое', 'c.md', 'зовут=х\n% про: у:статус')
+    yield 'слова только в пометке <!-- --> - отказ', not zap('особое', 'd.md')
+    do = B.BAZA.read_text('utf-8')
+    B.BAZA.write_text(do.replace('% про: ', "решили( особое , '2026-12-26', 'суть''s', 'а', 'c.md').\n\n% про: ", 1), 'utf-8')
+    yield 'дубль имени - отказ', not zap('особое', 'c.md')
+    B.BAZA.write_text(do, 'utf-8')
+
 def glavnoe():
     baza = B.BAZA.resolve(); bylo = len(B.prochitat(baza.read_text('utf-8'))['resheniya'])
     with tempfile.TemporaryDirectory() as t:
         os.chdir(t); Path('kolybel').mkdir(); shutil.copy(baza, B.BAZA); Path(FAJL).write_text(TEKST, 'utf-8')
         itog = [(chto, zapisal(i, s, n) == nado) for chto, i, s, n, nado in SLUCHAI]
+        itog += [('читает кавычки и переносы как Пролог', chitaet()), *osobye()]
         itog += [('обрыв записи: база цела', obryv()),
                  ('старые решения целы', len(B.prochitat(B.BAZA.read_text('utf-8'))['resheniya']) == bylo + sum(x[4] for x in SLUCHAI))]
         os.chdir(baza.parent)
