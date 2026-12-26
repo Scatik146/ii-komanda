@@ -11,7 +11,7 @@
 Новые файлы называть обязательно: неназванный — стоп (случайное не уходит в открытый репозиторий).
 Код выхода: 0 — отправлено и сверено; 1 — стоп, не отправлено; 2 — не знаю, дошло ли (запустить ещё раз).
 Не ловит: имена учеников; личное, пересказанное другими словами, разорванное переводом строки или вписанное в программу .py;
-ключи тех видов, которых нет в списке TAJNY; время, записанное назад."""
+ключи тех видов, которых нет в списке TAJNY; время, записанное назад; личную строку в выводе упавшей проверки (ключи там закрывает)."""
 import datetime as dt
 import os
 import re
@@ -88,11 +88,19 @@ def zapusk(slova, papka, vhod='', indeks=None, srok=600):
     return itog
 
 
+# konec: последние n знаков чужого вывода для человека; ключи, токены и телефоны закрыты до обрезки, закрытый ключ — весь
+def konec(tekst, n):
+    for vid, obrazec in TAJNY.items():
+        do_kontsa = r'(?s:.*?)(?:-----END[^\n]*|\Z)' if vid == 'закрытый ключ' else r'[\w-]*'
+        tekst = re.sub(f'(?:{obrazec}){do_kontsa}', f'<{vid}>', tekst)
+    return tekst.strip()[-n:]
+
+
 # git: команда git → вывод; отказ — Stop
 def git(papka, *slova, vhod='', indeks=None):
     kod, vyvod, beda = zapusk(['git', '-c', 'core.quotepath=off', *slova], papka, vhod, indeks)
     if kod != 0:
-        raise Stop(f'git {slova[0]}: {beda.strip()[-400:] or vyvod.strip()[-400:]}')
+        raise Stop(f'git {slova[0]}: {konec(beda, 400) or konec(vyvod, 400)}')
     return vyvod
 
 
@@ -237,7 +245,7 @@ def svesti_fajl(papka, fajl):
             (Path(t) / imya).write_bytes(s_perevodom(fajl, v[1]).encode('utf-8', 'surrogateescape'))
         kod, slitoe, beda = zapusk(['git', 'merge-file', '-p', '--diff3', f'--marker-size={RAZMER}', 'a', 'b', 'c'], t)
     if kod is None or kod > 127:
-        raise Stop(f'не смогла сравнить {fajl}: {beda.strip()}')
+        raise Stop(f'не смогла сравнить {fajl}: {konec(beda, 400)}')
     (Path(papka) / fajl).write_bytes(svesti_kuski(fajl, razobrat(slitoe)).encode('utf-8', 'surrogateescape'))
     git(papka, 'add', '--', fajl)
 
@@ -249,7 +257,7 @@ def polozhit(rep, papka, derevo, soobshchenie):
     kod, _, beda = zapusk(['git', '-c', 'rerere.enabled=false', 'cherry-pick', '-n', moj], papka)
     spornye = spisok(git(papka, 'diff', '--name-only', '--diff-filter=U', '-z'))
     if kod != 0 and not spornye:
-        raise Stop(f'не смогла положить правки сверху: {beda.strip()[-400:]}')
+        raise Stop(f'не смогла положить правки сверху: {konec(beda, 400)}')
     for fajl in spornye:
         svesti_fajl(papka, fajl)
     return spornye
@@ -310,9 +318,9 @@ def pometki(stroki):
     return [f'пометка «доступ: приватное»: {fajl}:{nomer}' for fajl, nomer, s in stroki if re.match(POMETKA, golaya(s))]
 
 
-# golaya: строка без пробелов и знаков списка по краям и без номера пункта «1. »
+# golaya: строка без пробелов и знаков списка по краям и без номера пункта «1. »; знаки бывают и после номера
 def golaya(s):
-    return re.sub(r'^\d+[.)]\s+', '', s.strip(' \t\r|>*-#'))
+    return re.sub(r'^\d+[.)]\s+', '', s.strip(' \t\r|>*-#')).strip(' \t\r|>*-#')
 
 
 # dlinnye: голые строки файла не короче DLINA, в которых есть буквы; не файл — пусто
@@ -355,7 +363,7 @@ def nuzhnye(imya, fajly):
 
 # ne_proshla: ответ проверки → беды; 0 (запустить нечем) — тоже беда, но другая
 def ne_proshla(nazvanie, kod, vyvod):
-    hvost = vyvod.strip()[-500:]
+    hvost = konec(vyvod, 500)
     bedy = []
     if kod is None:
         bedy = [f'0: проверку «{nazvanie}» запустить нечем: {hvost}']
@@ -414,7 +422,7 @@ def otpravit_i_sverit(rep, kommit):
     elif kod == 0 or not tam:
         itog = (2, f'НЕ ЗНАЮ, дошло ли: здесь {kommit[:7]}, на GitHub {tam[:7] or "не ответил"}. Запустите ещё раз: повтор безопасен.')
     else:
-        itog = (1, f'СТОП: GitHub не принял, там {tam[:7]}. Ваша копия не тронута, запустите ещё раз.\n  {beda.strip()[-400:]}')
+        itog = (1, f'СТОП: GitHub не принял, там {tam[:7]}. Ваша копия не тронута, запустите ещё раз.\n  {konec(beda, 400)}')
     return itog
 
 
@@ -465,7 +473,7 @@ def provesti(rep, papka, nachalo, soobshchenie, novye):
 # otpravit: вся команда для одного репозитория → (код, отчёт)
 def otpravit(rep, soobshchenie, novye):
     nachalo = nachat(rep, soobshchenie, novye)
-    with tempfile.TemporaryDirectory() as t:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as t:  # уборка идёт после отправки: её сбой не меняет ответ
         papka = Path(t) / nachalo[0]
         git(rep, 'worktree', 'add', '-q', '--detach', str(papka), nachalo[1])
         try:

@@ -439,6 +439,38 @@ def posle_otpravki(komanda, *slova):
     return proba
 
 
+# chuzhoj_vyvod: упавшая проверка печатает тайну; в моём стопе её нет ни целиком, ни куском
+def chuzhoj_vyvod(tajna_zdes, kusok):
+    def proba(st):
+        st.zamok.PROVERKI['ii-komanda'].append(('болтливая', '', ['python3', '-c', f'print({tajna_zdes!r}); raise SystemExit(3)']))
+        zamenit(st.moj, 'prosto.txt', 'пять', 'ПЯТЬ')
+        kod, ekran = pusk(st)
+        return kod == 1 and 'болтливая' in ekran and kusok not in ekran
+    return proba
+
+
+def p_otvet_github_s_tajnoj(st):
+    token = 'gh' + 'p_' + 'a1' * 18
+    kryuk(st, 'pre-receive', f'echo {token}; exit 1')
+    zamenit(st.moj, 'prosto.txt', 'пять', 'ПЯТЬ')
+    kod, ekran = pusk(st)
+    return kod == 1 and 'GitHub не принял' in ekran and token not in ekran
+
+
+def p_uborka_ne_udalas(st):
+    staroe = git(st.gh, 'rev-parse', 'main')
+
+    class Upryamaya(tempfile.TemporaryDirectory):  # после отправки временная папка не убирается
+        def cleanup(self):
+            super().cleanup()
+            if git(st.gh, 'rev-parse', 'main') != staroe and not self._ignore_cleanup_errors:
+                raise OSError('папка занята')
+    st.zamok.tempfile = types.SimpleNamespace(TemporaryDirectory=Upryamaya)
+    zamenit(st.moj, 'prosto.txt', 'пять', 'ПЯТЬ')
+    kod, ekran = pusk(st)
+    return kod == 0 and 'Отправлено' in ekran
+
+
 def p_v_indekse_ne_nazvan(st):
     zapisat(st.moj, {'novyj.txt': 'x\n'})
     git(st.moj, 'add', 'novyj.txt')
@@ -663,7 +695,14 @@ PROBY = [
     ('после «не знаю» копия цела', p_ne_znayu_kopiya_cela),
     ('проверка идёт две секунды — можно', p_medlennaya_proverka),
     ('чужие настройки git в окружении не мешают', p_chuzhie_nastrojki_git),
-    ('оба дописали журнал без перевода строки в конце — обе строки', p_zhurnal_bez_perevoda)]
+    ('оба дописали журнал без перевода строки в конце — обе строки', p_zhurnal_bez_perevoda),
+    # дописано по чужой проверке 071 (DeepSeek, 26.12)
+    ('пометка после номера, жирная — стоп', pometka('1. **доступ' + ':** приватное')),
+    ('токен в выводе упавшей проверки закрыт', chuzhoj_vyvod('gh' + 'p_' + 'a1' * 18, 'a1a1a1')),
+    ('токен на границе обрезки закрыт', chuzhoj_vyvod('gh' + 'p_' + 'a1' * 18 + ' ' + 'я' * 480, 'a1a1a1')),
+    ('закрытый ключ закрыт весь', chuzhoj_vyvod('-----BEGIN ' + 'RSA PRIVATE KEY-----\n' + 'Zz9' * 20 + '\n-----END', 'Zz9Zz9')),
+    ('токен в ответе GitHub закрыт', p_otvet_github_s_tajnoj),
+    ('временная папка не убралась после отправки — код 0', p_uborka_ne_udalas)]
 
 POKAZAT = (p_obychnaya, p_oba_v_zhurnal, p_spor_v_prostom, p_vremya_vperedi, p_kopiya_iz_dnevnika, p_github_otklonil)
 
@@ -720,6 +759,12 @@ PRAVKI = [
     ('файл после git add не замечать', "'--cached', '--others'", "'--others'"),
     ('имя из команды не приводить', '[ot_kornya(rep, n) for n in slova[1:]]', 'slova[1:]'),
     ('номер пункта не срезать', r"re.sub(r'^\d+[.)]\s+', '', s.strip(' \t\r|>*-#'))", r"s.strip(' \t\r|>*-#')"),
+    ('знаки после номера не срезать', r").strip(' \t\r|>*-#')", ')'),
+    ('чужой вывод не закрывать', "f'<{vid}>', tekst)", "lambda m: m[0], tekst)"),
+    ('закрывать после обрезки', '    for vid, obrazec in TAJNY.items():\n        do_kontsa', '    tekst = tekst.strip()[-n:]\n    for vid, obrazec in TAJNY.items():\n        do_kontsa'),
+    ('от закрытого ключа закрывать только начало', "if vid == 'закрытый ключ'", 'if False'),
+    ('ответ GitHub не закрывать', 'ещё раз.\\n  {konec(beda, 400)}', 'ещё раз.\\n  {beda}'),
+    ('сбой уборки — падение', 'ignore_cleanup_errors=True', ''),
     ('перевод строки в журнал не добавлять', 's_perevodom(fajl, v[1])', 'v[1]'),
     *[(f'тайну «{v}» не искать', f"    '{v}': r'", f"    '{v}': r'(?!)") for v in
       ('закрытый ключ', 'токен GitHub', 'ключ sk-', 'ключ Яндекса', 'ключ Google', 'ключ AWS', 'токен Telegram', 'телефон')]]
