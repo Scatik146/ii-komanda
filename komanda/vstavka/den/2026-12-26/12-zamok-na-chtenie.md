@@ -39,7 +39,7 @@
 ## Нельзя
 - `logika/` не менять. Личное, здоровье, имена учеников - не в открытый репозиторий; `prognozy.md` лежит только в memory_maryam_ai.
 - Навык `ekonomnaya-sessiya` менять после приёмки замка.
-- Автор и проверяющий разные (учитель 26.12 10:11). `iskat.py`, `baza.py` и `proba.py` писала Марьям, DeepSeek нашёл 18 ошибок, они сверены (`komanda/zadaniya/proverki/067/SVODKA.md`). Исправления проверяет GLM - `13-sverka-067.md`. Ждать GLM не обязательно: замок берёт из `baza.py` слова `zapis_na_stroke` и `slova_na_stroke`, пробы к ним есть.
+- Автор и проверяющий разные (учитель 26.12 10:11). `iskat.py`, `baza.py` и `proba.py` писала Марьям, DeepSeek нашёл 18 ошибок, они сверены (`komanda/zadaniya/proverki/067/SVODKA.md`). Исправления проверяет DeepSeek в новом чате - `13-sverka-067.md`. Ждать его не обязательно: замок берёт из `baza.py` слова `zapis_na_stroke` и `slova_na_stroke`, пробы к ним есть.
 
 **Пролог под рукой:** `python3 -I kolybel/iskat.py --proverit <drakon-graf>/site/experiments/prolog/lib`, нужен клон drakon-graf на чтение. На SCATIKSERVER из чата программы не запускаются, только файлы.
 
