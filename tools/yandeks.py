@@ -15,6 +15,7 @@
 Ключ и номер каталога не печатает."""
 import ast
 import base64
+import http.client
 import json
 import operator
 import re
@@ -49,10 +50,16 @@ class NetKlyuchej(Otkaz):
 
 
 # === Нижний слой: знания из Пролога ===
+# pole: поле факта → слово без кавычек; '' внутри кавычек — это одна '
+def pole(slovo):
+    v_kavychkah = slovo.startswith("'")
+    return slovo[1:-1].replace("''", "'") if v_kavychkah else slovo.strip()
+
+
 # fakty: имя факта → список наборов полей (простые факты в одну строку)
 def fakty(imya):
     stroki = re.findall(rf'^{imya}\((.*)\)\.', ZNANIE.read_text(encoding='utf-8'), re.M)
-    return [[x.strip().strip("'") for x in re.findall(r"'[^']*'|[^,]+", s)] for s in stroki]
+    return [[pole(x) for x in re.findall(r"\s*('(?:[^']|'')*'|[^,]+)", s)] for s in stroki]
 
 
 # hvost: имя модели у нас → имя у Яндекса
@@ -104,15 +111,42 @@ def http_get(adres, zag):
     return dannye
 
 
-# s_lecheniem: выполнить вызов; отказ сети и сервиса → Otkaz с лечением
+# beda: чем плох ответ с кодом 200; '' — хорош
+def beda(d):
+    slova = ''
+    if d.get('error'):
+        slova = json.dumps(d['error'], ensure_ascii=False)
+    elif d.get('status') == 'incomplete':
+        slova = 'incomplete: ' + str((d.get('incomplete_details') or {}).get('reason'))
+    elif d.get('status') not in ('completed', None):
+        slova = 'состояние ' + str(d.get('status'))
+    return slova
+
+
+# dostat: пройти по ответу сервиса; нет такого места — Otkaz, а не падение
+def dostat(d, *put):
+    for shag in put:
+        try:
+            d = d[shag]
+        except (KeyError, IndexError, TypeError):
+            raise Otkaz(f'незнакомый вид ответа: нет «{shag}»') from None
+    return d
+
+
+# s_lecheniem: выполнить вызов; отказ сети и сервиса, в том числе с кодом 200 → Otkaz с лечением
 def s_lecheniem(vyzov, k):
     try:
         dannye = vyzov()
     except urllib.error.HTTPError as e:
         slova = bez_tajn(e.read().decode('utf-8', 'replace'), k)[:400]   # сначала убрать ключ: обрезка оставит его начало
         raise Otkaz(f'HTTP {e.code}, {lechenie(slova, e.code)}. Слова сервиса: {slova}') from None
-    except OSError as e:
+    except (OSError, http.client.HTTPException) as e:
         raise Otkaz(f'сеть: {e}') from None
+    except ValueError:
+        raise Otkaz('сервис прислал не JSON') from None
+    slova = beda(dannye) if isinstance(dannye, dict) else 'незнакомый вид ответа'
+    if slova:
+        raise Otkaz(f'{lechenie(slova)}. Слова сервиса: {bez_tajn(slova, k)[:400]}')
     return dannye
 
 
@@ -132,25 +166,9 @@ def telo_zaprosa(vhod, model, glubina=None, instrumenty=None, ukazanie=None):
     return telo
 
 
-# beda: чем плох ответ с кодом 200; '' — хорош
-def beda(d):
-    slova = ''
-    if d.get('error'):
-        slova = json.dumps(d['error'], ensure_ascii=False)
-    elif d.get('status') == 'incomplete':
-        slova = 'incomplete: ' + str((d.get('incomplete_details') or {}).get('reason'))
-    elif d.get('status') not in ('completed', None):
-        slova = 'состояние ' + str(d.get('status'))
-    return slova
-
-
-# otvetit: один запрос → проверенный ответ сервиса
+# otvetit: один запрос → ответ сервиса; беды отсеял s_lecheniem
 def otvetit(telo):
-    d = poslat('/responses', telo)
-    slova = beda(d)
-    if slova:
-        raise Otkaz(f'{lechenie(slova)}. Слова сервиса: {bez_tajn(slova, klyuchi())[:400]}')
-    return d
+    return poslat('/responses', telo)
 
 
 # vida: части ответа одного вида
@@ -235,7 +253,7 @@ def pozvat(prosba):
         itog = SLOVA[prosba['name']](**json.loads(prosba['arguments']))
     except Exception as e:  # чужое имя, кривые поля, плохое выражение: модель увидит слова ошибки
         itog = f'ошибка: {type(e).__name__}: {e}'
-    return {'type': 'function_call_output', 'call_id': prosba['call_id'], 'output': json.dumps(itog, ensure_ascii=False)}
+    return {'type': 'function_call_output', 'call_id': dostat(prosba, 'call_id'), 'output': json.dumps(itog, ensure_ascii=False)}
 
 
 # === Верхний слой ===
@@ -272,18 +290,23 @@ def funkcii(vopros, model=OBYCHNAYA, glubina=None):
         prosby = vida(d, 'function_call')
         if not prosby:
             break
-        pozvali += [p['name'] for p in prosby]
+        pozvali += [dostat(p, 'name') for p in prosby]
         istoriya += d['output'] + [pozvat(p) for p in prosby]
     if prosby:
         raise Otkaz(f'за {SHAGOV} шагов не ответила, звала: {pozvali}')
     return {**itog(d, model), 'рублей': round(rublej, 3), 'звала': pozvali}
 
 
+# vypolnennye: программы, которые дошли до конца; пустые и сорванные не считаем
+def vypolnennye(d):
+    return [x['code'] for x in vida(d, 'code_interpreter_call') if x.get('code') and x.get('status') in ('completed', None)]
+
+
 # kod: задача → ответ и выполненная программа; не выполнена — Otkaz. У Алисы 28.12 не вышло, поэтому DeepSeek
 def kod(zadacha, model=PROGRAMMIST, glubina=None):
     instrument = {'type': 'code_interpreter', 'container': {'type': 'auto'}}
     d = otvetit(telo_zaprosa(zadacha, model, glubina, [instrument], 'Реши задачу программой на Python и выполни её.'))
-    programmy = [x.get('code') or '' for x in vida(d, 'code_interpreter_call')]
+    programmy = vypolnennye(d)
     if not programmy:
         raise Otkaz(f'программа не выполнена, {lechenie(tekst(d))}. Ответ: {tekst(d)[:200]}')
     return {**itog(d, model), 'программы': programmy}
@@ -294,7 +317,7 @@ def po_skheme(vopros, skhema, model=OBYCHNAYA):
     vid = {'type': 'json_schema', 'json_schema': {'name': 'otvet', 'schema': skhema}}
     d = poslat('/chat/completions', {'model': f'gpt://<каталог>/{hvost(model)}', 'max_tokens': TOKENOV,
                                      'messages': [{'role': 'user', 'content': vopros}], 'response_format': vid})
-    slova = d['choices'][0]['message'].get('content') or ''
+    slova = dostat(d, 'choices', 0, 'message', 'content') or ''
     try:
         otvet = json.loads(slova)
     except ValueError:
@@ -305,7 +328,7 @@ def po_skheme(vopros, skhema, model=OBYCHNAYA):
 # kartinka: описание (до 500 знаков) → файл
 def kartinka(opis, kuda='kartinka.png'):
     d = poslat('/images/generations', {'model': f'art://<каталог>/{HUDOZHNIK}', 'prompt': opis[:500], 'size': '1024x1024'})
-    Path(kuda).write_bytes(base64.b64decode(d['data'][0]['b64_json']))
+    Path(kuda).write_bytes(base64.b64decode(dostat(d, 'data', 0, 'b64_json')))
     return {'текст': f'картинка: {Path(kuda).resolve()}', 'рублей': CENA_KARTINKI}
 
 
@@ -327,7 +350,14 @@ def dobavka(argi, imya, obychno):
     return znach
 
 
-# vypolnit: слово и аргументы → ответ; незнакомое слово или пустой вопрос — None
+# argi_verny: вопрос один и в кавычках, после него только сайты для najti (до пяти); забытое значение добавки — нет
+def argi_verny(slovo, argi):
+    sajty = argi[1:]
+    mozhno_sajty = slovo == 'najti' and len(sajty) <= 5 and all('.' in s for s in sajty)
+    return bool(argi) and not any(a.startswith('--') for a in argi) and (not sajty or mozhno_sajty)
+
+
+# vypolnit: слово и аргументы → ответ; незнакомое слово или неверные аргументы — None, ничего не послано
 def vypolnit(slovo, argi, model, glubina):
     m = model or OBYCHNAYA
     dela = {'sprosit': lambda: sprosit(argi[0], m, glubina), 'funkcii': lambda: funkcii(argi[0], m, glubina),
@@ -336,7 +366,7 @@ def vypolnit(slovo, argi, model, glubina):
     otvet = None
     if slovo == 'modeli':
         otvet = modeli()
-    elif slovo in dela and argi:
+    elif slovo in dela and argi_verny(slovo, argi):
         otvet = dela[slovo]()
     return otvet
 

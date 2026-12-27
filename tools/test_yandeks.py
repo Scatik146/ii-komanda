@@ -1,8 +1,10 @@
 """Тесты yandeks.py без сети: сервис подменён, виды ответов — из документации Яндекса 28.12.2026.
 Запуск из корня ii-komanda: python3 -I tools/test_yandeks.py"""
 import base64
+import http.client
 import io
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -166,6 +168,65 @@ class Obertka(unittest.TestCase):
             ya.kartinka('кот', papka + '/k.png')
             self.assertEqual(Path(papka, 'k.png').read_bytes(), b'PNG')
         self.assertTrue(self.poslano[0][2]['model'].startswith('art://KATALOG9/'))
+
+    def test_error_v_200_u_vseh(self):
+        dela = [lambda: ya.po_skheme('?', {}), lambda: ya.kartinka('?'), lambda: ya.sprosit('?'), lambda: ya.kod('?')]
+        for delo in dela:
+            self.otvety = [{'error': {'code': 'rate_limit_exceeded'}}]
+            self.assertRaisesRegex(ya.Otkaz, 'подождать', delo)
+
+    def test_modeli_s_error(self):
+        bylo, ya.http_get = ya.http_get, lambda adres, zag: {'error': {'code': 'rate_limit_exceeded'}}
+        try:
+            self.assertEqual(ya.glavnoe(['modeli']), 1)
+        finally:
+            ya.http_get = bylo
+
+    def test_chuzhoj_vid_otveta(self):
+        bez_id = {'status': 'completed', 'output': [{'type': 'function_call', 'name': 'x', 'arguments': '{}'}]}
+        sluchai = [({'choices': []}, lambda: ya.po_skheme('?', {})), ({'data': []}, lambda: ya.kartinka('?')),
+                   ({'status': 'completed', 'output': [{'type': 'function_call'}]}, lambda: ya.funkcii('?')),
+                   (bez_id, lambda: ya.funkcii('?')), ([], lambda: ya.sprosit('?'))]
+        for otvet, delo in sluchai:
+            self.otvety = [otvet]
+            self.assertRaisesRegex(ya.Otkaz, 'незнакомый вид', delo)
+
+    def test_ne_json_i_obryv(self):
+        for sboj, slova in ((json.JSONDecodeError('x', '<html>', 0), 'не JSON'), (http.client.IncompleteRead(b''), 'сеть')):
+            self.otvety = [sboj]
+            self.assertRaisesRegex(ya.Otkaz, slova, ya.sprosit, '?')
+
+    def test_kod_pustoj_ili_sorvannyj(self):
+        for vyzov in ({}, {'code': ''}, {'code': 'print(1)', 'status': 'failed'}):
+            d = soobshchenie('4')
+            d['output'].insert(0, {'type': 'code_interpreter_call', **vyzov})
+            self.otvety = [d]
+            self.assertRaisesRegex(ya.Otkaz, 'не выполнена', ya.kod, '?')
+
+    def test_nevernaya_stroka_ne_tratit(self):
+        for argi in (['sprosit', '?', '--glubina'], ['najti', '?', '--model'], ['sprosit', 'сколько', 'будет'],
+                     ['najti', 'что', 'нового'], ['najti', '?'] + ['a.ru'] * 6):
+            self.assertEqual(ya.glavnoe(argi), 2)
+        self.assertEqual(self.poslano, [])
+
+    def test_ssylku_ne_chitaem(self):
+        bylo = ii.KOREN
+        with tempfile.TemporaryDirectory() as papka:
+            Path(papka, 'tajna').write_text('личное', encoding='utf-8')
+            repo = Path(papka, 'repo')
+            repo.mkdir()
+            (repo / 'ssylka').symlink_to('../tajna')
+            subprocess.run(['git', 'init', '-q'], cwd=repo, check=True)
+            subprocess.run(['git', 'add', 'ssylka'], cwd=repo, check=True)
+            ii.KOREN = repo
+            try:
+                self.assertRaisesRegex(ValueError, 'ссылки', ya.prochitat, 'ssylka')
+            finally:
+                ii.KOREN = bylo
+
+    def test_kavychki_prologa(self):
+        self.assertIn(['ответ', 'sources: url, title, used'], ya.fakty('где_источники'))
+        self.assertEqual(ya.pole("'a''b'"), "a'b")
 
     def test_kody_vyhoda(self):
         self.assertEqual(ya.glavnoe([]), 2)
