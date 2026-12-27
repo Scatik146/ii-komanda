@@ -97,6 +97,16 @@ class Obertka(unittest.TestCase):
         self.assertIn('проверить роли', str(lovushka.exception))
         self.assertNotRegex(str(lovushka.exception), 'SEKRET|KATALOG9')
 
+    def test_klyuch_na_krayu_obrezki(self):
+        self.otvety = [urllib.error.HTTPError('u', 403, 'x', {}, io.BytesIO(b'x' * 397 + b'SEKRET'))]
+        with self.assertRaises(ya.Otkaz) as lovushka:
+            ya.sprosit('?')
+        self.assertNotIn('SEK', str(lovushka.exception))
+
+    def test_net_klyuchej(self):
+        ii.najti_klyuchi = lambda imena: ({ya.KLYUCH: 'SEKRET'}, {})
+        self.assertEqual(ya.glavnoe(['sprosit', '?']), 2)
+
     def test_set_upala(self):
         self.otvety = [urllib.error.URLError('нет сети')]
         self.assertRaisesRegex(ya.Otkaz, 'сеть', ya.sprosit, '?')

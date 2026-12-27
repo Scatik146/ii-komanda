@@ -40,6 +40,12 @@ DEJSTVIYA = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mu
 
 class Otkaz(Exception):
     """Ответа нет: причина словами сервиса и что делать."""
+    vyhod = 1
+
+
+class NetKlyuchej(Otkaz):
+    """Спросить нечем: ключа или номера каталога нет."""
+    vyhod = 2
 
 
 # === Нижний слой: знания из Пролога ===
@@ -74,7 +80,7 @@ def lechenie(slova, kod=None):
 def klyuchi():
     znach, _ = ii.najti_klyuchi([KLYUCH, KATALOG])
     if len(znach) < 2:
-        raise Otkaz('нет ключей в ~/.ii-komanda.env')
+        raise NetKlyuchej('нет ключей в ~/.ii-komanda.env')
     return znach
 
 
@@ -103,7 +109,7 @@ def s_lecheniem(vyzov, k):
     try:
         dannye = vyzov()
     except urllib.error.HTTPError as e:
-        slova = bez_tajn(e.read().decode('utf-8', 'replace')[:400], k)
+        slova = bez_tajn(e.read().decode('utf-8', 'replace'), k)[:400]   # сначала убрать ключ: обрезка оставит его начало
         raise Otkaz(f'HTTP {e.code}, {lechenie(slova, e.code)}. Слова сервиса: {slova}') from None
     except OSError as e:
         raise Otkaz(f'сеть: {e}') from None
@@ -342,6 +348,7 @@ def pokazat(otvet):
         print(f'  {imya}: {znach}')
 
 
+# glavnoe: строка запуска → код выхода
 def glavnoe(argi):
     argi = list(argi)
     model, glubina = dobavka(argi, '--model', None), dobavka(argi, '--glubina', None)
@@ -355,7 +362,7 @@ def glavnoe(argi):
             pokazat(otvet)
     except Otkaz as e:
         print('ОТКАЗ:', e)
-        vyhod = 1
+        vyhod = e.vyhod
     return vyhod
 
 
