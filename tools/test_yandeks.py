@@ -135,6 +135,15 @@ class Obertka(unittest.TestCase):
         self.otvety = [d]
         self.assertEqual(ya.kod('?')['программы'], ['print(2+2)'])
 
+    def test_kod_ne_vypolnen(self):
+        self.otvety = [soobshchenie('План… execute_python_code {"code": "print(1)"}')]
+        self.assertRaisesRegex(ya.Otkaz, 'не выполнена.*взять deepseek', ya.kod, '?', 'алиса_модель')
+
+    def test_kod_iz_stroki_u_deepseek(self):
+        self.otvety = [soobshchenie('нет')]
+        self.assertEqual(ya.glavnoe(['kod', '?']), 1)
+        self.assertIn('deepseek', self.poslano[-1][2]['model'])
+
     def test_skhema(self):
         self.otvety = [{'choices': [{'message': {'content': '{"god": 1723}'}}]}, {'choices': [{'message': {'content': 'год 1723'}}]}]
         self.assertEqual(ya.po_skheme('?', {'type': 'object'}), {'god': 1723})

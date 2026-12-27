@@ -31,7 +31,7 @@ import ii  # noqa: E402
 API = 'https://ai.api.cloud.yandex.net/v1'
 ZNANIE = ii.KOREN / 'kolybel' / 'osminog_alisa.pl'
 KLYUCH, KATALOG = 'YANDEX_API_KEY', 'YANDEX_FOLDER_ID'
-OBYCHNAYA, HUDOZHNIK = 'алиса_модель', 'aliceai-image-art-3.0'
+OBYCHNAYA, PROGRAMMIST, HUDOZHNIK = 'алиса_модель', 'deepseek', 'aliceai-image-art-3.0'
 TOKENOV, SHAGOV, TAJMAUT, ZNAKOV_FAJLA = 4000, 5, 600, 6000
 CENA_POISKA, CENA_KARTINKI = 0.915, 2.23   # рублей за вызов, страница цен 28.12.2026
 DEJSTVIYA = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv,
@@ -273,11 +273,14 @@ def funkcii(vopros, model=OBYCHNAYA, glubina=None):
     return {**itog(d, model), 'рублей': round(rublej, 3), 'звала': pozvali}
 
 
-# kod: задача → ответ и программа, которую модель выполнила у Яндекса
-def kod(zadacha, model=OBYCHNAYA, glubina=None):
+# kod: задача → ответ и выполненная программа; не выполнена — Otkaz. У Алисы 28.12 не вышло, поэтому DeepSeek
+def kod(zadacha, model=PROGRAMMIST, glubina=None):
     instrument = {'type': 'code_interpreter', 'container': {'type': 'auto'}}
     d = otvetit(telo_zaprosa(zadacha, model, glubina, [instrument], 'Реши задачу программой на Python и выполни её.'))
-    return {**itog(d, model), 'программы': [x.get('code') or '' for x in vida(d, 'code_interpreter_call')]}
+    programmy = [x.get('code') or '' for x in vida(d, 'code_interpreter_call')]
+    if not programmy:
+        raise Otkaz(f'программа не выполнена, {lechenie(tekst(d))}. Ответ: {tekst(d)[:200]}')
+    return {**itog(d, model), 'программы': programmy}
 
 
 # po_skheme: вопрос и схема JSON → словарь; инструменты сюда нельзя
@@ -320,8 +323,9 @@ def dobavka(argi, imya, obychno):
 
 # vypolnit: слово и аргументы → ответ; незнакомое слово или пустой вопрос — None
 def vypolnit(slovo, argi, model, glubina):
-    dela = {'sprosit': lambda: sprosit(argi[0], model, glubina), 'funkcii': lambda: funkcii(argi[0], model, glubina),
-            'najti': lambda: najti(argi[0], model, glubina, argi[1:]), 'kod': lambda: kod(argi[0], model, glubina),
+    m = model or OBYCHNAYA
+    dela = {'sprosit': lambda: sprosit(argi[0], m, glubina), 'funkcii': lambda: funkcii(argi[0], m, glubina),
+            'najti': lambda: najti(argi[0], m, glubina, argi[1:]), 'kod': lambda: kod(argi[0], model or PROGRAMMIST, glubina),
             'kartinka': lambda: kartinka(argi[0])}
     otvet = None
     if slovo == 'modeli':
@@ -340,7 +344,7 @@ def pokazat(otvet):
 
 def glavnoe(argi):
     argi = list(argi)
-    model, glubina = dobavka(argi, '--model', OBYCHNAYA), dobavka(argi, '--glubina', None)
+    model, glubina = dobavka(argi, '--model', None), dobavka(argi, '--glubina', None)
     vyhod = 0
     try:
         otvet = vypolnit(argi[0] if argi else '', argi[1:], model, glubina)
