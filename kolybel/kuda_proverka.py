@@ -62,9 +62,15 @@ def na_diske(repo, delo):
         try:
             with redirect_stdout(vyvod): delo()
         except SystemExit as e: vyvod.write(str(e))
-        except Exception as e: vyvod.write(f'УПАЛА: {e!r}')   # проба ответит «НЕТ», а не оборвёт стенд
+        except Exception as e: vyvod.write(f'УПАЛА: {e!r}'); proba(f'упала внутри: {e!r}', False)   # падение - само по себе «НЕТ», что бы ни успело напечататься
         finally: os.chdir(doma)
     return vyvod.getvalue()
+
+def upala_v_konce(): print('всё, что проба ждёт'); raise RuntimeError('поломка в конце')
+bylo_bed = len(beda)
+with redirect_stdout(io.StringIO()): na_diske({}, upala_v_konce)
+zametil = len(beda) == bylo_bed + 1; del beda[bylo_bed:]   # сверка 073, находка 2
+proba('стенд: напечатала верное и упала - это «НЕТ»', zametil)
 
 def sprosit(q, repo): return na_diske(repo, lambda: I.glavnoe([q]))
 def mesta(t): return [s.split('  §')[0] for s in t.split('\n') if s.startswith('[')]
@@ -94,24 +100,36 @@ proba('ссылки на личное не читает и называет об
 proba('чужое по ссылке: файл и файл в папке', so_ssylkami(lambda: print([B.v_chuzhoj(x) for x in ('komanda/s.md', 'komanda/papka/a.md', 'komanda/README.md')])).strip() == '[True, True, False]')
 
 def bez_prava(delo):
-    """Папка komanda/zapert не открывается. Отказ изображён: у root и на Windows chmod не запрещает."""
+    """Не открываются папка komanda/zapert и файл komanda/zapert.md; у папки komanda/bez_vhoda виден список, а войти нельзя. Отказ изображён: у root и на Windows chmod не запрещает."""
+    chitat = Path.read_text
+    def ne_chitat(p, *a, **k):
+        if {'zapert', 'bez_vhoda', 'zapert.md'} & set(p.parts): raise PermissionError(13, 'нет права', str(p))
+        return chitat(p, *a, **k)
     nastoyashchie = {n: getattr(os, n) for n in ('scandir', 'stat', 'lstat')}
     def zaperto(n):
         def f(put='.', *a, **k):
             chasti = Path(put).parts if isinstance(put, (str, Path)) else ()
-            if 'zapert' in (chasti if n == 'scandir' else chasti[:-1]): raise PermissionError(13, 'нет права', str(put))
+            if 'zapert' in (chasti if n == 'scandir' else chasti[:-1]) or n != 'scandir' and 'bez_vhoda' in chasti[:-1]: raise PermissionError(13, 'нет права', str(put))
             return nastoyashchie[n](put, *a, **k)
         return f
     def vse():
         for n in nastoyashchie: setattr(os, n, zaperto(n))
+        Path.read_text = ne_chitat
         try: delo()
         finally:
+            Path.read_text = chitat
             for n, f in nastoyashchie.items(): setattr(os, n, f)
-    return na_diske({'ii-komanda': {'komanda/README.md': 'пусто', 'komanda/a.md': 'сервер', 'komanda/zapert/b.md': 'сервер'}}, vse)
+    return na_diske({'ii-komanda': {'komanda/README.md': 'пусто', 'komanda/a.md': 'сервер', 'komanda/zapert/b.md': 'сервер', 'komanda/zapert.md': 'сервер', 'komanda/bez_vhoda/v.md': 'сервер'}}, vse)
 t = bez_prava(lambda: I.glavnoe(['сервер']))
 proba('папка без права чтения: говорит, а не падает и не молчит', 'УПАЛА' not in t and 'komanda/a.md:1' in t and 'komanda/zapert/ (не открылась' in t)
 t = bez_prava(lambda: I.glavnoe(['--zapisat', 'проба', '2026-12-27', 'суть', 'сервер', 'komanda/zapert/b.md:1', 'статус']))
 proba('папка без права чтения: --zapisat отказывает, а не падает', 'УПАЛА' not in t and 'НЕ ЗАПИСАНО' in t)
+proba('файл без права чтения: назван, остальные найдены', 'komanda/zapert.md (не открылся' in (t := bez_prava(lambda: I.glavnoe(['сервер']))) and 'komanda/a.md:1' in t)
+proba('папка, куда нельзя войти: её файл назван, поиск не падает', 'komanda/bez_vhoda/v.md (не открылся' in t)
+proba('не открылось своё - совета о клонах нет', 'НЕ ЧИТАЛА' in t and 'клоны держать' not in t)
+proba('чужая папка - совет о клонах есть', 'клоны держать' in sprosit('сервер', {'ii-komanda/komanda/max-class-bot-bez-git': {'a.md': 'сервер'}}))
+t = bez_prava(lambda: I.glavnoe(['--zapisat', 'проба', '2026-12-27', 'суть', 'сервер', 'komanda/zapert.md:1', 'статус']))
+proba('файл без права чтения: --zapisat отказывает', 'НЕ ЗАПИСАНО' in t and 'komanda/zapert.md' in t)
 t = na_diske({}, lambda: I.glavnoe(['где', 'лежит', 'сервер']))
 proba('вопрос без кавычек - подсказка, а не падение', 'УПАЛА' not in t and 'в кавычках' in t)
 proba('вопрос и число - ищет', 'в кавычках' not in (t := na_diske({}, lambda: I.glavnoe(['сервер', '20']))) and '=== Решения' in t)

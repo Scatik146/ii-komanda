@@ -134,11 +134,6 @@ def iskat(u, vopros, eshche=()):
         vyhod += [z for _, z in sorted((r[i] for r in ryady if len(r) > i), key=lambda x: -x[0])]
     return vyhod
 
-def s_diska():
-    """(путь -> текст своих .md, чужие папки). Клон внутри ii-komanda не читаем: в нём может быть личное."""
-    svoi, chuzhie = B.obhod('.')
-    return {p: Path(p).read_text('utf-8', 'replace') for p in svoi if p.endswith('.md')}, chuzhie
-
 def pokazat_prolog(b, vopros):
     nashla = iz_prologa(b, vopros)
     print(f'=== Пролог: прочитано раньше, похожих {len(nashla)}, показаны первые пять ===')
@@ -193,8 +188,8 @@ def glavnoe(a):
         K.zapisat_slovo(K.prochitat(K.KUDA.read_text('utf-8'), K.DEREVO.read_text('utf-8'), b), a[1], a[2], osnovy); print('Записано в kuda.pl'); return
     if a[0] == '--proverit': sys.exit(0 if len(a) > 1 and B.proverit(a[1]) & K.proverit(a[1], B.prochitat(B.BAZA.read_text('utf-8'))) else 1)
     if len(a) > 1 and not (len(a) == 2 and a[1].isdecimal()): sys.exit(f'Вопрос - одной строкой в кавычках: python3 -I kolybel/iskat.py "{" ".join(a)}"')
-    teksty, chuzhie = s_diska(); u = ukazatel(teksty)
-    if chuzhie: print('НЕ ЧИТАЛА внутри ii-komanda: ' + ', '.join(chuzhie) + ' - чужие клоны держать рядом, а не внутри')
+    teksty, chuzhie = B.teksty('.'); u = ukazatel(teksty)   # клон внутри ii-komanda не читаем: в нём может быть личное
+    if chuzhie: print('НЕ ЧИТАЛА внутри ii-komanda: ' + ', '.join(chuzhie) + (' - чужие клоны держать рядом, а не внутри' if any('(не открыл' not in x for x in chuzhie) else ''))
     if a[0] == '--polki':
         for n, z in u.items(): print(f'{n}: записей {len(z)}, файлов {len({x[0] for x in z})}')
         return

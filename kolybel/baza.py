@@ -56,9 +56,23 @@ def obhod(koren):
         if gde == Path(koren): papki[:] = [x for x in papki if not x.startswith('.')]
         ne_nashi = [x for x in papki if chuzhaya(gde / x, zakrytye)]
         papki[:] = [x for x in papki if x not in ne_nashi]
-        for x in fajly: (chuzhie if (gde / x).is_symlink() else svoi).append((gde / x).relative_to(koren).as_posix())
+        for x in fajly: (chuzhie if os.path.islink(gde / x) else svoi).append((gde / x).relative_to(koren).as_posix())
         chuzhie += [(gde / x).relative_to(koren).as_posix() + '/' for x in ne_nashi]
     return sorted(x for x in svoi if not x.startswith('.')), sorted(chuzhie)
+
+def prochest(put):
+    """(текст, беда): файл без права чтения - беда словами, а не падение."""
+    try: return Path(put).read_text('utf-8', 'replace'), ''
+    except OSError as e: return '', e.strerror or repr(e)
+
+def teksty(koren):
+    """(путь -> текст своих .md, чего не прочла: чужое, ссылки, неоткрытые папки и файлы)."""
+    svoi, ne_prochla = obhod(koren); t = {}
+    for x in svoi:
+        if not x.endswith('.md'): continue
+        t[x], beda = prochest(Path(koren) / x)
+        if beda: del t[x]; ne_prochla.append(f'{x} (не открылся: {beda})')
+    return t, sorted(ne_prochla)
 
 def v_chuzhoj(put):
     """Лежит ли файл внутри чужой папки. пример: memory_maryam_ai/a.md; контрпример: komanda/README.md."""
@@ -76,8 +90,8 @@ def bez_pometok(tekst):
 
 def zapis_na_stroke(razrezat, put, stroka):
     """Запись файла, внутри которой лежит эта строка, и какая она в записи по счёту (с нуля)."""
-    p = Path(put); zamok(os.path.isfile(p), f'нет файла {put} или нет права его читать')
-    for _, n, _, t in razrezat(put, bez_pometok(p.read_text('utf-8'))):
+    tekst, beda = prochest(put); zamok(not beda, f'нет файла {put} или нет права его читать ({beda})')
+    for _, n, _, t in razrezat(put, bez_pometok(tekst)):
         if n <= stroka <= n + t.count('\n'): return t, stroka - n
     zamok(False, f'{put}:{stroka} - здесь нет записи')
 
