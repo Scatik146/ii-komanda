@@ -12,12 +12,14 @@ OSTATOK = 'ii_komanda'   # правило не нашлось — в корен�
 UZLY = [(re.compile(o, re.I), u) for o, u in [
     (r'мир книги|мира книги|\(из `claude/sostoyanie-mir|sostoyanie-mir', 'mir_knigi'),
     (r'календарь \(komi', 'komi_perm_game_calendar'),
+    (r'указатель тем|база решений и поиск', 'baza_znanij'), (r'^замок ', 'zamki'),
     (r'дерево задач', 'derevo_zadach'), (r'удивлени', 'blok_udivleniya'), (r'осьминог', 'osminogi'),
     (r'доска', 'doska'), (r'колыбел|ксандр', 'kolybel'), (r'SCATIKSERVER', 'xeon'), (r'стартовая страница|кнопки стендов', 'startovaya'),
     (r'форки skulpt', 'skulpt'), (r'сессия.*(грех|заповеди родов)', 'mir_knigi'), (r'сервер|SCATIKWORK|server-testy|тесты всех', 'scatikwork'),
     (r'drakon-graf', 'drakon_graf'), (r'каркас|шаблон уроков', 'karkasy'), (r'шапка из плана', 'shapka_uroka'),
     (r'ревизор', 'revizor'), (r'ядро трит', 'yadro_trit'), (r'«?логика|форма ОЧ.*книг', 'kniga_logika'),
     (r'\bОЧ\b(?!\))|задание 047|правил', 'pravila_och'), (r'словарь|словар|кандидат|lib/slova|артефакт', 'slovar_forto_prologa'),
+    (r'^Форто-Пролог', 'forto_prolog'),
     (r'ИИИ?иИ?Б|ИИИБ|кл\. №|ИИ-помощники', 'kurs_ii_ib'),
     (r'урок|кл\.|ВсОШ|teacher-workpad|листы учителя', 'teacher_workpad')]]
 VREMYA = r'(?:\s*≈?\s*\d\d:\d\d(?:\s*[–-]\s*\d\d:\d\d)?)'
