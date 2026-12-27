@@ -1,125 +1,119 @@
 #!/usr/bin/env python3
-"""proba_yandeksa.py — живая проба щупальца Яндекса: пускает ли ключ в поиск, принимает ли модель рассуждение (Марьям, 28.12.2026).
+"""proba_yandeksa.py — живая проба обёртки yandeks.py: что щупальце Яндекса умеет на деле (Марьям, 28.12.2026).
 
-Запуск из корня ii-komanda (ключи — ~/.ii-komanda.env, как у ii.py):
-  python3 -I tools/proba_yandeksa.py poisk          три вызова: поиск инструментом у двух моделей и готовый ответ поиска
-  python3 -I tools/proba_yandeksa.py rassuzhdenie   шесть вызовов: две модели, без рассуждения и с двумя глубинами
-Код выхода: 0 — все ответили, 1 — есть отказ (его слова напечатаны), 2 — нет ключей или неизвестное слово.
-Ключ и номер каталога не печатает."""
+Поиск проверен 28.12 в 01:41 (komanda/zadaniya/proverki/osminog-alisa/PROBA-1.md), здесь — остальное.
+Запуск из корня ii-komanda:  python3 -I tools/proba_yandeksa.py
+Весь вывод — в ~/proba-yandeksa.md, на экране по строке на пробу. Ответы задач известны заранее, поэтому видно, верно ли.
+DeepSeek — контроль: рассуждение и выполнение кода у неё описаны. Вышло у неё, а у Алисы нет — дело в модели, а не в обёртке.
+Код выхода: 0 — все пробы 1, 1 — есть 0 или -1, 2 — нет ключей."""
 import json
+import re
 import sys
 import time
-import urllib.error
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import ii  # noqa: E402
+import yandeks as ya  # noqa: E402
 
 # === Данные ===
-MODELI_API = 'https://ai.api.cloud.yandex.net/v1'
-POISK_API = 'https://searchapi.api.cloud.yandex.net/v2/gen/search'
-KLYUCH, KATALOG = 'YANDEX_API_KEY', 'YANDEX_FOLDER_ID'
-MODELI = ['aliceai-llm', 'yandexgpt-5.1']
-VOPROS = 'Какая модель появилась в Yandex AI Studio в декабре 2026 года? Ответь одной фразой и назови источник.'
-ZADACHA = 'В классе 27 человек. Шахматами заняты 14, шашками 11, и тем и другим 5. Сколько не заняты ничем? Ответь числом.'
-GLUBINY = [None, 'low', 'high']
-ZNAKOV, TAJMAUT = 500, 180
+VYHOD = Path.home() / 'proba-yandeksa.md'
+DUMAT = 'Сколько есть трёхзначных чисел, у которых все цифры разные, а их сумма равна 10? В конце напиши: ОТВЕТ число.'
+SCHITAT = 'Сколько будет 48317 * 2296? Обязательно вызови calculate_expression, в уме не считай.'
+PROGRAMMA = 'Найди сумму всех простых чисел меньше 10000. Напиши и выполни программу.'
+FRAZA = 'Урок 12: ученики 8 класса, 25 человек, тема «Циклы». Верни номер урока, число учеников и тему.'
+SKHEMA = {'type': 'object', 'required': ['urok', 'uchenikov', 'tema'],
+          'properties': {'urok': {'type': 'integer'}, 'uchenikov': {'type': 'integer'}, 'tema': {'type': 'string'}}}
 
 
 # === Слова ===
-# bez_tajn: убрать из текста ключ и номер каталога
-def bez_tajn(tekst, klyuchi):
-    for znach in klyuchi.values():
-        tekst = tekst.replace(znach, '***')
-    return tekst
+# est_chislo: есть ли в ответе это число; пробелы и точки внутри числа не мешают
+def est_chislo(slova, chislo):
+    slitno = re.sub(r'(?<=\d)[\s.,\u202f\u00a0](?=\d{3})', '', slova)
+    return re.search(rf'(?<!\d){chislo}(?!\d)', slitno) is not None
 
 
-# otkaz: ошибка → слова сервиса, а не наша догадка
-def otkaz(e):
-    slova = str(e)
-    if isinstance(e, urllib.error.HTTPError):
-        slova = f'HTTP {e.code}: {e.read().decode("utf-8", "replace")[:ZNAKOV]}'
-    return slova
+# dumaet: 1 — верно и есть след рассуждения; 0 — верно без следа или след без верного ответа; -1 — ни того, ни другого
+def dumaet(o):
+    return int(est_chislo(o['текст'], 40)) + int(o['думала'] > 0) - 1
 
 
-# sprosit: адрес, вид ключа, тело → ответ сервиса словарём
-def sprosit(adres, vid, telo, klyuchi):
-    zagolovki = {'Content-Type': 'application/json', 'Authorization': f'{vid} {klyuchi[KLYUCH]}',
-                 'OpenAI-Project': klyuchi[KATALOG]}
-    return ii.http_post(adres, zagolovki, telo, TAJMAUT)
+# bez_dum: выключили — следа быть не должно
+def bez_dum(o):
+    return 1 if o['думала'] == 0 else -1
 
 
-# adres_modeli: короткое имя → полное
-def adres_modeli(model, klyuchi):
-    return f'gpt://{klyuchi[KATALOG]}/{model}'
+# schitaet: 1 — звала функцию и верно
+def schitaet(o):
+    return int(est_chislo(o['текст'], 110935832)) + int(bool(o['звала'])) - 1
 
 
-# poisk_instrumentom: модель сама решает, искать ли → (текст, источники, расход)
-def poisk_instrumentom(model, klyuchi):
-    telo = {'model': adres_modeli(model, klyuchi), 'input': VOPROS, 'max_output_tokens': 1000,
-            'tools': [{'type': 'web_search', 'search_context_size': 'low'}]}
-    d = sprosit(MODELI_API + '/responses', 'Bearer', telo, klyuchi)
-    chasti = [c for o in d.get('output') or [] for c in o.get('content') or [] if isinstance(c, dict)]
-    ssylki = [a.get('url', '') for c in chasti for a in c.get('annotations') or []]
-    return ' '.join(c.get('text') or '' for c in chasti), ssylki, d.get('usage')
+# programmiruet: 1 — есть выполненная программа и верно
+def programmiruet(o):
+    return int(est_chislo(o['текст'], 5736396)) + int(bool(o['программы'])) - 1
 
 
-# poisk_otvetom: готовый ответ поиска → (текст, источники, расход)
-def poisk_otvetom(klyuchi):
-    telo = {'messages': [{'content': VOPROS, 'role': 'ROLE_USER'}], 'folderId': klyuchi[KATALOG]}
-    d = sprosit(POISK_API, 'Api-Key', telo, klyuchi)
-    d = d[0] if isinstance(d, list) and d else d
-    ssylki = [s.get('url', '') for s in d.get('sources') or [] if s.get('used')]
-    return (d.get('message') or {}).get('content') or '', ssylki, None
+# po_skheme: ответ в общем виде
+def po_skheme():
+    return {'текст': json.dumps(ya.po_skheme(FRAZA, SKHEMA), ensure_ascii=False)}
 
 
-# s_rassuzhdeniem: задача с заданной глубиной → (текст, рассуждение, расход)
-def s_rassuzhdeniem(model, glubina, klyuchi):
-    telo = {'model': adres_modeli(model, klyuchi), 'max_tokens': 4000, 'messages': [{'role': 'user', 'content': ZADACHA}]}
-    if glubina:
-        telo['reasoning_effort'] = glubina
-    d = sprosit(MODELI_API + '/chat/completions', 'Bearer', telo, klyuchi)
-    s = d['choices'][0]['message']
-    dumy = s.get('reasoning_content') or ''
-    return s.get('content') or '', [f'рассуждение: {len(dumy)} знаков'], d.get('usage')
+# skhema_verna: числа и тема на своих местах
+def skhema_verna(o):
+    d = json.loads(o['текст'])
+    return 1 if (d.get('urok'), d.get('uchenikov')) == (12, 25) and 'икл' in str(d.get('tema')) else -1
 
 
-# proby: слово запуска → [(подпись, что вызвать)]
-def proby(slovo, klyuchi):
-    spisok = []
-    if slovo == 'poisk':
-        spisok = [(f'инструмент, {m}', lambda m=m: poisk_instrumentom(m, klyuchi)) for m in MODELI]
-        spisok.append(('готовый ответ поиска', lambda: poisk_otvetom(klyuchi)))
-    if slovo == 'rassuzhdenie':
-        spisok = [(f'{m}, глубина {g or "не указана"}', lambda m=m, g=g: s_rassuzhdeniem(m, g, klyuchi))
-                  for m in MODELI for g in GLUBINY]
-    return spisok
+def da(_):
+    return 1
 
 
-# provesti: одна проба, которая не роняет остальные → вышло ли
-def provesti(podpis, vyzov, klyuchi):
-    nachalo = time.time()
+# proby: [(подпись, вызов, мерка)]
+def proby():
+    a, g, d = 'алиса_модель', 'yandexgpt', 'deepseek'
+    return [('список моделей', ya.modeli, da),
+            ('рассуждение high, контроль DeepSeek', lambda: ya.sprosit(DUMAT, d, 'high'), dumaet),
+            ('рассуждение high, Алиса', lambda: ya.sprosit(DUMAT, a, 'high'), dumaet),
+            ('рассуждение не указано, Алиса', lambda: ya.sprosit(DUMAT, a), dumaet),
+            ('рассуждение none, Алиса', lambda: ya.sprosit(DUMAT, a, 'none'), bez_dum),
+            ('рассуждение high, YandexGPT', lambda: ya.sprosit(DUMAT, g, 'high'), dumaet),
+            ('функции, Алиса', lambda: ya.funkcii(SCHITAT, a), schitaet),
+            ('функции, YandexGPT', lambda: ya.funkcii(SCHITAT, g), schitaet),
+            ('ответ по схеме, Алиса', po_skheme, skhema_verna),
+            ('код, контроль DeepSeek', lambda: ya.kod(PROGRAMMA, d), programmiruet),
+            ('код, Алиса', lambda: ya.kod(PROGRAMMA, a), programmiruet),
+            ('картинка', lambda: ya.kartinka('Осьминог за школьной партой решает задачу, добрый рисунок',
+                                             str(Path.home() / 'proba-osminog.png')), da)]
+
+
+# provesti: одна проба, не роняющая остальные → (трит, рубли, раздел файла)
+def provesti(podpis, vyzov, merka):
+    nachalo, rublej = time.time(), 0
     try:
-        tekst, mesta, rashod = vyzov()
-        vyshlo = bool(tekst.strip())
-        slova = f'{tekst.strip()[:ZNAKOV] or "ПУСТОЙ ОТВЕТ"}\n  места: {mesta or "НЕТ"}\n  расход: {json.dumps(rashod, ensure_ascii=False)}'
-    except Exception as e:  # сеть, отказ сервиса, чужой вид ответа
-        vyshlo, slova = False, 'ОТКАЗ: ' + otkaz(e)
-    print(f'\n[{"1" if vyshlo else "-1"}] {podpis}, {round(time.time() - nachalo)} с\n  {bez_tajn(slova, klyuchi)}', flush=True)
-    time.sleep(1)   # у готового ответа предел — один запрос в секунду
-    return vyshlo
+        o = vyzov()
+        trit, rublej = merka(o), o.get('рублей') or 0
+        slova = json.dumps(o, ensure_ascii=False, indent=1)
+    except Exception as e:  # отказ сервиса или чужой вид ответа: записать и идти дальше
+        trit, slova = -1, f'{type(e).__name__}: {e}'
+    print(f'[{trit:>2}] {podpis}, {round(time.time() - nachalo)} с', flush=True)
+    return trit, rublej, f'## [{trit}] {podpis}\n\n```\n{slova}\n```\n'
 
 
-def glavnoe(argi):
-    klyuchi, _ = ii.najti_klyuchi([KLYUCH, KATALOG])
-    spisok = proby(argi[0] if argi else '', klyuchi)
-    if len(klyuchi) < 2 or not spisok:
-        print('нет ключей в ~/.ii-komanda.env' if spisok else __doc__)
+def glavnoe():
+    try:
+        k = ya.klyuchi()
+    except ya.Otkaz as e:
+        print(e)
         return 2
-    itogi = [provesti(p, v, klyuchi) for p, v in spisok]
-    print(f'\nИтог: ответили {sum(itogi)} из {len(itogi)}')
-    return 0 if all(itogi) else 1
+    trity, rublej, razdely = [], 0, ['# Живая проба щупальца Яндекса\n']
+    for p in proby():
+        trit, cena, razdel = provesti(*p)
+        trity.append(trit)
+        rublej += cena
+        razdely.append(ya.bez_tajn(razdel, k))
+        VYHOD.write_text('\n'.join(razdely), encoding='utf-8')   # после каждой: обрыв не съест готовое
+    print(f'Итог: 1 — {trity.count(1)}, 0 — {trity.count(0)}, -1 — {trity.count(-1)}; около {rublej:.2f} ₽. Файл: {VYHOD}')
+    return 0 if all(t == 1 for t in trity) else 1
 
 
 if __name__ == '__main__':
-    sys.exit(glavnoe(sys.argv[1:]))
+    sys.exit(glavnoe())
