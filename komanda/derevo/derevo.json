@@ -1372,6 +1372,32 @@
    }
   },
   {
+   "id": "osminog_alisa",
+   "roditel": "osminogi",
+   "status": "в_работе",
+   "nazvanie": "Осьминожка Алиса: модели и поиск Яндекса",
+   "ostanovilis": "28.12: постановка готова — komanda/vstavka/den/2026-12-28/03-osminog-alisa.md",
+   "ne_zakryto": [
+    "документация, база на Прологе, обёртка на Python, живая проба, уроки Ксандре"
+   ],
+   "istochniki": [],
+   "pometki": [],
+   "opiraetsya": [],
+   "istoriya": [
+    [
+     "2026-12-28",
+     "идея",
+     "Приручить Алису: понять, как Яндекс запускает рассуждение, дообучение и поиск"
+    ]
+   ],
+   "provereno": {
+    "trit": "не_знаю",
+    "pochemu": [
+     "№ 46: нет своего источника"
+    ]
+   }
+  },
+  {
    "id": "blok_udivleniya",
    "roditel": "ii_komanda",
    "status": "в_работе",
