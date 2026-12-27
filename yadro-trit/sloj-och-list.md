@@ -1,6 +1,6 @@
 # ДРАКОН-лист: слой ОЧ над ядром трит
 
-Код — `sloj_och.py` (слова) и `proverka_sloya.py` (проверка). Постановка — `forto-prolog/sloj-och.md`, эталон — `logika/kniga/prolog/chast2-E.pl`.
+Код — `sloj_och.py` (слова) и `proverka_sloya.py` (проверка). Постановка — `forto-prolog/sloj-och.md`, эталон — `sloj-och.pl` (пара, `в_работу`) и `logika/kniga/prolog/chast2-E.pl` (остальное).
 
 ## Действия
 

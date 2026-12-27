@@ -2,9 +2,10 @@
 
 Постановка — forto-prolog/sloj-och.md, «Готово, когда».
 А: в_работу против таблицы forto-prolog/para/README.md (9 пар: ответ или стоп) и против чужих значений.
-Б: таблицы слов против Пролога книги (chast2-E.pl); Пролога нет — «не знаю».
+Э: примеры и контрпримеры эталона слоя sloj-och.pl; Пролога нет — «не знаю».
+Б: таблицы слов против Пролога: книга (chast2-E.pl) и эталон слоя; Пролога нет — «не знаю».
 В: слой по очереди испорчен — А или Б обязаны сказать «нет»; без Пролога — «не знаю».
-Итог — меньшее из трёх встроенным min, а не словом слоя: проверяемое не судит само себя.
+Итог — меньшее из четырёх встроенным min, а не словом слоя: проверяемое не судит само себя.
 Код выхода: 0 — да, 1 — нет, 2 — не знаю.
 Запуск из корня ii-komanda: python3 -I yadro-trit/proverka_sloya.py [путь к клону drakon-graf]
 """
@@ -26,7 +27,8 @@ SLOJ = ZDES / 'sloj_och.py'
 ETALON = ZDES.parent / 'logika' / 'kniga' / 'prolog'
 TABLICA_PARY = ZDES.parent / 'forto-prolog' / 'para' / 'README.md'
 FAJLY = ['bazis.pl', 'chast2-A.pl', 'chast2-B.pl', 'chast2-V.pl', 'chast2-G.pl', 'chast2-D.pl', 'chast2-E.pl']
-OBHOD = 'sloj-och-tablicy.pl'
+SVOI = ['sloj-och.pl', 'sloj-och-tablicy.pl']   # эталон слоя и обход букв
+SHAG = ('счёт_примеров', 'слой_оч')
 T = (-1, 0, 1)
 KOD_VYHODA = {1: 0, -1: 1, 0: 2}
 IMENA = {1: 'да', 0: 'не знаю', -1: 'нет'}
@@ -47,6 +49,7 @@ SVERKA = {
     # признак — это ворота(признак); записи книги −1, 0, 1, «отсутствует» → признаки 1, 1, 1, −1
     'срабатывает': ('вектор1', 'ворота', [(x,) for x in T]),
     'срабатывает по записям': ('вектор_записи', 'срабатывает', [(1,), (1,), (1,), (-1,)]),
+    'в_работу': ('вектор_пары', 'в_работу', [(x, y) for x in T for y in T]),
 }
 # что портим: (имя, было, стало) — в тексте слоя
 POLOMKI = [
@@ -131,14 +134,15 @@ def chast_a(sloj, pary):
 # === 3. Часть Б: Пролог книги ===
 # celi: пары (обход, слово книги) для Пролога
 def celi():
-    return [(obhod, slovo) for obhod, slovo, _ in SVERKA.values()]
+    return [(obhod, slovo) for obhod, slovo, _ in SVERKA.values()] + [SHAG]
 
 
 # sobrat_papku: эталон и обход — рядом, во временной папке; книгу не трогаем
 def sobrat_papku(papka):
     for f in FAJLY:
         shutil.copy(ETALON / f, papka)
-    shutil.copy(ZDES / OBHOD, papka)
+    for f in SVOI:
+        shutil.copy(ZDES / f, papka)
     return papka
 
 
@@ -146,9 +150,9 @@ def sobrat_papku(papka):
 def swipl(papka):
     spisok = '[' + ', '.join("%s-'%s'" % c for c in celi()) + ']'
     cel = 'forall(member(V-S, %s), (call(V, S, T), format("~w ~w~n", [S, T])))' % spisok
-    r = subprocess.run(['swipl', '-q', '-g', cel, '-t', 'halt'] + [str(Path(papka) / f) for f in FAJLY + [OBHOD]],
+    r = subprocess.run(['swipl', '-q', '-g', cel, '-t', 'halt'] + [str(Path(papka) / f) for f in FAJLY + SVOI],
                        capture_output=True, text=True)
-    return {s: ast.literal_eval(t) for s, t in (x.split(' ', 1) for x in r.stdout.splitlines())}
+    return {s: ast.literal_eval(t.replace(STOP, repr(STOP))) for s, t in (x.split(' ', 1) for x in r.stdout.splitlines())}
 
 
 # razobrat: ответ стенда → таблицы; не JSON — показать начало и вернуть пусто, то есть «не знаю»
@@ -165,7 +169,7 @@ def razobrat(tekst):
 def wasm(papka, drakon):
     lib = Path(drakon) / 'site' / 'experiments' / 'prolog' / 'lib'
     r = subprocess.run(['node', str(ZDES / 'prolog-vektory.cjs'), str(lib), str(papka),
-                        json.dumps(FAJLY + [OBHOD]), json.dumps(celi(), ensure_ascii=False)],
+                        json.dumps(FAJLY + SVOI), json.dumps(celi(), ensure_ascii=False)],
                        capture_output=True, text=True)
     return razobrat(r.stdout)
 
@@ -195,6 +199,15 @@ def sverit_slovo(sloj, imya, tablicy):
 # chast_b: расхождения всех слов с книгой
 def chast_b(sloj, tablicy):
     return [r for imya in SVERKA for r in sverit_slovo(sloj, imya, tablicy)]
+
+
+# chast_e: примеры эталона слоя; ни одного или есть плохие — расхождение
+def chast_e(tablicy):
+    vsego, plohih = tablicy.get(SHAG[1], [0, 0])
+    plohie = []
+    if vsego == 0 or plohih:
+        plohie = [f'примеров {vsego}, плохих {plohih}']
+    return plohie
 
 
 # === 4. Часть В: поломки ===
@@ -235,10 +248,11 @@ def glavnaya():
     tablicy = tablicy_prologa(sys.argv[1] if len(sys.argv) > 1 else None)
     est = bool(tablicy)
     a = trit_chasti(f'А, пара: 9 пар и {len(CHUZHIE)} чужих', True, chast_a(sloj, pary))
-    b = trit_chasti(f'Б, против Пролога книги: сверок {len(SVERKA)}, клеток {sum(len(v[2]) for v in SVERKA.values())}',
+    e = trit_chasti('Э, примеры эталона слоя', est, chast_e(tablicy) if est else [])
+    b = trit_chasti(f'Б, против Пролога: сверок {len(SVERKA)}, клеток {sum(len(v[2]) for v in SVERKA.values())}',
                     est, chast_b(sloj, tablicy) if est else [])
     v = trit_chasti(f'В, поломок {len(POLOMKI)}, все пойманы', est, ne_pojmany(tekst, pary, tablicy) if est else [])
-    itog = min(a, b, v)
+    itog = min(a, e, b, v)
     print('Итог слоя:', IMENA[itog])
     return KOD_VYHODA[itog]
 
