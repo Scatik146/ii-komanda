@@ -43,14 +43,15 @@ def zakrytye_repo():
     return tuple(r.lower() for polka, r, _, _ in fakty(KUDA.read_text('utf-8'), 'где', 4) if polka in ('личное', 'закрыто'))
 
 def chuzhaya(put, zakrytye):
-    """Чужая папка: свой .git, имя личного или закрытого репозитория (скачан архивом, без .git), ссылка.
-    пример: memory_maryam_ai-main; контрпример: komanda."""
-    return put.is_symlink() or (put / '.git').exists() or put.name.lower().startswith(zakrytye)
+    """Чужая папка: ссылка, свой .git или имя личного или закрытого репозитория (скачан архивом, без .git) в любом месте имени.
+    os.path, а не Path: на папке без права чтения Path падает. пример: memory_maryam_ai-main, .max-class-bot; контрпример: komanda."""
+    return os.path.islink(put) or os.path.exists(put / '.git') or any(x in put.name.lower() for x in zakrytye)
 
 def obhod(koren):
-    """(свои файлы, чужие папки и ссылки) - пути от корня. Скрытое в корне (.git) пропускаем молча."""
+    """(свои файлы, чужие папки, ссылки и папки, которые не открылись) - пути от корня. Скрытое в корне (.git) пропускаем молча."""
     zakrytye, svoi, chuzhie = zakrytye_repo(), [], []
-    for gde, papki, fajly in os.walk(koren):
+    ne_otkrylas = lambda e: chuzhie.append(f'{Path(e.filename).relative_to(koren).as_posix()}/ (не открылась: {e.strerror})')
+    for gde, papki, fajly in os.walk(koren, onerror=ne_otkrylas):
         gde = Path(gde)
         if gde == Path(koren): papki[:] = [x for x in papki if not x.startswith('.')]
         ne_nashi = [x for x in papki if chuzhaya(gde / x, zakrytye)]
@@ -62,7 +63,7 @@ def obhod(koren):
 def v_chuzhoj(put):
     """Лежит ли файл внутри чужой папки. пример: memory_maryam_ai/a.md; контрпример: komanda/README.md."""
     zakrytye = zakrytye_repo()
-    return Path(put).is_symlink() or any(chuzhaya(p, zakrytye) for p in Path(put).parents if p != Path('.'))
+    return os.path.islink(put) or any(chuzhaya(p, zakrytye) for p in Path(put).parents if p != Path('.'))
 
 # ---------- замок: слова стоят на названной строке ----------
 def zamok(uslovie, beda):
@@ -75,7 +76,7 @@ def bez_pometok(tekst):
 
 def zapis_na_stroke(razrezat, put, stroka):
     """Запись файла, внутри которой лежит эта строка, и какая она в записи по счёту (с нуля)."""
-    p = Path(put); zamok(p.is_file(), f'нет файла {put}')
+    p = Path(put); zamok(os.path.isfile(p), f'нет файла {put} или нет права его читать')
     for _, n, _, t in razrezat(put, bez_pometok(p.read_text('utf-8'))):
         if n <= stroka <= n + t.count('\n'): return t, stroka - n
     zamok(False, f'{put}:{stroka} - здесь нет записи')

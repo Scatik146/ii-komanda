@@ -62,6 +62,7 @@ def na_diske(repo, delo):
         try:
             with redirect_stdout(vyvod): delo()
         except SystemExit as e: vyvod.write(str(e))
+        except Exception as e: vyvod.write(f'УПАЛА: {e!r}')   # проба ответит «НЕТ», а не оборвёт стенд
         finally: os.chdir(doma)
     return vyvod.getvalue()
 
@@ -75,6 +76,12 @@ for chto, papka in (('клон', 'ii-komanda/memory_maryam_ai'), ('клон по
     proba(f'{chto} внутри ii-komanda: поиск не печатает и говорит', TAJNA not in t and 'НЕ ЧИТАЛА' in t and mesto.split('/pamyat/a.md')[0] in t)
     t = na_diske(vlozhen, lambda: I.glavnoe(['--zapisat', 'проба', '2026-12-27', 'суть', 'таких слов нет', mesto + ':3', 'статус']))
     proba(f'{chto} внутри ii-komanda: --zapisat отказывает без текста', 'НЕ ЗАПИСАНО' in t and 'чужая папка' in t and TAJNA not in t)
+for imya in ('.max-class-bot', '_info10-class', 'staryj-max-class-bot', 'kopiya-memory_maryam_ai', 'Staryj-MAX-Class-Bot', 'MEMORY_Maryam_AI'):   # задание 072, находка 4
+    vlozhen, mesto = {f'ii-komanda/komanda/{imya}-bez-git': {'a.md': RESH}}, f'komanda/{imya}-bez-git/'
+    t = sprosit('бульдозер', vlozhen)
+    proba(f'закрытое по имени папки, {imya}: поиск не печатает и говорит', TAJNA not in t and 'НЕ ЧИТАЛА' in t and mesto in t)
+    t = na_diske(vlozhen, lambda: I.glavnoe(['--zapisat', 'проба', '2026-12-27', 'суть', 'таких слов нет', mesto + 'a.md:3', 'статус']))
+    proba(f'закрытое по имени папки, {imya}: --zapisat отказывает без текста', 'чужая папка' in t and TAJNA not in t)
 t = sprosit('бульдозер', {'teacher-workpad': {'u.md': 'бульдозер'}, 'teacher-workpad/memory_maryam_ai': {'a.md': RESH}})
 proba('клон внутри соседнего клона не читается', TAJNA not in t and 'u.md' in t and 'НЕ ИСКАЛА: в teacher-workpad' in t)
 
@@ -86,13 +93,41 @@ t = so_ssylkami(lambda: I.glavnoe(['бульдозер']))
 proba('ссылки на личное не читает и называет обе', TAJNA not in t and 'komanda/s.md' in t.split('===')[0] and 'komanda/papka/' in t.split('===')[0])
 proba('чужое по ссылке: файл и файл в папке', so_ssylkami(lambda: print([B.v_chuzhoj(x) for x in ('komanda/s.md', 'komanda/papka/a.md', 'komanda/README.md')])).strip() == '[True, True, False]')
 
+def bez_prava(delo):
+    """Папка komanda/zapert не открывается. Отказ изображён: у root и на Windows chmod не запрещает."""
+    nastoyashchie = {n: getattr(os, n) for n in ('scandir', 'stat', 'lstat')}
+    def zaperto(n):
+        def f(put='.', *a, **k):
+            chasti = Path(put).parts if isinstance(put, (str, Path)) else ()
+            if 'zapert' in (chasti if n == 'scandir' else chasti[:-1]): raise PermissionError(13, 'нет права', str(put))
+            return nastoyashchie[n](put, *a, **k)
+        return f
+    def vse():
+        for n in nastoyashchie: setattr(os, n, zaperto(n))
+        try: delo()
+        finally:
+            for n, f in nastoyashchie.items(): setattr(os, n, f)
+    return na_diske({'ii-komanda': {'komanda/README.md': 'пусто', 'komanda/a.md': 'сервер', 'komanda/zapert/b.md': 'сервер'}}, vse)
+t = bez_prava(lambda: I.glavnoe(['сервер']))
+proba('папка без права чтения: говорит, а не падает и не молчит', 'УПАЛА' not in t and 'komanda/a.md:1' in t and 'komanda/zapert/ (не открылась' in t)
+t = bez_prava(lambda: I.glavnoe(['--zapisat', 'проба', '2026-12-27', 'суть', 'сервер', 'komanda/zapert/b.md:1', 'статус']))
+proba('папка без права чтения: --zapisat отказывает, а не падает', 'УПАЛА' not in t and 'НЕ ЗАПИСАНО' in t)
+t = na_diske({}, lambda: I.glavnoe(['где', 'лежит', 'сервер']))
+proba('вопрос без кавычек - подсказка, а не падение', 'УПАЛА' not in t and 'в кавычках' in t)
+proba('вопрос и число - ищет', 'в кавычках' not in (t := na_diske({}, lambda: I.glavnoe(['сервер', '20']))) and '=== Решения' in t)
+
 t = sprosit('джинн', {})
 proba('настоящий читатель без клона говорит', 'НЕ ИСКАЛА: нет клона komi-perm-game-calendar' in t)
 t = sprosit('сервер', {'ii-komanda': {'komanda/README.md': 'пусто', 'komanda/a.md': 'сервер', 'komanda/zadaniya/proverki/k.md': 'сервер', 'komnata/b.md': 'сервер'}})
 proba('копии и черновики не показывает', 'komanda/a.md:' in t and 'proverki/k.md' not in t)
+proba('папку-копию под полкой называет пропущенной', any(s.startswith('НЕ СМОТРЕЛА: ii-komanda') and 'komanda/zadaniya/proverki/ (1)' in s for s in t.split('\n')))
 proba('полка берёт только свои папки, место - один раз', mesta(t) == ['[команда] ii-komanda (main) komanda/a.md:1'])
 t = sprosit('урок октава', {'teacher-workpad': {f'u{i}.md': 'урок' for i in range(9)}, 'komi-perm-game-calendar': {f'docs/k{i}.md': 'октава' for i in range(9)}})
 proba('полки по кругу: первые два места - с разных', len({m.split(']')[0] for m in mesta(t)[:2]}) == 2)
+mnogo = '\n\n'.join(['урок'] * 12)
+t = sprosit('урок', {'teacher-workpad': {'a.md': mnogo, **{f'u{i}.md': 'урок и ещё несколько других слов' for i in range(9)}}})
+proba('восемь мест, из одного файла в начале не больше двух', len(mesta(t)) == 8 and sum(' a.md:' in m for m in mesta(t)) == 2)
+proba('файл один - все восемь мест из него', len(mesta(sprosit('урок', {'teacher-workpad': {'a.md': mnogo}}))) == 8)
 proba('названы обе полки, а не одна', {'уроки', 'календарь'} <= set(polki('урок и октава')))
 nichej = dict(k, slova=[('бульдозер', 'уроки'), ('бульдозер', 'календарь')])
 proba('слово двух полок поровну - тема не узнана', not K.uznala(nichej, K.polki_voprosa(nichej, 'бульдозер', I.osnovy, I.pohozhi)) if hasattr(K, 'uznala') else False)
@@ -126,11 +161,15 @@ proba('папку, которую смотрела, пропущенной не 
 t = sprosit('джинн', {'teacher-workpad': {'u.md': 'джинн', 'u.js': 'джинн'}})
 proba('пошла на остальные полки - говорит и о них', 'ищу на всех остальных' in t and any(s.startswith('НЕ СМОТРЕЛА: teacher-workpad') for s in t.split('\n')))
 def vetka_knigi():
-    """Клон календаря открыт на main, мир книги - только в origin/mir-knigi."""
+    """Клон календаря открыт на main; в origin/mir-knigi у того же файла другой текст и есть k.json, которого на main нет."""
     g = ['git', '-C', '../komi-perm-game-calendar', '-c', 'user.name=p', '-c', 'user.email=p@p']
-    for a in (['add', '-A'], ['commit', '-q', '-m', 'проба'], ['update-ref', 'refs/remotes/origin/mir-knigi', 'HEAD']): subprocess.run(g + a, check=True, capture_output=True)
+    def v_git(*komandy):
+        for a in komandy: subprocess.run(g + a, check=True, capture_output=True)
+    v_git(['add', '-A'], ['commit', '-q', '-m', 'ветка'], ['update-ref', 'refs/remotes/origin/mir-knigi', 'HEAD'], ['rm', '-q', 'data/k.json'])
+    Path('../komi-perm-game-calendar/docs/mir/a.md').write_text('джинн с главной', 'utf-8'); v_git(['add', '-A'], ['commit', '-q', '-m', 'главная'])
     I.glavnoe(['джинн'])
-t = na_diske({'komi-perm-game-calendar': {'docs/mir/a.md': 'джинн', 'data/k.json': 'джинн'}}, vetka_knigi)
+t = na_diske({'komi-perm-game-calendar': {'docs/mir/a.md': 'джинн из ветки', 'data/k.json': 'джинн'}}, vetka_knigi)
+proba('место - из нужной ветки, а не из открытой', 'джинн из ветки' in t and 'джинн с главной' not in t)
 proba('ветку без переключения читает и о её файлах говорит', 'docs/mir/a.md:1' in t and 'НЕ СМОТРЕЛА: komi-perm-game-calendar (mir-knigi)' in t and '.json (1)' in t)
 t = sprosit('бульдозер', {'ii-komanda': {'komanda/README.md': 'пусто', 'x.json': 'бульдозер'}})
 proba('не пишет «ни в одной записи»', 'ни в одной записи' not in t and 'НЕ СМОТРЕЛА' in t.split('=== Решения')[1])

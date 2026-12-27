@@ -192,8 +192,9 @@ def glavnoe(a):
         b = B.prochitat(B.BAZA.read_text('utf-8'))
         K.zapisat_slovo(K.prochitat(K.KUDA.read_text('utf-8'), K.DEREVO.read_text('utf-8'), b), a[1], a[2], osnovy); print('Записано в kuda.pl'); return
     if a[0] == '--proverit': sys.exit(0 if len(a) > 1 and B.proverit(a[1]) & K.proverit(a[1], B.prochitat(B.BAZA.read_text('utf-8'))) else 1)
+    if len(a) > 1 and not (len(a) == 2 and a[1].isdecimal()): sys.exit(f'Вопрос - одной строкой в кавычках: python3 -I kolybel/iskat.py "{" ".join(a)}"')
     teksty, chuzhie = s_diska(); u = ukazatel(teksty)
-    if chuzhie: print('НЕ ЧИТАЛА чужое внутри ii-komanda: ' + ', '.join(chuzhie) + ' - клоны держать рядом, а не внутри')
+    if chuzhie: print('НЕ ЧИТАЛА внутри ii-komanda: ' + ', '.join(chuzhie) + ' - чужие клоны держать рядом, а не внутри')
     if a[0] == '--polki':
         for n, z in u.items(): print(f'{n}: записей {len(z)}, файлов {len({x[0] for x in z})}')
         return

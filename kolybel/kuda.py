@@ -116,7 +116,7 @@ def fajly(repo, vetka):
     if not p: return {}, f'нет клона {repo}: git clone --depth 1 https://github.com/Scatik146/{repo} рядом с ii-komanda'
     if otkryta(p, repo, vetka):
         svoi, chuzhie = B.obhod(p)
-        return {f: (p / f).read_text('utf-8', 'replace') for f in svoi if f.endswith('.md')}, f'в {repo} чужие папки или ссылки: {", ".join(chuzhie)}' if chuzhie else ''
+        return {f: (p / f).read_text('utf-8', 'replace') for f in svoi if f.endswith('.md')}, f'в {repo} чужое, ссылки или не открылось: {", ".join(chuzhie)}' if chuzhie else ''
     r = git(p, 'archive', '--format=tar', f'origin/{vetka}')
     if r.returncode: return {}, f'в клоне {repo} нет ветки {vetka}: git -C {p} fetch --depth 1 origin +refs/heads/{vetka}:refs/remotes/origin/{vetka}'
     with tarfile.open(fileobj=io.BytesIO(r.stdout)) as t:
