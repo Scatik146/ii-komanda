@@ -134,7 +134,10 @@ def iskat(u, vopros, eshche=()):
         vyhod += [z for _, z in sorted((r[i] for r in ryady if len(r) > i), key=lambda x: -x[0])]
     return vyhod
 
-def s_diska(): return {p.as_posix(): p.read_text('utf-8', 'replace') for p in Path('.').rglob('*.md') if not p.as_posix().startswith('.')}
+def s_diska():
+    """(путь -> текст своих .md, чужие папки). Клон внутри ii-komanda не читаем: в нём может быть личное."""
+    svoi, chuzhie = B.obhod('.')
+    return {p: Path(p).read_text('utf-8', 'replace') for p in svoi if p.endswith('.md')}, chuzhie
 
 def pokazat_prolog(b, vopros):
     nashla = iz_prologa(b, vopros)
@@ -158,20 +161,23 @@ def vivesti(kuski, vsego):
 def pokazat_kuda(b, vopros, skolko=8):
     """Тема, репозиторий, ветка и места. Ответ: сколько знаков осталось и какие места уже показаны."""
     k = K.prochitat(K.KUDA.read_text('utf-8'), K.DEREVO.read_text('utf-8'), b)
-    nashla = K.polki_voprosa(k, vopros, osnovy, pohozhi); uvereno = bool(nashla) and nashla[0][1] >= K.UVERENNO
+    nashla = K.polki_voprosa(k, vopros, osnovy, pohozhi); uvereno = K.uznala(k, nashla)
     print('\n=== Куда: указатель тем ===')
     for p, ball, slova in nashla:
         mesta = '; '.join(dict.fromkeys(f'{r}, ветка {v}' + (f', {d}' if d else '') for q, r, v, d in k['gde'] if q == p))
         print(f'{p} [{", ".join(slova)}] -> {mesta}')
     if any(p == 'закрыто' for p, _, _ in nashla): print('закрыто: ' + k['polki']['закрыто'])
-    polki = [p for p, _, _ in nashla if p not in ('закрыто', 'решения')]
-    vezde = [p for p in k['polki'] if p not in ('закрыто', 'решения')]
+    polki = [p for p, _, _ in nashla if p not in K.SLUZHEBNYE]
+    vezde = [p for p in k['polki'] if p not in K.SLUZHEBNYE]
     if not uvereno: print('Тему не узнала - ищу на всех полках. Нашла место - записать слово: --tema "слово" полка'); polki = polki + [p for p in vezde if p not in polki]
     mesta, bedy = K.iskat_na_polkah(k, polki, vopros, vystroit, razrezat, MIMO)
-    if polki and not mesta and uvereno:
+    if not mesta and uvereno:
         print('На этих полках слов вопроса нет - ищу на всех остальных.')
-        mesta, eshche = K.iskat_na_polkah(k, [p for p in vezde if p not in polki], vopros, vystroit, razrezat, MIMO); bedy += eshche
+        mesta, eshche = K.iskat_na_polkah(k, [p for p in vezde if p not in polki], vopros, vystroit, razrezat, MIMO); bedy += eshche; polki = vezde
+    slabye = [f'{p} [{", ".join(s)}]' for p, s in K.slabee(k, vopros, osnovy, pohozhi) if p not in polki]
+    if slabye: bedy.append('слабее похожи ' + '; '.join(slabye) + ' - если вопрос о них, спросить их словами')
     for x in bedy: print('НЕ ИСКАЛА: ' + x)
+    for x in K.ne_smotrela(k, polki, MIMO): print('НЕ СМОТРЕЛА: ' + x)
     kuski = [(f'[{p}] {r} ({v}) {f}:{n}' + ('' if p == 'личное' else f'  § {zag}'), '' if p == 'личное' else t) for p, (r, v, f, n, zag, t) in mesta[:skolko]]
     return vivesti(kuski, VMESTITSYA), {(f, n) for _, (r, _, f, n, _, _) in mesta[:skolko] if r == 'ii-komanda'}
 
@@ -186,7 +192,8 @@ def glavnoe(a):
         b = B.prochitat(B.BAZA.read_text('utf-8'))
         K.zapisat_slovo(K.prochitat(K.KUDA.read_text('utf-8'), K.DEREVO.read_text('utf-8'), b), a[1], a[2], osnovy); print('Записано в kuda.pl'); return
     if a[0] == '--proverit': sys.exit(0 if len(a) > 1 and B.proverit(a[1]) & K.proverit(a[1], B.prochitat(B.BAZA.read_text('utf-8'))) else 1)
-    u = ukazatel(s_diska())
+    teksty, chuzhie = s_diska(); u = ukazatel(teksty)
+    if chuzhie: print('НЕ ЧИТАЛА чужое внутри ii-komanda: ' + ', '.join(chuzhie) + ' - клоны держать рядом, а не внутри')
     if a[0] == '--polki':
         for n, z in u.items(): print(f'{n}: записей {len(z)}, файлов {len({x[0] for x in z})}')
         return
@@ -195,9 +202,9 @@ def glavnoe(a):
     ostalos, bylo = pokazat_kuda(b, a[0])
     nashla = [z for z in iskat(u, a[0], eshche) if z[:2] not in bylo]
     print('\n=== Решения в ii-komanda' + (f' (ищу и по подсказке: {", ".join(sorted(eshche))})' if eshche else '') + ' ===')
-    if not nashla: print('0 - слов вопроса нет ни в одной записи. Спросить другими словами; чаты смотреть отдельно.'); return
+    if not nashla: print('0 - среди записей с решениями, которые читала, этих слов нет. Это не «нигде нет»: чего не читала - строки «НЕ СМОТРЕЛА» выше, чаты - отдельно.'); return
     vivesti([(f'{i}. [{polka(p)}] {p}:{n}  § {zag}', t) for i, (p, n, zag, t) in enumerate(nashla[:int(a[1]) if len(a) > 1 else 10], 1)], ostalos)
-    print(f'\nПохожих решений {len(nashla)}. Это не ответ: открыть место и прочесть раздел целиком. Чатов здесь нет.')
+    print(f'\nПохожих решений {len(nashla)}. Это не ответ: открыть место и прочесть раздел целиком. Чатов здесь нет, и того, что выше названо «НЕ СМОТРЕЛА», тоже.')
     print('Перед вопросом автору - строка «Прочла: файл, раздел». Нашла и не прочла - это 0.')
 
 if __name__ == '__main__': glavnoe(sys.argv[1:])

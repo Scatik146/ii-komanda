@@ -14,10 +14,10 @@ k = K.prochitat(K.KUDA.read_text('utf-8'), K.DEREVO.read_text('utf-8'), b)
 
 def stroka(v):
     r = K.polki_voprosa(k, v['vopros'], I.osnovy, I.pohozhi)
-    uvereno = bool(r) and r[0][1] >= K.UVERENNO
+    uvereno = K.uznala(k, r)
     if v['polka'] == 'везде': return not uvereno, 0, 0, r
-    polki = [p for p, _, _ in r if p not in ('решения', 'закрыто')]
-    if not uvereno: polki += [p for p in k['polki'] if p not in polki + ['решения', 'закрыто']]
+    polki = [p for p, _, _ in r if p not in K.SLUZHEBNYE]
+    if not uvereno: polki += [p for p in k['polki'] if p not in [*polki, *K.SLUZHEBNYE]]
     m, bedy = K.iskat_na_polkah(k, polki, v['vopros'], I.vystroit, I.razrezat, I.MIMO, chitat)
     BEDY.update(bedy)
     mesto = next((i for i, (_, z) in enumerate(m, 1) if any(z[0] == R and z[2].startswith(f) and re.search(t, z[4] + z[5]) for R, f, t in v['mesta'])), 0)

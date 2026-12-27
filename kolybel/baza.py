@@ -3,7 +3,7 @@
 import json, os, re, subprocess
 from pathlib import Path
 
-BAZA = Path('kolybel/resheniya.pl')
+BAZA, KUDA = Path('kolybel/resheniya.pl'), Path('kolybel/kuda.pl')
 ATOM = r"'(?:[^'\\]|\\.|'')*'|[а-яёa-z][а-яёА-ЯЁa-zA-Z0-9_]*"
 # перед какой строкой базы вставлять новый факт: факты одного вида лежат вместе
 MESTO_FAKTA = {'решили': '% про: ', 'про': '% зовут: ', 'зовут': '% уточняет: ', 'уточняет': '% не_решение: '}
@@ -36,6 +36,33 @@ def po_slovu(b, slovo):
     """То же, что раньше/4 в Прологе: слово -> тема -> решения."""
     t = {x for s, x in b['zovut'] if s == slovo} | ({slovo} & temy(b))
     return {r for r, x in b['pro'] if x in t}
+
+# ---------- свои файлы: чужой клон внутри репозитория не читаем (задание 070, находка 1) ----------
+def zakrytye_repo():
+    """Личные и закрытые репозитории - по фактам kuda.pl, второго списка нет."""
+    return tuple(r.lower() for polka, r, _, _ in fakty(KUDA.read_text('utf-8'), 'где', 4) if polka in ('личное', 'закрыто'))
+
+def chuzhaya(put, zakrytye):
+    """Чужая папка: свой .git, имя личного или закрытого репозитория (скачан архивом, без .git), ссылка.
+    пример: memory_maryam_ai-main; контрпример: komanda."""
+    return put.is_symlink() or (put / '.git').exists() or put.name.lower().startswith(zakrytye)
+
+def obhod(koren):
+    """(свои файлы, чужие папки и ссылки) - пути от корня. Скрытое в корне (.git) пропускаем молча."""
+    zakrytye, svoi, chuzhie = zakrytye_repo(), [], []
+    for gde, papki, fajly in os.walk(koren):
+        gde = Path(gde)
+        if gde == Path(koren): papki[:] = [x for x in papki if not x.startswith('.')]
+        ne_nashi = [x for x in papki if chuzhaya(gde / x, zakrytye)]
+        papki[:] = [x for x in papki if x not in ne_nashi]
+        for x in fajly: (chuzhie if (gde / x).is_symlink() else svoi).append((gde / x).relative_to(koren).as_posix())
+        chuzhie += [(gde / x).relative_to(koren).as_posix() + '/' for x in ne_nashi]
+    return sorted(x for x in svoi if not x.startswith('.')), sorted(chuzhie)
+
+def v_chuzhoj(put):
+    """Лежит ли файл внутри чужой папки. пример: memory_maryam_ai/a.md; контрпример: komanda/README.md."""
+    zakrytye = zakrytye_repo()
+    return Path(put).is_symlink() or any(chuzhaya(p, zakrytye) for p in Path(put).parents if p != Path('.'))
 
 # ---------- замок: слова стоят на названной строке ----------
 def zamok(uslovie, beda):
@@ -91,6 +118,7 @@ def zapisat(razrezat, imya, data, sut, slova, gde, spisok_tem, *eshche):
     zamok(all(x.isprintable() for x in (sut, slova, gde, spisok_tem, *eshche)), 'перенос строки или невидимый знак')
     m = re.fullmatch(r'(.+):(\d+)', gde); zamok(m, 'место - файл:строка')
     zamok(svoj_fajl(m.group(1)), f'место {m.group(1)} - не .md внутри репозитория (путь от корня, без ./ и ..)')
+    zamok(not v_chuzhoj(m.group(1)), f'место {m.group(1)} - чужая папка внутри ii-komanda: клон держать рядом')
     zapis, nomer = zapis_na_stroke(razrezat, m.group(1), int(m.group(2)))
     zamok(slova_na_stroke(slova, zapis, nomer), f'слов «{slova}» нет на {gde} (короткие нужны целой цитатой в «»). Там: {zapis[:300]}')
     if re.fullmatch(r'р\d+', imya): zamok(zapis.startswith(f'| Р{imya[1:]} |'), f'на {gde} не строка Р{imya[1:]}')

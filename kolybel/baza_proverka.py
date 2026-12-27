@@ -122,7 +122,7 @@ def osobye():
 def glavnoe():
     baza = B.BAZA.resolve(); bylo = len(B.prochitat(baza.read_text('utf-8'))['resheniya'])
     with tempfile.TemporaryDirectory() as t:
-        os.chdir(t); Path('kolybel').mkdir(); shutil.copy(baza, B.BAZA); Path(FAJL).write_text(TEKST, 'utf-8')
+        kuda = B.KUDA.resolve(); os.chdir(t); Path('kolybel').mkdir(); shutil.copy(baza, B.BAZA); shutil.copy(kuda, B.KUDA); Path(FAJL).write_text(TEKST, 'utf-8')
         itog = [(chto, zapisal(i, s, n) == nado) for chto, i, s, n, nado in SLUCHAI]
         itog += [('читает кавычки и переносы как Пролог', chitaet()), *osobye()]
         itog += [('обрыв записи: база цела', obryv()),
