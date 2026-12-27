@@ -191,6 +191,27 @@ class Obertka(unittest.TestCase):
             self.otvety = [otvet]
             self.assertRaisesRegex(ya.Otkaz, 'незнакомый вид', delo)
 
+    def test_modeli_bez_imeni(self):
+        bylo, ya.http_get = ya.http_get, lambda adres, zag: {'data': [{}]}
+        try:
+            self.assertEqual(ya.glavnoe(['modeli']), 1)
+        finally:
+            ya.http_get = bylo
+
+    def test_skhema_ne_strokoj(self):
+        self.otvety = [{'choices': [{'message': {'content': {'a': 1}}}]}]
+        self.assertRaisesRegex(ya.Otkaz, 'не JSON', ya.po_skheme, '?', {})
+
+    def test_kartinka_s_perenosami(self):
+        self.assertEqual(ya.raskodirovat('UE\r\n5H\n'), b'PNG')
+
+    def test_kartinka_ne_prishla(self):
+        with tempfile.TemporaryDirectory() as papka:
+            for slova in ('!!!', 'абв', '', 7):
+                self.otvety = [{'data': [{'b64_json': slova}]}]
+                self.assertRaisesRegex(ya.Otkaz, 'не пришла', ya.kartinka, 'кот', papka + '/k.png')
+            self.assertFalse(Path(papka, 'k.png').exists())
+
     def test_ne_json_i_obryv(self):
         for sboj, slova in ((json.JSONDecodeError('x', '<html>', 0), 'не JSON'), (http.client.IncompleteRead(b''), 'сеть')):
             self.otvety = [sboj]
@@ -205,7 +226,7 @@ class Obertka(unittest.TestCase):
 
     def test_nevernaya_stroka_ne_tratit(self):
         for argi in (['sprosit', '?', '--glubina'], ['najti', '?', '--model'], ['sprosit', 'сколько', 'будет'],
-                     ['najti', 'что', 'нового'], ['najti', '?'] + ['a.ru'] * 6):
+                     ['najti', 'что', 'нового'], ['najti', '?', '--a.ru'], ['sprosit', '--что'], ['najti', '?'] + ['a.ru'] * 6):
             self.assertEqual(ya.glavnoe(argi), 2)
         self.assertEqual(self.poslano, [])
 

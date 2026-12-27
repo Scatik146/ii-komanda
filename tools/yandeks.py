@@ -320,15 +320,26 @@ def po_skheme(vopros, skhema, model=OBYCHNAYA):
     slova = dostat(d, 'choices', 0, 'message', 'content') or ''
     try:
         otvet = json.loads(slova)
-    except ValueError:
-        raise Otkaz(f'не JSON: {slova[:200]}') from None
+    except (ValueError, TypeError):
+        raise Otkaz(f'не JSON: {str(slova)[:200]}') from None
     return otvet
+
+
+# raskodirovat: base64 (переносы строк можно) → байты; чужие знаки или пусто — Otkaz, пустой файл картинкой не назовём
+def raskodirovat(slova):
+    try:
+        bajty = base64.b64decode(re.sub(r'\s', '', slova), validate=True)
+    except (ValueError, TypeError):
+        bajty = b''
+    if not bajty:
+        raise Otkaz('картинка не пришла: вместо неё незнакомые знаки')
+    return bajty
 
 
 # kartinka: описание (до 500 знаков) → файл
 def kartinka(opis, kuda='kartinka.png'):
     d = poslat('/images/generations', {'model': f'art://<каталог>/{HUDOZHNIK}', 'prompt': opis[:500], 'size': '1024x1024'})
-    Path(kuda).write_bytes(base64.b64decode(dostat(d, 'data', 0, 'b64_json')))
+    Path(kuda).write_bytes(raskodirovat(dostat(d, 'data', 0, 'b64_json')))
     return {'текст': f'картинка: {Path(kuda).resolve()}', 'рублей': CENA_KARTINKI}
 
 
@@ -336,7 +347,7 @@ def kartinka(opis, kuda='kartinka.png'):
 def modeli():
     k = klyuchi()
     d = s_lecheniem(lambda: http_get(API + '/models', zagolovki(k)), k)
-    return {'текст': '\n'.join(sorted(bez_tajn(m['id'], k) for m in d.get('data') or [])), 'рублей': 0}
+    return {'текст': '\n'.join(sorted(bez_tajn(dostat(m, 'id'), k) for m in d.get('data') or [])), 'рублей': 0}
 
 
 # === Запуск ===
