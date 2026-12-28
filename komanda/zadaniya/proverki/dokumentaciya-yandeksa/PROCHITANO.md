@@ -154,7 +154,6 @@
 | Что | Почему |
 |---|---|
 | https://yandex.ru/dev/disk-api/doc/ru/llms.txt | ошибка; документация Диска теперь на https://yandex.ru/dev/yandex-360/disk/rest/ru/ |
-| https://github.com/yandex-cloud/docs | репозиторий не подключён к сессии, `add_repo` нет; облако читала на сайте |
 | https://yandex.ru/dev/dialogs/alice/doc/ru/requirements.html | ошибка |
 | https://yandex.ru/dev/mystem/, https://yandex.ru/dev/dictionary/ | ошибка; вместо Словаря открылась обратная связь |
 | Кабинет Учебника, https://360.yandex.ru | «версия браузера устарела» |
@@ -172,8 +171,8 @@
 - SourceCraft: поля ответов REST API; остальное - в описи [PROCHITANO-sourcecraft.md](PROCHITANO-sourcecraft.md).
 - Яндекс 360: полный справочник API Вики, плагины редактора, ввоз .ics.
 - Контест: устройство ZIP задачи, список методов API, как работает поиск похожих решений.
-- Yandex Cloud: цены остальных баз данных, как закрыть открытую функцию, лицензия документации.
-- Остальные службы облака видела только строкой в оглавлении.
+- Yandex Cloud: лицензия документации. Остальное - в описи [PROCHITANO-oblako.md](PROCHITANO-oblako.md).
+- Остальные службы облака видела только строкой в списке служб; почему не нужны - в той же описи.
 
 ## Чем проверены тесты
 

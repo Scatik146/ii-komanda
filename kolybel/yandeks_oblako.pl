@@ -1,6 +1,8 @@
 % yandeks_oblako.pl - что Ксандра прочитала о Yandex Cloud: какие службы нам годятся, бесплатный порог, пределы, ключи, секреты, таймер. Только ЗНАНИЯ: без !, ->, assert/retract.
-% Прочитано 28.12.2026 через чтеца страниц (пересказ с цитатами). Трит 0: у нас в облаке ничего не создавали.
-% Цены - с НДС; у об_цены_lockbox страница для Казахстана (рубли там в примере), у остальных - для России.
+% Прочитано 28.12.2026 чтецом, в тот же день сверено живым браузером с https://docs.yandex.cloud - официальной копией документации для ИИ.
+% Основной сайт просит программы его не обходить (https://yandex.cloud/llms.txt); страницы те же: /ru/ru/ПУТЬ.md. Опись - PROCHITANO-oblako.md.
+% Трит 0: у нас в облаке ничего не создавали.
+% Цены - с НДС, все для России. Lockbox раньше стоял казахстанский, исправлено 28.12.
 % Примеры и контрпримеры - yandeks_oblako_test.pl (номера в строках «пример:»).
 
 :- encoding(utf8).
@@ -8,35 +10,42 @@
 
 % === Откуда знаем ===
 % облако_источник: имя, место, от какого дня страница или копия. пример: 1.
-облако_источник(об_бесплатно, 'https://yandex.cloud/ru/docs/billing/concepts/serverless-free-tier', '2026-12-09').
-облако_источник(об_функции_цена, 'https://yandex.cloud/ru/docs/functions/pricing', '2026-11-13').
-облако_источник(об_функции_пределы, 'https://yandex.cloud/ru/docs/functions/concepts/limits', '2026-10-27').
-облако_источник(об_вызов, 'https://yandex.cloud/ru/docs/functions/concepts/function-invoke', '2026-10-27').
-облако_источник(об_среды, 'https://yandex.cloud/ru/docs/functions/concepts/runtime/', '2026-10-25').
-облако_источник(об_таймер, 'https://yandex.cloud/ru/docs/functions/concepts/trigger/timer', '2026-10-26').
-облако_источник(об_секрет_функции, 'https://yandex.cloud/ru-kz/docs/functions/operations/function/lockbox-secret-transmit', '2026-12-21').
-облако_источник(об_шлюз, 'https://yandex.cloud/en/docs/api-gateway/concepts/limits', '2026-10-18').
-облако_источник(об_cors, 'https://yandex.cloud/en/docs/api-gateway/concepts/extensions/cors', '2026-10-22').
-облако_источник(об_контейнеры, 'https://yandex.cloud/ru-kz/docs/serverless-containers/concepts/limits', '2026-12-21').
-облако_источник(об_контейнер, 'https://yandex.cloud/ru-kz/docs/serverless-containers/concepts/container', '2026-10-19').
-облако_источник(об_хранилище, 'https://yandex.cloud/ru/docs/storage/pricing', '2026-10-27').
-облако_источник(об_хранилище_пределы, 'https://yandex.cloud/ru/docs/storage/concepts/limits', '2026-10-25').
-облако_источник(об_сайт, 'https://yandex.cloud/ru/docs/storage/concepts/hosting', '2026-10-26').
-облако_источник(об_ссылки, 'https://yandex.cloud/ru/docs/storage/concepts/pre-signed-urls', '2026-10-27').
-облако_источник(об_ydb, 'https://yandex.cloud/ru/docs/ydb/pricing/serverless', '2026-10-26').
-облако_источник(об_цены_lockbox, 'https://yandex.cloud/ru-kz/docs/lockbox/pricing', '2026-10-16').
-облако_источник(об_iam_токен, 'https://yandex.cloud/ru-kz/docs/iam/concepts/authorization/iam-token', '2026-10-26').
-облако_источник(об_ключ, 'https://yandex.cloud/ru-kz/docs/iam/concepts/authorization/api-key', '2026-10-24').
-облако_источник(об_статический, 'https://yandex.cloud/ru-kz/docs/iam/concepts/authorization/access-key', '2026-06-16').
-облако_источник(об_бюджет, 'https://yandex.cloud/ru-kz/docs/billing/concepts/budget', '2026-12-18').
-облако_источник(об_капча, 'https://yandex.cloud/ru/docs/smartcaptcha/pricing', '2026-10-26').
-облако_источник(об_базы, 'https://yandex.cloud/ru/docs', '2026-10-21').
-облако_источник(об_postgresql, 'https://yandex.cloud/ru/docs/managed-postgresql/pricing', '2026-12-24').
-облако_источник(об_ydb_пределы, 'https://yandex.cloud/ru/docs/ydb/concepts/limits', '2026-12-21').
-облако_источник(об_грант, 'https://yandex.cloud/ru/docs/getting-started/usage-grant', '2026-11-09').
-облако_источник(об_открыть, 'https://yandex.cloud/ru/docs/functions/operations/function/function-public', '2026-12-21').
-облако_источник(об_websql, 'https://yandex.cloud/ru/docs/websql/pricing', '2024-11-15').
-облако_источник(об_почта, 'https://yandex.cloud/ru/docs/postbox/quickstart', '2026-12-24').
+облако_источник(об_бесплатно, 'https://docs.yandex.cloud/ru/ru/billing/concepts/serverless-free-tier.md', '2026-12-28').
+облако_источник(об_функции_цена, 'https://docs.yandex.cloud/ru/ru/functions/pricing.md', '2026-12-28').
+облако_источник(об_функции_пределы, 'https://docs.yandex.cloud/ru/ru/functions/concepts/limits.md', '2026-12-28').
+облако_источник(об_вызов, 'https://docs.yandex.cloud/ru/ru/functions/concepts/function-invoke.md', '2026-12-28').
+облако_источник(об_среды, 'https://docs.yandex.cloud/ru/ru/functions/concepts/runtime/index.md', '2026-12-28').
+облако_источник(об_таймер, 'https://docs.yandex.cloud/ru/ru/functions/concepts/trigger/timer.md', '2026-12-28').
+облако_источник(об_секрет_функции, 'https://docs.yandex.cloud/ru/ru/functions/operations/function/lockbox-secret-transmit.md', '2026-12-28').
+облако_источник(об_шлюз, 'https://docs.yandex.cloud/ru/ru/api-gateway/concepts/limits.md', '2026-12-28').
+облако_источник(об_cors, 'https://docs.yandex.cloud/ru/ru/api-gateway/concepts/extensions/cors.md', '2026-12-28').
+облако_источник(об_контейнеры, 'https://docs.yandex.cloud/ru/ru/serverless-containers/concepts/limits.md', '2026-12-28').
+облако_источник(об_контейнер, 'https://docs.yandex.cloud/ru/ru/serverless-containers/concepts/container.md', '2026-12-28').
+облако_источник(об_хранилище, 'https://docs.yandex.cloud/ru/ru/storage/pricing.md', '2026-12-28').
+облако_источник(об_хранилище_пределы, 'https://docs.yandex.cloud/ru/ru/storage/concepts/limits.md', '2026-12-28').
+облако_источник(об_сайт, 'https://docs.yandex.cloud/ru/ru/storage/concepts/hosting.md', '2026-12-28').
+облако_источник(об_ссылки, 'https://docs.yandex.cloud/ru/ru/storage/concepts/pre-signed-urls.md', '2026-12-28').
+облако_источник(об_ydb, 'https://docs.yandex.cloud/ru/ru/ydb/pricing/serverless.md', '2026-12-28').
+облако_источник(об_цены_lockbox, 'https://docs.yandex.cloud/ru/ru/lockbox/pricing.md', '2026-12-28').
+облако_источник(об_iam_токен, 'https://docs.yandex.cloud/ru/ru/iam/concepts/authorization/iam-token.md', '2026-12-28').
+облако_источник(об_ключ, 'https://docs.yandex.cloud/ru/ru/iam/concepts/authorization/api-key.md', '2026-12-28').
+облако_источник(об_статический, 'https://docs.yandex.cloud/ru/ru/iam/concepts/authorization/access-key.md', '2026-12-28').
+облако_источник(об_бюджет, 'https://docs.yandex.cloud/ru/ru/billing/concepts/budget.md', '2026-12-28').
+облако_источник(об_капча, 'https://docs.yandex.cloud/ru/ru/smartcaptcha/pricing.md', '2026-12-28').
+облако_источник(об_базы, 'https://docs.yandex.cloud/ru/ru/overview/concepts/services.md', '2026-12-28').
+облако_источник(об_закрыть, 'https://docs.yandex.cloud/ru/ru/functions/operations/function/function-private.md', '2026-12-28').
+облако_источник(об_шлюз_цена, 'https://docs.yandex.cloud/ru/ru/api-gateway/pricing.md', '2026-12-28').
+облако_источник(об_mysql, 'https://docs.yandex.cloud/ru/ru/managed-mysql/pricing.md', '2026-12-28').
+облако_источник(об_clickhouse, 'https://docs.yandex.cloud/ru/ru/managed-clickhouse/pricing.md', '2026-12-28').
+облако_источник(об_valkey, 'https://docs.yandex.cloud/ru/ru/managed-valkey/pricing.md', '2026-12-28').
+облако_источник(об_storedoc, 'https://docs.yandex.cloud/ru/ru/storedoc/pricing.md', '2026-12-28').
+облако_источник(об_opensearch, 'https://docs.yandex.cloud/ru/ru/managed-opensearch/pricing.md', '2026-12-28').
+облако_источник(об_postgresql, 'https://docs.yandex.cloud/ru/ru/managed-postgresql/pricing.md', '2026-12-28').
+облако_источник(об_ydb_пределы, 'https://docs.yandex.cloud/ru/ru/ydb/concepts/limits.md', '2026-12-28').
+облако_источник(об_грант, 'https://docs.yandex.cloud/ru/ru/getting-started/usage-grant.md', '2026-12-28').
+облако_источник(об_открыть, 'https://docs.yandex.cloud/ru/ru/functions/operations/function/function-public.md', '2026-12-28').
+облако_источник(об_websql, 'https://docs.yandex.cloud/ru/ru/websql/pricing.md', '2026-12-28').
+облако_источник(об_почта, 'https://docs.yandex.cloud/ru/ru/postbox/quickstart.md', '2026-12-28').
 
 % === Какие службы нам нужны ===
 % служба: имя, что это, нужна ли нам (1 - да, 0 - смотря по делу, -1 - сейчас нет), для чего или почему. Оценка - Марьям. пример: 2; контрпример: 3.
@@ -52,21 +61,39 @@
 служба(postbox, 'письма', -1, 'нужен свой домен').
 служба(compute_cloud, 'виртуальные машины', -1, 'есть SCATIKSERVER').
 служба(kubernetes, 'много контейнеров', -1, 'нам велико').
+служба(cloud_video, 'свой видеохостинг', 0, 'если уроки в записи; цену не читали').
+служба(datalens, 'графики и отчёты по данным', 0, 'если понадобятся графики; имён учеников не класть').
+служба(message_queue, 'очередь заданий', -1, 'у нас одна страница и одна функция').
+служба(datasphere, 'обучение своих моделей', -1, 'своих моделей не учим').
+служба(managed_gitlab, 'свой GitLab', -1, 'есть GitHub и SourceCraft').
 служба(managed_postgresql, 'база данных с сервером', -1, 'платим за каждый включённый час, спросили её или нет').
 
 % === Базы данных ===
-% база_облака: имя, что это, за что платим. Источник - об_базы; за что платим прочитано только у ydb и postgresql. пример: 20, 21.
+% база_облака: имя, что это, за что платим. Источник - об_базы и страницы цен каждой. пример: 20, 21.
 база_облака(ydb, 'своя SQL-база Яндекса, есть режим без сервера', за_запросы).
 база_облака(postgresql, 'обычная SQL-база для приложений', за_час).
-база_облака(mysql, 'SQL-база, дружит с веб-приложениями', не_прочитано).
-база_облака(clickhouse, 'быстрые отчёты на больших данных', не_прочитано).
-база_облака(valkey, 'кеш, ветка Redis', не_прочитано).
-база_облака(storedoc, 'документы, совместима с MongoDB', не_прочитано).
-база_облака(opensearch, 'поиск по тексту, ветка Elasticsearch', не_прочитано).
+база_облака(mysql, 'SQL-база, дружит с веб-приложениями', за_час).
+база_облака(clickhouse, 'быстрые отчёты на больших данных', за_час).
+база_облака(valkey, 'кеш, ветка Redis', за_час).
+база_облака(storedoc, 'документы, совместима с MongoDB', за_час).
+база_облака(opensearch, 'поиск по тексту, ветка Elasticsearch', за_час).
 
 % база_нам: где не платим за простой. пример: 21.
 база_нам(Имя) :-
     база_облака(Имя, _, за_запросы).
+
+% база_час: имя, рублей в час за ядро, за гигабайт памяти (AMD Zen 4, ядро целиком), источник. пример: 26.
+база_час(postgresql, 1.8792, 0.5072, об_postgresql).
+база_час(mysql, 1.93, 0.53, об_mysql).
+база_час(clickhouse, 1.98, 0.54, об_clickhouse).
+база_час(valkey, 1.74, 0.46, об_valkey).
+база_час(storedoc, 1.84, 1.0376, об_storedoc).
+база_час(opensearch, 1.93, 0.807, об_opensearch).
+
+% база_в_месяц: имя, ядра и гигабайты одного сервера -> рублей за 720 часов без диска. пример: 26.
+база_в_месяц(Имя, Ядер, Память, Рублей) :-
+    база_час(Имя, Ядро, Гигабайт, _),
+    Рублей is (Ядер * Ядро + Память * Гигабайт) * 720.
 
 % postgresql_в_месяц: ядра и гигабайты памяти одного сервера -> рублей за 720 часов без диска. Цены - из примера расчёта на странице. пример: 22.
 postgresql_в_месяц(Ядер, Память, Рублей) :-
@@ -98,6 +125,7 @@ postgresql_в_месяц(Ядер, Память, Рублей) :-
 % облако_цена: служба, чего, рублей, за сколько, источник. пример: 7.
 облако_цена(cloud_functions, гб_часов, 6.48, 1, об_функции_цена).
 облако_цена(cloud_functions, вызовов, 18.97, 1000000, об_функции_цена).
+облако_цена(api_gateway, запросов, 142.3, 1000000, об_шлюз_цена).
 облако_цена(object_storage, гигабайт, 2.376, 1, об_хранилище).             % из примера расчёта
 облако_цена(ydb, операций, 24.64, 1000000, об_ydb).                         % из примера расчёта
 облако_цена(smartcaptcha, проверок, 109.8, 1000, об_капча).
@@ -108,9 +136,9 @@ postgresql_в_месяц(Ядер, Память, Рублей) :-
     облако_цена(Служба, Чего, Цена, За, _),
     Рублей is max(0, Сколько - Порог) * Цена / За.
 
-% секрет_в_месяц: Lockbox. На странице 0,04066666 рубля названы месячной ценой версии, но её же пример сходится, только если это цена ЧАСА: 15 версий * 720 ч + 20 000 чтений = 450,44. пример: 9.
+% секрет_в_месяц: Lockbox. Версия секрета стоит 0,0274 рубля в ЧАС, 10 000 чтений - 3,79. Один секрет - около 20 рублей в месяц. пример: 9.
 секрет_в_месяц(Версий, Чтений, Рублей) :-
-    Рублей is Версий * 720 * 0.04066666 + Чтений * 5.62216666 / 10000.
+    Рублей is Версий * 720 * 0.0274 + Чтений * 3.79 / 10000.
 
 % === Пределы ===
 % облако_предел: служба, чего, сколько, источник. пример: 10.
@@ -144,6 +172,7 @@ postgresql_в_месяц(Ядер, Память, Рублей) :-
 функция_знает(заголовок_authorization, 'до функции не доходит').
 функция_знает(ошибка_в_коде, 'наружу 502').
 
+функция_знает(закрыть_обратно, 'yc serverless function deny-unauthenticated-invoke ИМЯ; но право All users на каталог всё равно откроет').
 функция_знает(открыть_всем, 'yc serverless function allow-unauthenticated-invoke ИМЯ: зовёт кто угодно, счёт - нам').
 
 % открытая_функция: что проверять в ней самой, раз ключа у зовущего нет. Основание - Марьям, по об_открыть и облако_осторожно. пример: 23.
@@ -199,6 +228,4 @@ cors_шлюза(maxAge, 'сколько секунд помнить ответ')
 
 % === Чего не прочитали ===
 % облако_не_прочитано: тема. Ответ - узнать. пример: 19.
-облако_не_прочитано(как_закрыть_функцию_обратно).
-облако_не_прочитано(лицензия_документации).
-облако_не_прочитано(цены_других_баз).
+облако_не_прочитано(лицензия_документации).                  % искала на зеркале и в поиске 28.12: не нашла
