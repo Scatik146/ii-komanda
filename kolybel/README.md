@@ -8,6 +8,7 @@
 | `doska.pl` | доска: задачи, ответы, кто что вправе |
 | `osminog_glm.pl` | щупальце GLM: как запустить, беды и лечение, лимит, права |
 | `osminog_alisa.pl` | щупальце Яндекса: Alice AI LLM, YandexGPT 5.1, поиск - что умеют, цены, пределы, отказы и лечение, что сервис хранит, что закрыто. Действие - `tools/yandeks.py`: берёт цены и отказы отсюда; тесты - `tools/test_yandeks.py` |
+| `yandeks_studio.pl` | Yandex AI Studio: инстансы (выделенные отключены), адреса, пределы, цены, перевод, картинка в текст, голос, агенты, ключи, где страницы спорят. Прочитано, не пробовано: трит 0 |
 | `resheniya.pl` | решения учителя, прочитанные целиком: суть, его слова, место; спрашивать по теме и другими словами |
 | `iskat.py`, `baza.py` | связка (учитель 26.12 12:47): спрашивает `resheniya.pl`, берёт оттуда другие слова темы и ищет по файлам; `--zapisat` пополняет базу; счёт поиска - `proba/itog.md` |
 | `kuda.pl`, `kuda.py` | указатель тем (автор 26.12 22:04): слово вопроса - полка - репозиторий и ветка; дерево задач и темы решений подключены; пробы - `proba/proba_vezde.py`, `kuda_proverka.py` |
@@ -34,7 +35,7 @@
 3. Ошиблись — урок в `uroki.pl`: думали, вышло, правило. Старые уроки не правим.
 4. Тест рядом: `<тема>_test.pl`, с примером и контрпримером. Строка в таблице выше.
 
-Проверка: `swipl -g run_tests -t halt kolybel/osminog_glm_test.pl` и так же `kolybel/osminog_alisa_test.pl`, `kolybel/reshenie_test.pl`, `kolybel/resheniya_test.pl`, `kolybel/osminog_zhivoj_test.pl`
+Проверка: `swipl -g run_tests -t halt kolybel/osminog_glm_test.pl` и так же `kolybel/osminog_alisa_test.pl`, `kolybel/yandeks_studio_test.pl`, `kolybel/reshenie_test.pl`, `kolybel/resheniya_test.pl`, `kolybel/osminog_zhivoj_test.pl`
 
 **Решения, перед вопросом учителю** (из корня репозитория, SWI-Prolog не нужен):
 1. `python3 -I kolybel/iskat.py "вопрос своими словами"` - сначала прочитанное раньше, потом места в файлах. Не нашла - это 0, а не «не решали»: чатов программа не видит.
