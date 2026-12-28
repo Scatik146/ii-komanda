@@ -470,7 +470,7 @@ def proverit_odnu(papka, ozhidaemaya_stroka, publichnyj=False):
 # =================== Таблица S1: каждая строка ===================
 
 def test_nastoyashchij_slovar():
-    """настоящий словарь slovar/ — `словарь в порядке: 3001 атомов`, код 0, не дольше 10 секунд"""
+    """настоящий словарь slovar/ — `словарь в порядке: 3002 атомов`, код 0, не дольше 10 секунд"""
     nachalo = time.monotonic()
     kod, vyvod, oshibki = zapustit('proverit', NASTOYASHCHIJ)
     sekund = time.monotonic() - nachalo
@@ -478,7 +478,7 @@ def test_nastoyashchij_slovar():
     otmetit(f'время: {sekund:.2f} с')
     raven(oshibki, '', 'вывод ошибок')
     raven(kod, 0, 'код возврата')
-    raven(vyvod, 'словарь в порядке: 3001 атомов\n', 'вывод')
+    raven(vyvod, 'словарь в порядке: 3002 атомов\n', 'вывод')
     uslovie(sekund <= 10, f'дольше 10 секунд: {sekund:.2f} с')
 
 
@@ -1415,7 +1415,7 @@ def test_reestr_nastoyashchij():
     otmetit(tekst.splitlines()[2])
     for stroka in stroki_tablicy[:3]:
         otmetit(stroka)
-    raven(len(stroki_tablicy), 3001, 'число строк реестра')
+    raven(len(stroki_tablicy), 3002, 'число строк реестра')
     raven(os.path.isfile(os.path.join(papka, 'REESTR.md')), True, 'файл REESTR.md')
     for nomer_kolonki, nazvanie in ((7, 'проверено'), (11, 'утверждено')):
         znacheniya = [s.split(' | ')[nomer_kolonki].strip('| ') for s in stroki_tablicy]
