@@ -19,6 +19,7 @@ sc_источник(sc_пределы, 'https://sourcecraft.dev/portal/docs/ru/s
 sc_источник(sc_сборка, 'https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/ci-cd', '2026-12-28').
 sc_источник(sc_цены, 'https://sourcecraft.dev/portal/docs/ru/sourcecraft/pricing', '2026-12-28').
 sc_источник(sc_программа, 'https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/cli-quickstart', '2026-12-28').
+sc_источник(sc_первая_сборка, 'запуск №1 в scatik146/ii-komanda, снимок автора', '2026-12-28').
 sc_источник(sc_сервер, 'komanda/SERVER.md', '2026-12-16').
 sc_источник(sc_журнал, 'komanda/README.md', '2026-12-15').
 
@@ -26,7 +27,7 @@ sc_источник(sc_журнал, 'komanda/README.md', '2026-12-15').
 % sc_умеет: что, трит, источник. пример: 2, 3; контрпример: 4.
 sc_умеет(принимать_зеркало_по_ssh, 1, sc_сервер).            % 16.12: 8 из 8 отправлены
 sc_умеет(показывать_сайт_из_ветки, 1, sc_сервер).            % .sourcecraft/sites.yaml, сайт открылся 15.12
-sc_умеет(собирать_по_событию, 0, sc_функции).
+sc_умеет(собирать_по_событию, 1, sc_первая_сборка).          % и от зеркала тоже: 26 секунд, образ swipl:11.0.4
 sc_умеет(собирать_по_расписанию, 0, sc_сборка).              % schedule: interval или cron
 sc_умеет(собирать_по_кнопке, 0, sc_сборка).
 sc_умеет(ждать_подтверждения, 0, sc_сборка).                 % approval: выкладка только после слова человека
@@ -47,7 +48,7 @@ sc_ход(Дело, Ход) :-
 % === Файлы настроек ===
 % sc_файл: путь, для чего, трит, источник. пример: 5.
 sc_файл('.sourcecraft/sites.yaml', сайт, 1, sc_журнал).
-sc_файл('.sourcecraft/ci.yaml', сборка, 0, sc_функции).
+sc_файл('.sourcecraft/ci.yaml', сборка, 1, sc_первая_сборка).
 
 % sc_ключ_сборки: где стоит, слово, что значит. Источник - sc_функции и sc_pvs. пример: 6.
 sc_ключ_сборки(верх, on, 'событие: push, pull_request; внутри workflows и filter: branches').
