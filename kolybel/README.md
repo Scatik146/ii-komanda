@@ -12,6 +12,8 @@
 | `sourcecraft.pl` | SourceCraft: сборка по событию, секреты, вход в облако без ключа, наши зеркала; чего не прочитали - списком: сайт документации закрыт от автоматов |
 | `yandeks_disk.pl` | Яндекс Диск: REST API, права и папка приложения, загрузка в два шага, открытые ссылки, беды, MCP, WebDAV. Прочитано, не пробовано: трит 0 |
 | `yandeks_oblako.pl` | Yandex Cloud: какие службы нам нужны, бесплатный порог и цена сверх него, пределы, функция, таймер, ключи, секреты, осторожность с деньгами. Прочитано, не пробовано: трит 0 |
+| `yandeks_360.pl` | Яндекс 360: как править документы и таблицы (на месте нельзя, через свою копию можно), таблицы Вики по API, календарь тремя путями, серверы MCP |
+| `yandeks_uchitelyu.pl` | Яндекс для учителя: Контест (есть КуМир, логины без Яндекс ID), чем заменить Classroom, Учебник, Формы, Нейроэксперт. Прочитано, не пробовано: трит 0 |
 | `resheniya.pl` | решения учителя, прочитанные целиком: суть, его слова, место; спрашивать по теме и другими словами |
 | `iskat.py`, `baza.py` | связка (учитель 26.12 12:47): спрашивает `resheniya.pl`, берёт оттуда другие слова темы и ищет по файлам; `--zapisat` пополняет базу; счёт поиска - `proba/itog.md` |
 | `kuda.pl`, `kuda.py` | указатель тем (автор 26.12 22:04): слово вопроса - полка - репозиторий и ветка; дерево задач и темы решений подключены; пробы - `proba/proba_vezde.py`, `kuda_proverka.py` |
@@ -38,7 +40,7 @@
 3. Ошиблись — урок в `uroki.pl`: думали, вышло, правило. Старые уроки не правим.
 4. Тест рядом: `<тема>_test.pl`, с примером и контрпримером. Строка в таблице выше.
 
-Проверка: `swipl -g run_tests -t halt kolybel/osminog_glm_test.pl` и так же `kolybel/osminog_alisa_test.pl`, `kolybel/yandeks_studio_test.pl`, `kolybel/yandeks_oblako_test.pl`, `kolybel/yandeks_disk_test.pl`, `kolybel/sourcecraft_test.pl`, `kolybel/reshenie_test.pl`, `kolybel/resheniya_test.pl`, `kolybel/osminog_zhivoj_test.pl`
+Проверка: `swipl -g run_tests -t halt kolybel/osminog_glm_test.pl` и так же `kolybel/osminog_alisa_test.pl`, `kolybel/yandeks_studio_test.pl`, `kolybel/yandeks_360_test.pl`, `kolybel/yandeks_uchitelyu_test.pl`, `kolybel/yandeks_oblako_test.pl`, `kolybel/yandeks_disk_test.pl`, `kolybel/sourcecraft_test.pl`, `kolybel/reshenie_test.pl`, `kolybel/resheniya_test.pl`, `kolybel/osminog_zhivoj_test.pl`
 
 **Решения, перед вопросом учителю** (из корня репозитория, SWI-Prolog не нужен):
 1. `python3 -I kolybel/iskat.py "вопрос своими словами"` - сначала прочитанное раньше, потом места в файлах. Не нашла - это 0, а не «не решали»: чатов программа не видит.
