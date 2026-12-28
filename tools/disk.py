@@ -13,6 +13,8 @@
   python3 -I tools/disk.py najti ПУТЬ СТОЛБЕЦ ЗНАЧЕНИЕ НУЖНЫЙ   найти строку, показать её другую ячейку
   python3 -I tools/disk.py zapisat ПУТЬ СТОЛБЕЦ ЗНАЧЕНИЕ НУЖНЫЙ НОВОЕ   изменить ячейку и вернуть файл
   python3 -I tools/disk.py krug [ПУТЬ]                          проба всего круга на выдуманных данных
+Школьный Диск: первым словом --shkola, например: python3 -I tools/disk.py --shkola token. Токен у него свой,
+YANDEX_DISK_TOKEN_SHKOLA: без этого слова программа ходит только на личный Диск.
 Код выхода: 0 — сделано и проверено, 1 — отказ, 2 — нет токена, openpyxl или неверный вызов."""
 import getpass
 import io
@@ -30,7 +32,8 @@ import ii  # noqa: E402
 # === Данные ===
 API = 'https://cloud-api.yandex.net/v1/disk'
 HOZYAEVA = ('.yandex.net', '.yandex.ru')     # чьим ссылкам загрузки и скачивания верим
-TOKEN, TAJMAUT = 'YANDEX_DISK_TOKEN', 60
+LICHNYJ, SHKOLNYJ, TAJMAUT = 'YANDEX_DISK_TOKEN', 'YANDEX_DISK_TOKEN_SHKOLA', 60
+TOKEN = LICHNYJ     # чей Диск сейчас; меняет только main по слову --shkola
 BEDY = {401: 'токен не принят: получить новый', 403: 'нет права или мало места', 404: 'такого пути нет',
         409: 'уже есть или нет папки над ним', 413: 'файл велик', 423: 'Диск только для чтения: подождать',
         429: 'слишком часто: подождать', 503: 'сервис занят: повторить', 507: 'нет места'}
@@ -285,13 +288,16 @@ DELA = {
 
 # main: слово и его доводы → код выхода
 def main(argv):
+    global TOKEN
+    shkola = argv[:1] == ['--shkola']
+    TOKEN, argv = (SHKOLNYJ, argv[1:]) if shkola else (LICHNYJ, argv)
     delo = DELA.get(argv[0]) if argv else None
     kod = 0
     try:
         if delo is None or not delo[0] <= len(argv) - 1 <= delo[1]:
             raise Nechem('вызов неверен:\n' + __doc__)
         delo[2](*argv[1:])
-        print('ГОТОВО')
+        print('ГОТОВО: школьный Диск' if shkola else 'ГОТОВО')
     except Otkaz as e:
         print('ОТКАЗ:', e)
         kod = e.vyhod

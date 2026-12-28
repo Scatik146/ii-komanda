@@ -177,6 +177,15 @@ class Krug(unittest.TestCase):
             self.assertEqual(stat.S_IMODE(fajl.stat().st_mode), 0o600)
         self.assertNotIn(disk.TOKEN, os.environ)
 
+    def test_shkolnyj_i_lichnyj_ne_putayutsya(self):
+        Disk.papki.add('app:/')
+        self.klyuch = {disk.SHKOLNYJ: SEKRET}
+        self.assertEqual(self.zapusk('--shkola', 'spisok')[0], 0)
+        self.assertEqual(self.zapusk('spisok')[0], 2)
+        self.klyuch = {disk.LICHNYJ: SEKRET}
+        self.assertEqual(self.zapusk('--shkola', 'spisok')[0], 2)
+        self.assertEqual(self.zapusk('spisok')[0], 0)
+
     def test_vyzov(self):
         self.assertEqual(self.zapusk('udalit', 'x')[0], 2)
 
