@@ -7,7 +7,7 @@
 > Правило (25.11, аудит лимита): сверху — не больше трёх блоков сессий, по 2–3 строки; старые блоки переносить в `komanda/arhiv/SOSTOYANIE-arhiv.md`. Файл — не больше страницы.
 
 ## Документация Яндекса прочитана - 28.12 03:26 (Claude Opus, ночной чат)
-**Сделано:** шесть баз в `kolybel/` (`yandeks_studio`, `yandeks_oblako`, `yandeks_disk`, `yandeks_360`, `yandeks_uchitelyu`, `sourcecraft`), пять уроков, обзор: `zadaniya/proverki/dokumentaciya-yandeksa/OBZOR.md`. Тесты на настоящем SWI-Prolog прошли: 119 из 119 (запустил автор). Сами страницы прочитаны, не пробованы - 0. Выделенные инстансы отключены 15.11; Контест жив, в нём есть КуМир.
+**Сделано:** шесть баз в `kolybel/` (`yandeks_studio`, `yandeks_oblako`, `yandeks_disk`, `yandeks_360`, `yandeks_uchitelyu`, `sourcecraft`), пять уроков, обзор: `zadaniya/proverki/dokumentaciya-yandeksa/OBZOR.md`. Тесты на настоящем SWI-Prolog прошли: 145 из 145 (запустил автор). Сами страницы прочитаны, не пробованы - 0. Выделенные инстансы отключены 15.11; Контест жив, в нём есть КуМир.
 **Следующий шаг:** обновить узел `dok_yandeksa` в дереве (он есть с 03:04, нужен клон drakon-graf); из SourceCraft не прочитаны REST API, Sites, зеркала; ответы автора на три вопроса обзора.
 
 ## Алиса - щупальце Ксандры: обёртка принята - 28.12 02:21 (Claude Opus, экономная сессия + ОЧ)
