@@ -1,5 +1,5 @@
 {
-  "_kommentarij": "Роли → порядок моделей (первая — по умолчанию, дальше — замена). Решение 14.11: всё через Яндекс, один ключ YANDEX_API_KEY + каталог YANDEX_FOLDER_ID (сами значения — в ~/.ii-komanda.env). Адреса моделей — из прогона klyuchi 14.11 (ii-py/klyuchi-2026-11-14.md). GLM — вручную через учителя (команда ekspertiza). rassuzhdenie: true — у модели рассуждение включено по умолчанию: скрипт даёт больше токенов и убирает рассуждение из ответа. telo_dop — добавки в тело запроса; параметр выключения рассуждения у Яндекса не сверен — не знаю, надо проверить, поэтому пусто.",
+  "_kommentarij": "Роли → порядок моделей (первая — по умолчанию, дальше — замена). Решение 14.11: всё через Яндекс, один ключ YANDEX_API_KEY + каталог YANDEX_FOLDER_ID (сами значения — в ~/.ii-komanda.env). Адреса моделей — из прогона klyuchi 14.11 (ii-py/klyuchi-2026-11-14.md). GLM — вручную через учителя (команда ekspertiza). rassuzhdenie: true — у модели рассуждение включено по умолчанию: скрипт даёт больше токенов и убирает рассуждение из ответа. Заголовок x-data-logging-enabled: false — Яндекс не хранит запросы и не учит на них модели (автор 28.12). Qwen3.6 отключают 29.01.2027, поэтому qwen — это Qwen4 35B (автор 28.12); вживую не пробовали. telo_dop — добавки в тело запроса; параметр выключения рассуждения у Яндекса не сверен — не знаю, надо проверить, поэтому пусто.",
   "roli": {
     "kanva": ["deepseek", "qwen"],
     "prilozhenie": ["qwen", "deepseek"],
@@ -14,19 +14,19 @@
       "adres": "https://ai.api.cloud.yandex.net/v1",
       "model": "gpt://{YANDEX_FOLDER_ID}/aliceai-llm/latest",
       "klyuch": "YANDEX_API_KEY",
-      "zagolovki": {"OpenAI-Project": "{YANDEX_FOLDER_ID}"}
+      "zagolovki": {"OpenAI-Project": "{YANDEX_FOLDER_ID}", "x-data-logging-enabled": "false"}
     },
     "alisa_flash": {
       "adres": "https://ai.api.cloud.yandex.net/v1",
       "model": "gpt://{YANDEX_FOLDER_ID}/aliceai-llm-flash/latest",
       "klyuch": "YANDEX_API_KEY",
-      "zagolovki": {"OpenAI-Project": "{YANDEX_FOLDER_ID}"}
+      "zagolovki": {"OpenAI-Project": "{YANDEX_FOLDER_ID}", "x-data-logging-enabled": "false"}
     },
     "deepseek": {
       "adres": "https://ai.api.cloud.yandex.net/v1",
       "model": "gpt://{YANDEX_FOLDER_ID}/deepseek-v4.1-flash/latest",
       "klyuch": "YANDEX_API_KEY",
-      "zagolovki": {"OpenAI-Project": "{YANDEX_FOLDER_ID}"},
+      "zagolovki": {"OpenAI-Project": "{YANDEX_FOLDER_ID}", "x-data-logging-enabled": "false"},
       "rassuzhdenie": true,
       "max_tokens": 48000,
       "tajmaut": 900,
@@ -34,9 +34,9 @@
     },
     "qwen": {
       "adres": "https://ai.api.cloud.yandex.net/v1",
-      "model": "gpt://{YANDEX_FOLDER_ID}/qwen3.6-35b-a3b/latest",
+      "model": "gpt://{YANDEX_FOLDER_ID}/qwen4-35b-a3b/latest",
       "klyuch": "YANDEX_API_KEY",
-      "zagolovki": {"OpenAI-Project": "{YANDEX_FOLDER_ID}"},
+      "zagolovki": {"OpenAI-Project": "{YANDEX_FOLDER_ID}", "x-data-logging-enabled": "false"},
       "rassuzhdenie": true,
       "max_tokens": 32000,
       "telo_dop": {}
