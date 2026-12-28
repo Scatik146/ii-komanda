@@ -1421,6 +1421,32 @@
    }
   },
   {
+   "id": "dok_yandeksa",
+   "roditel": "kolybel",
+   "status": "в_работе",
+   "nazvanie": "Документация Яндекса и SourceCraft в базу знаний",
+   "ostanovilis": "28.12: кабинет AI Studio просмотрен, задание — komanda/vstavka/den/2026-12-28/04-dokumentaciya-yandeksa.md",
+   "ne_zakryto": [
+    "базы знаний, уроки Ксандре и обзор: AI Studio, SourceCraft, Диск, Yandex Cloud"
+   ],
+   "istochniki": [],
+   "pometki": [],
+   "opiraetsya": [],
+   "istoriya": [
+    [
+     "2026-12-28",
+     "идея",
+     "Изучить всю документацию Яндекса и собрать то, что пригодится для наших приложений"
+    ]
+   ],
+   "provereno": {
+    "trit": "не_знаю",
+    "pochemu": [
+     "№ 46: нет своего источника"
+    ]
+   }
+  },
+  {
    "id": "blok_udivleniya",
    "roditel": "ii_komanda",
    "status": "в_работе",
