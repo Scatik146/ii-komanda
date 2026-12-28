@@ -99,6 +99,7 @@ python tools\test_koda.py ..\teacher-workpad\docs\komanda\zadaniya\<задани
 - `server-klyuchi.sh` — Сервер команды (WSL): перенос файла ключей .ii-komanda.env с диска Windows в домашнюю папку Linux.
 - `server-nuzhno.sh` — Сервер команды (WSL): чего не хватает скриптам и «колыбели»; `--ustanovit` — поставить (sudo).
 - `server-proverka.sh` — Сервер команды (WSL Ubuntu): проверка шагов 7–11 инструкции Алисы и сводка «Для Марьям».
+- `testy-prolog.sh` (sh) — все тесты `kolybel/*_test.pl` настоящим SWI-Prolog; код 0 — прошли, 1 — упали, 2 — запустить нечем или проверка слепая. Для сервера и для сборки SourceCraft.
 - `sajt-sc.mjs` (node) — копия собранного сайта для SourceCraft: наши ссылки GitHub → SourceCraft, замок против утечек (код 1); тест `sajt-sc.test.mjs`. Подключён: календарь (Actions). Образец — drakon-graf `tools/site.mjs`.
 - `otpravit.py` — замок на отправку для ii-komanda и memory_maryam_ai: свежее, личное и время, проверки, отправка, сверка с GitHub; `python3 -I tools/otpravit.py "что сделано" [новые файлы]`. Рядом нужны копии `memory_maryam_ai` и, если менялись `resheniya.pl` или дерево, `drakon-graf`. Проверяли GLM (069) и DeepSeek (071), автор принял 27.12 03:47: отправлять в эти два репозитория им, а не `git push`.
 - `otpravit_proverka.py` — его пробы на временных репозиториях; `--polomki` — сломать замок по одному условию (минут семь), `--pokazat` — что видит человек. Живая проба: `bash tools/otpravit-zhivaya-proba.sh`.

@@ -1,0 +1,25 @@
+# Сборка SourceCraft: тесты библиотеки Ксандры настоящим SWI-Prolog (автор 28.12: «Начни с SourceCraft»).
+# Правим на GitHub, сюда файл приходит зеркалом. Запуск - когда меняются базы, книга или сама проверка; ещё - кнопкой.
+# Денег не просит: 1000 минут в месяц на подписке Free. Секретов и доступа в облако здесь нет.
+on:
+  push:
+    - workflows: [testy-prolog]
+      filter:
+        branches: [main]
+        paths:
+          - "kolybel/**"
+          - "logika/kniga/prolog/**"
+          - "tools/testy-prolog.sh"
+          - ".sourcecraft/ci.yaml"
+
+workflows:
+  testy-prolog:
+    tasks:
+      - name: ksandra
+        cubes:
+          - name: swi-prolog
+            image: swipl:11.0.4
+            env:
+              LANG: C.UTF-8
+            script:
+              - sh tools/testy-prolog.sh

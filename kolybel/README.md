@@ -42,6 +42,8 @@
 
 Проверка: `swipl -g run_tests -t halt kolybel/osminog_glm_test.pl` и так же `kolybel/osminog_alisa_test.pl`, `kolybel/yandeks_studio_test.pl`, `kolybel/yandeks_360_test.pl`, `kolybel/yandeks_uchitelyu_test.pl`, `kolybel/yandeks_oblako_test.pl`, `kolybel/yandeks_disk_test.pl`, `kolybel/sourcecraft_test.pl`, `kolybel/reshenie_test.pl`, `kolybel/resheniya_test.pl`, `kolybel/osminog_zhivoj_test.pl`
 
+**Все тесты сразу:** `sh tools/testy-prolog.sh` из корня - та же команда, что в сборке SourceCraft (`.sourcecraft/ci.yaml`). Сначала проверяет, что умеет ловить поломку.
+
 **Решения, перед вопросом учителю** (из корня репозитория, SWI-Prolog не нужен):
 1. `python3 -I kolybel/iskat.py "вопрос своими словами"` - сначала прочитанное раньше, потом места в файлах. Не нашла - это 0, а не «не решали»: чатов программа не видит.
    Сначала программа называет тему, репозиторий и ветку. Нужны клоны рядом с ii-komanda (или в `scatik146/`); чего нет, скажет строкой «НЕ ИСКАЛА» с готовой командой. Клон **внутри** ii-komanda не читается: «НЕ ЧИТАЛА». Папки мимо полок и файлы не `.md` названы строкой «НЕ СМОТРЕЛА» - там искать самой. Тему не узнала, а место нашлось - сразу `--tema "слово" полка`.
