@@ -1,6 +1,7 @@
 % yandeks_studio.pl - что Ксандра прочитала о Yandex AI Studio: инстансы, адреса, пределы, цены, голос, перевод, картинки, агенты. Только ЗНАНИЯ: без !, ->, assert/retract.
 % Модели, их цены, поиск и отказы - в osminog_alisa.pl: здесь подключены, а не переписаны.
-% Прочитано 28.12.2026 через чтеца страниц: он отдаёт пересказ с цитатами, часть страниц - сохранённые копии. Поэтому трит 0, у нас не пробовано ничего.
+% Прочитано 28.12.2026 чтецом страниц, в тот же день сверено с подлинником живым браузером: цены, пределы, модели, голоса, поля. Разошёлся один предел - одновременные запросы.
+% У нас не пробовано ничего, поэтому трит 0. Опись страниц - PROCHITANO-studio.md.
 % Уверенность - трит: 1 - сработало у нас; 0 - прочитали; -1 - хозяин сервиса сказал «нет».
 % Примеры и контрпримеры - yandeks_studio_test.pl (номера в строках «пример:»).
 
@@ -10,46 +11,54 @@
 % === Откуда знаем ===
 % студия_источник: имя, место, от какого дня копия (живая - прочитана 28.12.2026; не_названа - чтец дня не сказал). пример: 1.
 студия_источник(ст_отключения, 'https://aistudio.yandex.ru/ru/docs/ai-studio/release-notes/deprecations', живая).
-студия_источник(ст_модели, 'https://aistudio.yandex.ru/ru/docs/ai-studio/concepts/generation/models', '2026-10-27').
+студия_источник(ст_модели, 'https://aistudio.yandex.ru/ru/docs/ai-studio/concepts/generation/models', живая).
 студия_источник(ст_режимы, 'https://aistudio.yandex.ru/docs/ru/ai-studio/concepts/generation/', живая).
 студия_источник(ст_цены, 'https://aistudio.yandex.ru/docs/ru/ai-studio/pricing.html', живая).
-студия_источник(ст_пределы, 'https://aistudio.yandex.ru/ru/docs/ai-studio/concepts/limits', '2026-10-26').
-студия_источник(ст_ответ, 'https://aistudio.yandex.ru/ru/docs/ai-studio/api/Responses/createResponse', '2026-10-14').
+студия_источник(ст_пределы, 'https://aistudio.yandex.ru/ru/docs/ai-studio/concepts/limits', живая).
+студия_источник(ст_ответ, 'https://aistudio.yandex.ru/ru/docs/ai-studio/api/Responses/createResponse', живая).
 студия_источник(ст_отмена, 'https://aistudio.yandex.ru/ru/docs/ai-studio/api/Responses/cancelResponse', не_названа).
 студия_источник(ст_фон, 'https://aistudio.yandex.ru/ru/docs/ai-studio/operations/generation/background-request', '2026-10-27').
 студия_источник(ст_файлы, 'https://aistudio.yandex.ru/ru/docs/ai-studio/api/Files/createFile', '2026-10-19').
 студия_источник(ст_индекс, 'https://aistudio.yandex.ru/ru/docs/ai-studio/api/Vector-stores/createVectorStore', '2026-10-12').
 студия_источник(ст_поиск_в_индексе, 'https://aistudio.yandex.ru/ru/docs/ai-studio/operations/agents/vectorstore-search', не_названа).
 студия_источник(ст_о_индексах, 'https://aistudio.yandex.ru/ru/docs/ai-studio/concepts/search/vectorstore', '2026-10-12').
-студия_источник(ст_эмбеддинги, 'https://aistudio.yandex.ru/ru/docs/ai-studio/concepts/embeddings', '2026-10-19').
+студия_источник(ст_эмбеддинги, 'https://aistudio.yandex.ru/ru/docs/ai-studio/concepts/embeddings', живая).
 студия_источник(ст_картинки, 'https://aistudio.yandex.ru/ru/docs/ai-studio/api/Images/createImage', '2026-10-13').
-студия_источник(ст_языки_перевода, 'https://aistudio.yandex.ru/en/docs/translate/concepts/supported-languages', '2026-10-27').
+студия_источник(ст_языки_перевода, 'https://aistudio.yandex.ru/en/docs/translate/concepts/supported-languages', живая).
 студия_источник(ст_список_языков, 'https://aistudio.yandex.ru/ru/docs/translate/api-ref/Translation/listLanguages', '2026-10-14').
 студия_источник(ст_перевод, 'https://aistudio.yandex.ru/ru/docs/translate/api-ref/Translation/translate', '2026-10-24').
-студия_источник(ст_ocr, 'https://aistudio.yandex.ru/ru/docs/vision/ocr/api-ref/TextRecognition/recognize', '2026-10-27').
-студия_источник(ст_модели_ocr, 'https://aistudio.yandex.ru/ru/docs/vision/concepts/ocr/models', '2026-10-22').
+студия_источник(ст_ocr, 'https://aistudio.yandex.ru/ru/docs/vision/ocr/api-ref/TextRecognition/recognize', живая).
+студия_источник(ст_модели_ocr, 'https://aistudio.yandex.ru/ru/docs/vision/concepts/ocr/models', живая).
 студия_источник(ст_синтез, 'https://aistudio.yandex.ru/ru/docs/speechkit/tts/api/tts-v3-rest', '2026-10-25').
-студия_источник(ст_голоса, 'https://aistudio.yandex.ru/ru/docs/speechkit/tts/voices', '2026-10-27').
-студия_источник(ст_разметка, 'https://aistudio.yandex.ru/ru/docs/speechkit/tts/markup/tts-markup', '2026-10-27').
-студия_источник(ст_пределы_речи, 'https://aistudio.yandex.ru/ru/docs/speechkit/concepts/limits', '2026-10-24').
+студия_источник(ст_голоса, 'https://aistudio.yandex.ru/ru/docs/speechkit/tts/voices', живая).
+студия_источник(ст_разметка, 'https://aistudio.yandex.ru/ru/docs/speechkit/tts/markup/tts-markup', живая).
+студия_источник(ст_пределы_речи, 'https://aistudio.yandex.ru/ru/docs/speechkit/concepts/limits', живая).
 студия_источник(ст_языки_речи, 'https://aistudio.yandex.ru/ru/docs/speechkit/stt/models', '2026-10-27').
-студия_источник(ст_дикторы, 'https://aistudio.yandex.ru/ru/docs/speechkit/stt/speaker-labeling', '2026-10-27').
+студия_источник(ст_дикторы, 'https://aistudio.yandex.ru/ru/docs/speechkit/stt/speaker-labeling', живая).
 студия_источник(ст_живой_голос, 'https://aistudio.yandex.ru/ru/docs/ai-studio/operations/agents/create-voice-agent', '2026-10-20').
 студия_источник(ст_агенты, 'https://aistudio.yandex.ru/ru/docs/ai-studio/concepts/agents/text-agents', '2026-10-18').
-студия_источник(ст_виджет, 'https://aistudio.yandex.ru/ru/docs/ai-studio/operations/agents/publish-agent-widget', '2026-10-08').
-студия_источник(ст_навыки, 'https://aistudio.yandex.ru/ru/docs/ai-studio/concepts/agents/skills', '2026-10-08').
+студия_источник(ст_виджет, 'https://aistudio.yandex.ru/ru/docs/ai-studio/operations/agents/publish-agent-widget', живая).
+студия_источник(ст_навыки, 'https://aistudio.yandex.ru/ru/docs/ai-studio/concepts/agents/skills', живая).
 студия_источник(ст_инструменты, 'https://aistudio.yandex.ru/ru/docs/ai-studio/concepts/agents/tools/', '2026-10-27').
 студия_источник(ст_mcp, 'https://aistudio.yandex.ru/ru/docs/ai-studio/concepts/mcp-hub/', '2026-10-24').
 студия_источник(ст_процессы, 'https://aistudio.yandex.ru/ru/docs/ai-studio/quickstart/workflows', '2026-10-22').
-студия_источник(ст_таймер, 'https://aistudio.yandex.ru/ru/docs/ai-studio/operations/workflows/execution/start-by-timer', '2026-10-22').
-студия_источник(ст_ключ, 'https://aistudio.yandex.ru/ru/docs/ai-studio/operations/get-api-key', '2026-10-27').
+студия_источник(ст_таймер, 'https://aistudio.yandex.ru/ru/docs/ai-studio/operations/workflows/execution/start-by-timer', живая).
+студия_источник(ст_ключ, 'https://aistudio.yandex.ru/ru/docs/ai-studio/operations/get-api-key', живая).
 студия_источник(ст_роли, 'https://aistudio.yandex.ru/ru/docs/ai-studio/security/', '2026-10-27').
-студия_источник(ст_sdk, 'https://aistudio.yandex.ru/ru/docs/ai-studio/sdk/', '2026-10-09').
-студия_источник(ст_цены_речи, 'https://aistudio.yandex.ru/ru/docs/speechkit/pricing', '2026-10-27').
+студия_источник(ст_sdk, 'https://aistudio.yandex.ru/ru/docs/ai-studio/sdk/', живая).
+студия_источник(ст_цены_речи, 'https://aistudio.yandex.ru/ru/docs/speechkit/pricing', живая).
 студия_источник(ст_ocr_потом, 'https://aistudio.yandex.ru/ru/docs/vision/ocr/api-ref/TextRecognitionAsync/recognize', '2026-10-26').
 студия_источник(ст_ocr_забрать, 'https://aistudio.yandex.ru/ru/docs/vision/ocr/api-ref/TextRecognitionAsync/getRecognition', '2026-10-26').
 студия_источник(ст_файл_речи, 'https://aistudio.yandex.ru/ru/docs/speechkit/stt-v3/api-ref/grpc/AsyncRecognizer/recognizeFile', '2026-10-22').
-студия_источник(ст_цены_поиска, 'https://aistudio.yandex.ru/ru/docs/search-api/pricing', '2026-10-27').
+студия_источник(ст_цены_поиска, 'https://aistudio.yandex.ru/ru/docs/search-api/pricing', живая).
+студия_источник(ст_условия_ии, 'https://yandex.ru/legal/yagpt_termsofuse/ru/', живая).
+студия_источник(ст_условия_студии, 'https://yandex.ru/legal/cloud_terms_yandex_ai_studio/ru/', живая).    % редакция от 23.12.2026
+студия_источник(ст_модерация, 'https://aistudio.yandex.ru/ru/docs/ai-studio/concepts/security/guardrails', живая).
+студия_источник(ст_хранение, 'https://aistudio.yandex.ru/ru/docs/ai-studio/concepts/security/data-storage', живая).
+студия_источник(ст_процесс, 'https://aistudio.yandex.ru/ru/docs/ai-studio/concepts/workflows/workflow', живая).
+студия_источник(ст_cron, 'https://aistudio.yandex.ru/ru/docs/ai-studio/concepts/workflows/cron', живая).
+студия_источник(ст_процесс_диск, 'https://aistudio.yandex.ru/ru/docs/ai-studio/concepts/workflows/yawl/integration/disk', живая).
+студия_источник(ст_процесс_форма, 'https://aistudio.yandex.ru/ru/docs/ai-studio/operations/workflows/execution/start-by-yandex-forms', живая).
 студия_источник(ст_условия_алисы, 'https://yandex.ru/legal/alice_chat/ru/', '2026-10-26').
 студия_источник(ст_кабинет, 'komanda/vstavka/den/2026-12-28/04-kabinet-instansy.md', живая).
 
@@ -98,7 +107,7 @@
 
 % === Сколько можно ===
 % студия_предел: дело, чего, сколько, источник. пример: 9; контрпример: 10.
-студия_предел(сразу, одновременных_запросов, 2, ст_пределы).           % «при потреблении без подписки»
+студия_предел(сразу, одновременных_запросов, 10, ст_пределы).          % «при потреблении без подписки»; в октябрьской копии было 2
 студия_предел(сразу, минут_ждать, 15, ст_пределы).
 студия_предел(фоном, часов_на_ответ, 2, ст_пределы).
 студия_предел(отложенно, суток_хранят_ответ, 3, ст_пределы).
@@ -256,9 +265,11 @@
 % === Дети ===
 % ученикам: что, трит, почему, источник. пример: 20; контрпример: 21.
 % Условия приложения Алисы 1.7: несовершеннолетним - с ведома и согласия законного представителя и под его контролем.
-% Условия для API (yandex.ru/legal/yagpt_termsofuse) не открылись: поэтому 0, а не 1.
+% Условия ИИ Яндекса 4.3: несовершеннолетним нельзя, если условия отдельного сервиса не говорят иного (тогда - с согласия родителей).
+% Условия AI Studio от 23.12.2026 о возрасте молчат, значит, работает общий запрет. Это моё чтение, а не ответ юриста.
 ученикам(алиса_приложение, 0, 'нужно согласие родителей', ст_условия_алисы).
-ученикам(виджет_на_сайте, 0, 'о возрасте на странице ни слова, условия не прочитаны', ст_виджет).
+ученикам(виджет_на_сайте, -1, 'условия ИИ Яндекса 4.3: несовершеннолетним нельзя', ст_условия_ии).
+ученикам(модель_по_api, -1, 'условия ИИ Яндекса 4.3: несовершеннолетним нельзя', ст_условия_ии).
 
 % показать_ученикам: наружу выходит только 1. пример: 20.
 показать_ученикам(Что) :-
@@ -283,6 +294,44 @@
 студия_роль(ocr, 'ai.vision.user').
 студия_роль(озвучка, 'ai.speechkit-tts.user').
 студия_роль(распознавание, 'ai.speechkit-stt.user').
+
+% === Модерация ===
+% модерация: о чём, что. Источник - ст_модерация. пример: 30.
+модерация(модели_яндекса, 'системное правило включено само').
+модерация(открытые_модели, 'системное правило выключено: DeepSeek, Qwen, GLM').
+модерация(картинки, 'выключить нельзя').
+модерация(своё_правило, 'снимает системное; отвечаем тогда мы').
+модерация(признак, 'status: incomplete, reason: content_filter; такой ответ нельзя брать в previous_response_id').
+
+% === Что хранят ===
+% хранят: что, сколько суток, как не хранить. Источник - ст_хранение. пример: 31.
+хранят(ответ_responses, 30, 'store: false').
+хранят(разговор_conversations, 365, 'удалить самим').
+хранят(отложенный_ответ, 3, 'нельзя').
+хранят(распознанное, 3, 'нельзя').
+
+% запросы_учат_модель: да, пока не сказано иначе. Источник - ст_условия_студии, 5.4.1 и 5.6. пример: 32.
+% С заголовком запрос не хранят и не учат на нём. tools/yandeks.py заголовок шлёт.
+запросы_учат_модель(без_заголовка, да).
+запросы_учат_модель('x-data-logging-enabled: false', нет).
+
+% === Процессы: чем запустить и что умеют ===
+% запуск_процесса: чем, что нужно, источник. пример: 33.
+запуск_процесса(время, 'cron из шести полей, время UTC, если не назван пояс', ст_cron).
+запуск_процесса(яндекс_форма, 'токен OAuth и номер организации', ст_процесс_форма).
+% процесс_предел: чего, сколько. Источник - ст_пределы. пример: 34; контрпример: 34.
+процесс_предел(процессов_в_облаке, 30).
+процесс_предел(минут_на_шаг, 10).
+процесс_предел(часов_на_запуск, 48).
+процесс_предел(мегабайт_на_шаг, 2).
+% процесс_с_диском: что умеет шаг Disk. Источник - ст_процесс_диск. Токен OAuth лежит в шаге.
+процесс_с_диском(записать, [text, json, binary]).
+процесс_с_диском(скачать, [text, binary, json, csv, excel]).
+
+% === Чего не знаем ===
+% студия_не_прочитано: тема. Ответ - узнать. пример: 35.
+студия_не_прочитано(цена_math_markdown).                      % на живой странице цен этого вида нет
+студия_не_прочитано(разрешат_ли_с_согласия_родителей).        % для AI Studio спросить поддержку Яндекса
 
 % === Где страницы спорят ===
 % спор_страниц: о чём, одна говорит, другая говорит. Спор - это 0: спросить сервис. пример: 24.

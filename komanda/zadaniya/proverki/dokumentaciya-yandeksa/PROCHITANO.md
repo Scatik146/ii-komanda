@@ -8,6 +8,8 @@
 
 ## AI Studio
 
+**28.12, живым браузером:** опись - [PROCHITANO-studio.md](PROCHITANO-studio.md). Ниже - то, что читали раньше.
+
 - https://aistudio.yandex.ru/ru/docs/ai-studio/release-notes/deprecations (живая)
 - https://aistudio.yandex.ru/ru/docs/ai-studio/concepts/generation/models (2026-10-27)
 - https://aistudio.yandex.ru/docs/ru/ai-studio/concepts/generation/ (живая)
@@ -153,7 +155,6 @@
 |---|---|
 | https://yandex.ru/dev/disk-api/doc/ru/llms.txt | ошибка; документация Диска теперь на https://yandex.ru/dev/yandex-360/disk/rest/ru/ |
 | https://github.com/yandex-cloud/docs | репозиторий не подключён к сессии, `add_repo` нет; облако читала на сайте |
-| https://yandex.ru/legal/yagpt_termsofuse/ru/ | ошибка: **условия для моделей по API, дети и личные данные - не знаем** |
 | https://yandex.ru/dev/dialogs/alice/doc/ru/requirements.html | ошибка |
 | https://yandex.ru/dev/mystem/, https://yandex.ru/dev/dictionary/ | ошибка; вместо Словаря открылась обратная связь |
 | Кабинет Учебника, https://360.yandex.ru | «версия браузера устарела» |
@@ -167,7 +168,7 @@
 
 ## Не прочитано: остальное
 
-- AI Studio: правила модерации (в меню без ссылки), цена OCR `math-markdown` (на странице цен её нет), справочник Workflows целиком.
+- AI Studio: цена OCR `math-markdown` - на живой странице цен её тоже нет; остальное - в описи [PROCHITANO-studio.md](PROCHITANO-studio.md).
 - SourceCraft: поля ответов REST API; остальное - в описи [PROCHITANO-sourcecraft.md](PROCHITANO-sourcecraft.md).
 - Яндекс 360: полный справочник API Вики, плагины редактора, ввоз .ics.
 - Контест: устройство ZIP задачи, список методов API, как работает поиск похожих решений.
