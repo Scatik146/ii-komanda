@@ -49,6 +49,8 @@
 
 ## SourceCraft
 
+**28.12, живым браузером:** опись всех 908 страниц - [PROCHITANO-sourcecraft.md](PROCHITANO-sourcecraft.md). Прежняя запись «сайт закрыт от автоматов» была неверна: `robots.txt` закрывает кабинет, а документация перечислена в карте сайта. Ниже - то, что читали раньше.
+
 - https://yandex.cloud/en/docs/tutorials/serverless/ci-cd-sourcecraft-functions (2026-12-24)
 - https://yandex.cloud/ru/docs/tutorials/serverless/ci-cd-sourcecraft-github-actions (2026-10-21)
 - https://pvs-studio.ru/ru/docs/manual/7186/ (2026-02-17)
@@ -149,7 +151,6 @@
 
 | Что | Почему |
 |---|---|
-| Документация SourceCraft, `sourcecraft.dev/portal/docs` | сайт закрыт от автоматов (robots.txt); зеркала той же документации нарочно не открывала. **Четыре страницы есть:** автор 28.12 открыл сам и прислал текстом - пределы, сборка, цены, программа `src`. Адреса - в `kolybel/sourcecraft.pl`; пустые клетки таблицы цен не толковала |
 | https://yandex.ru/dev/disk-api/doc/ru/llms.txt | ошибка; документация Диска теперь на https://yandex.ru/dev/yandex-360/disk/rest/ru/ |
 | https://github.com/yandex-cloud/docs | репозиторий не подключён к сессии, `add_repo` нет; облако читала на сайте |
 | https://yandex.ru/legal/yagpt_termsofuse/ru/ | ошибка: **условия для моделей по API, дети и личные данные - не знаем** |
@@ -167,7 +168,7 @@
 ## Не прочитано: остальное
 
 - AI Studio: правила модерации (в меню без ссылки), цена OCR `math-markdown` (на странице цен её нет), справочник Workflows целиком.
-- SourceCraft: REST API, устройство Sites, включение зеркала.
+- SourceCraft: поля ответов REST API; остальное - в описи [PROCHITANO-sourcecraft.md](PROCHITANO-sourcecraft.md).
 - Яндекс 360: полный справочник API Вики, плагины редактора, ввоз .ics.
 - Контест: устройство ZIP задачи, список методов API, как работает поиск похожих решений.
 - Yandex Cloud: цены остальных баз данных, как закрыть открытую функцию, лицензия документации.
