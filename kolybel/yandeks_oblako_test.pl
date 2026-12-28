@@ -73,4 +73,6 @@ test(час_mysql_как_на_странице) :- база_в_месяц(mysql,
 test(postgresql_считают_одинаково) :- база_в_месяц(postgresql, 2, 8, А), postgresql_в_месяц(2, 8, Б), abs(А - Б) < 0.01.
 % 13
 test(функцию_можно_закрыть, nondet) :- функция_знает(закрыть_обратно, К), sub_atom(К, _, _, _, 'deny-unauthenticated-invoke').
+% 27
+test(функция_у_нас_есть, all(И == ['max-class-bot-fn'])) :- у_нас_в_облаке(cloud_functions, И, _, _).
 :- end_tests(yandeks_oblako).
