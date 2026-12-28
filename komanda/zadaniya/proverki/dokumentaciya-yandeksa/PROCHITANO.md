@@ -171,7 +171,7 @@
 
 ## Чем проверены тесты
 
-SWI-Prolog в сессии нет, `drakon-graf` с его копией не подключён, поставить пакет сеть не даёт. Тесты прогнаны маленькой заменой на Python; до этого она верно прошла готовые тесты команды: `osminog_alisa` 34, `osminog_glm` 17, `osminog_zhivoj` 15, `reshenie` 10. **Настоящим SWI-Prolog тесты ещё не запускались - 0.** На сервере, из корня репозитория:
+SWI-Prolog в сессии не было, `drakon-graf` с его копией не подключён, поставить пакет сеть не даёт. Тесты прогнаны маленькой заменой на Python; до этого она верно прошла готовые тесты команды: `osminog_alisa` 34, `osminog_glm` 17, `osminog_zhivoj` 15, `reshenie` 10. **Настоящим SWI-Prolog тесты прошли - 1:** запустил автор, вывод прислал 28.12 03:29: шесть баз - 119 из 119, `osminog_glm` - 17 из 17. Это проверка фактов и правил, а не самих страниц Яндекса: они остаются 0. Команда, из корня репозитория:
 
 ```bash
 for t in yandeks_studio sourcecraft yandeks_disk yandeks_360 yandeks_uchitelyu yandeks_oblako osminog_glm; do swipl -g run_tests -t halt kolybel/${t}_test.pl; done
