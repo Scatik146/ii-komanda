@@ -45,6 +45,10 @@
 студия_источник(ст_ключ, 'https://aistudio.yandex.ru/ru/docs/ai-studio/operations/get-api-key', '2026-10-27').
 студия_источник(ст_роли, 'https://aistudio.yandex.ru/ru/docs/ai-studio/security/', '2026-10-27').
 студия_источник(ст_sdk, 'https://aistudio.yandex.ru/ru/docs/ai-studio/sdk/', '2026-10-09').
+студия_источник(ст_цены_речи, 'https://aistudio.yandex.ru/ru/docs/speechkit/pricing', '2026-10-27').
+студия_источник(ст_ocr_потом, 'https://aistudio.yandex.ru/ru/docs/vision/ocr/api-ref/TextRecognitionAsync/recognize', '2026-10-26').
+студия_источник(ст_ocr_забрать, 'https://aistudio.yandex.ru/ru/docs/vision/ocr/api-ref/TextRecognitionAsync/getRecognition', '2026-10-26').
+студия_источник(ст_файл_речи, 'https://aistudio.yandex.ru/ru/docs/speechkit/stt-v3/api-ref/grpc/AsyncRecognizer/recognizeFile', '2026-10-22').
 студия_источник(ст_цены_поиска, 'https://aistudio.yandex.ru/ru/docs/search-api/pricing', '2026-10-27').
 студия_источник(ст_условия_алисы, 'https://yandex.ru/legal/alice_chat/ru/', '2026-10-26').
 студия_источник(ст_кабинет, 'komanda/vstavka/den/2026-12-28/04-kabinet-instansy.md', живая).
@@ -86,6 +90,9 @@
 студия_адрес(перевести, 'POST', 'https://translate.api.cloud.yandex.net/translate/v2/translate', 0, ст_перевод).
 студия_адрес(языки_перевода, 'POST', 'https://translate.api.cloud.yandex.net/translate/v2/languages', 0, ст_список_языков).
 студия_адрес(прочесть_картинку, 'POST', 'https://ai.api.cloud.yandex.net/ocr/v1/recognizeText', 0, ст_ocr).
+студия_адрес(прочесть_pdf_отложенно, 'POST', 'https://ai.api.cloud.yandex.net/ocr/v1/recognizeTextAsync', 0, ст_ocr_потом).
+студия_адрес(забрать_прочитанное, 'GET', 'https://ai.api.cloud.yandex.net/ocr/v1/getRecognition?operationId=', 0, ст_ocr_забрать).
+студия_адрес(распознать_запись, 'gRPC', 'stt.api.cloud.yandex.net: AsyncRecognizer.RecognizeFile', 0, ст_файл_речи).
 студия_адрес(озвучить, 'POST', 'https://tts.api.cloud.yandex.net:443/tts/v3/utteranceSynthesis', 0, ст_синтез).
 студия_адрес(говорить_вживую, 'WebSocket', 'wss://ai.api.cloud.yandex.net/v1/realtime/openai?model=gpt://{каталог}/{модель}', 0, ст_живой_голос).
 
@@ -133,6 +140,10 @@
 студия_цена(ocr_рукопись, 1.52, 1, страница, ст_цены).
 студия_цена(ocr_таблица, 1.22, 1, страница, ст_цены).
 студия_цена(перевод, 500.4, 1000000, знак, ст_цены).
+студия_цена(озвучка, 0.1626, 1, запрос, ст_цены_речи).                 % запрос - до 250 знаков
+студия_цена(озвучка_livetts, 0.25, 1, запрос, ст_цены_речи).
+студия_цена(распознавание, 0.1515, 15, секунда, ст_цены_речи).         % не меньше 15 секунд за раз
+студия_цена(распознавание_отложенно, 0.0381, 15, секунда, ст_цены_речи). % модель deferred-general
 студия_цена(выполнить_код, 0, 1, запрос, ст_цены).
 студия_цена(вызвать_mcp, 0, 1, запрос, ст_цены).
 студия_цена(процессы, 0, 1, запуск, ст_цены).                          % «на стадии Preview»: бесплатность не навсегда
@@ -143,6 +154,31 @@
 стоит(Дело, Сколько, Рублей) :-
     студия_цена(Дело, Цена, За, _, _),
     Рублей is Цена * Сколько / За.
+
+% озвучить_текст: знаков -> рублей обычным голосом: платим за каждый начатый кусок в 250 знаков. пример: 26.
+озвучить_текст(Знаков, Рублей) :-
+    Кусков is (Знаков + 249) // 250,
+    стоит(озвучка, Кусков, Рублей).
+
+% === Что держать в запросе Responses ===
+% поле_ответа: поле, что делает, что стоит само. Источник - ст_ответ. пример: 27.
+поле_ответа(store, 'хранить ответ на сервере', true).
+поле_ответа(background, 'считать фоном', false).
+поле_ответа(previous_response_id, 'продолжить прошлый ответ', нет).
+поле_ответа(max_output_tokens, 'предел ответа, не меньше 16', нет).
+поле_ответа(max_num_results, 'сколько кусков берёт file_search, 1-50', нет).
+
+% === Готовая библиотека и процессы ===
+% студия_sdk: что, значение. Источник - ст_sdk. У нас своя обёртка tools/yandeks.py: не заменяем, а подсматриваем. пример: 28.
+студия_sdk(поставить, 'pip install yandex-ai-studio-sdk').
+студия_sdk(умеет, 'модели, речь, файлы, индексы, картинки, поиск').
+студия_sdk(ключ, 'переменная YC_API_KEY').
+
+% процесс_студии: что, значение, источник. Процесс (Workflows) - шаги на языке YaWL, стадия Preview. пример: 29.
+процесс_студии(первая_строка, 'yawl: "0.1"', ст_процессы).
+процесс_студии(шаг_с_моделью, 'FoundationModelsCall, AIStudioAgent', ст_процессы).
+процесс_студии(по_времени, 'yc serverless workflow update ИМЯ --schedule-cron-expression ... --schedule-timezone Europe/Moscow', ст_таймер).
+процесс_студии(снять_время, 'yc serverless workflow update ИМЯ --remove-schedule', ст_таймер).
 
 % === Языки ===
 % язык_перевода: код, имя, трит. Источник - ст_языки_перевода; на странице 115 языков, здесь только близкие нам.

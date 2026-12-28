@@ -12,6 +12,8 @@
 т_источник(т_mcp_диск, 'https://yandex.ru/dev/yandex-360/mcp/ru/disk').
 т_источник(т_mcp_календарь, 'https://yandex.ru/dev/yandex-360/mcp/ru/calendar').
 т_источник(т_mcp_телемост, 'https://yandex.ru/dev/yandex-360/mcp/ru/telemost').
+т_источник(т_mcp_почта, 'https://yandex.ru/dev/yandex-360/mcp/ru/mail').
+т_источник(т_формы_api, 'https://yandex.ru/support/forms/ru/api-ref/access').
 т_источник(т_mcp_новость, 'https://yandex.ru/company/news/20-11-2026-02').
 т_источник(т_caldav, 'https://yandex.ru/support/yandex-360/customers/calendar/web/ru/sync/sync-mobile').
 т_источник(т_caldav_компьютер, 'https://yandex.ru/support/yandex-360/customers/calendar/web/ru/data-exchange/synchronization/sync-desktop').
@@ -113,6 +115,7 @@
 % mcp_360: что, адрес, источник. Все - предварительная версия; нужна платная подписка Яндекс 360, какая - неважно. пример: 17.
 mcp_360(диск, 'https://mcp.360.yandex.net/v1/disk/mcp', т_mcp_диск).
 mcp_360(календарь, 'https://mcp.360.yandex.net/v1/calendar/mcp', т_mcp_календарь).
+mcp_360(почта, 'https://mcp.360.yandex.net/v1/mail/mcp', т_mcp_почта).          % черновики да, отправка нет
 mcp_360(телемост, 'https://mcp.360.yandex.net/v1/telemost/mcp', т_mcp_телемост).
 mcp_360(формы, 'https://mcp.forms.yandex.net', т_формы).
 mcp_360(вики, 'https://mcp.wiki.yandex.net', т_вики_вход).
@@ -121,9 +124,17 @@ mcp_360(вики, 'https://mcp.wiki.yandex.net', т_вики_вход).
 нет_сервера_mcp(документы, 0).
 нет_сервера_mcp(таблицы, 0).
 
+% кому_api: чей API, кому открыт, трит личному аккаунту, источник. пример: 20.
+кому_api(формы, 'только Формам для бизнеса', -1, т_формы_api).
+кому_api(вики, 'нужен номер организации; о личном аккаунте не сказано', 0, т_вики_вход).
+кому_api(диск, 'любому с токеном', 0, т_api_диска).
+
+% редактор_компьютера: что знаем. Источник - т_редактор: программа Документы для Windows, macOS, Linux. пример: 21.
+редактор_компьютера(виды, 'DOCX и XLSX, без интернета').
+редактор_компьютера(с_диском, 'связи с Диском пока нет, обещана').
+
 % === Чего не прочитали ===
 % т_не_прочитано: тема.
 т_не_прочитано(справочник_api_вики).
-т_не_прочитано(справочник_api_форм).
 т_не_прочитано(плагины_редактора).          % 360.yandex.ru отдаёт чтецу «версия браузера устарела»
 т_не_прочитано(импорт_ics_в_календарь).
